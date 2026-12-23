@@ -190,6 +190,53 @@ addEventListener('load',async()=>{
   document.querySelector('#langs button[data-lang="en"]').click();
   ok(document.documentElement.lang==='en'&&$('todayH').textContent==='Today\'s three'&&$('preview').textContent.startsWith('Dear Ana,'),'switching back restores English');
   ok(tags.every(el=>JSON.stringify(snap(el))===JSON.stringify(en0.get(el))),'English text is restored exactly');
+
+  // accessibility: every control has a name; nothing jumps the tab order; text contrast in both themes
+  const ctrls=[...document.querySelectorAll('button,a[href],input,textarea,summary')];
+  const nameOf=el=>(el.getAttribute('aria-label')||(el.labels&&el.labels[0]&&el.labels[0].textContent)||el.textContent||'').trim();
+  const unnamed=ctrls.filter(el=>!nameOf(el));
+  ok(!unnamed.length,'every button, link, field and summary has an accessible name'+(unnamed.length?' (missing: '+unnamed.map(e=>e.id||e.tagName).join(', ')+')':''));
+  ok(![...document.querySelectorAll('[tabindex]')].some(el=>Number(el.getAttribute('tabindex'))>0),'no positive tabindex');
+  ok(!$('preview').closest('[aria-live]')&&!$('apPreview').closest('[aria-live]'),'letter and apology previews are not live regions (no re-reading on every keystroke)');
+  const probe=document.createElement('div');document.body.append(probe);
+  const rgb=s=>{const m=s.match(/[\d.]+/g)||[0,0,0,0];return [+m[0],+m[1],+m[2],m.length>3?+m[3]:1]};
+  const lum=([r,g,b])=>{const f=c=>{c/=255;return c<=.03928?c/12.92:((c+.055)/1.055)**2.4};return .2126*f(r)+.7152*f(g)+.0722*f(b)};
+  const over=(fg,bg)=>{const a=fg[3];return [0,1,2].map(i=>fg[i]*a+bg[i]*(1-a))};
+  const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+  const resolve=v=>{probe.style.background=v;return rgb(getComputedStyle(probe).backgroundColor)};
+  // the background behind an element: the nearest solid background, or both ends of the sky gradient in the header
+  const bgsOf=el=>{for(let n=el;n;n=n.parentElement){const cs=getComputedStyle(n);
+   if(n.classList&&n.classList.contains('hero'))return [resolve('var(--sky1)'),resolve('var(--sky2)')];
+   const c=rgb(cs.backgroundColor);if(c[3]>0.5)return [c]}return [[255,255,255]]};
+  const audit=theme=>{
+   document.documentElement.dataset.theme=theme;
+   const bad=[];let seen=0;
+   document.querySelectorAll('body *').forEach(el=>{
+    if(el.closest('script,style,svg,.orb,#__t,.sr')||!el.getClientRects().length)return;
+    const txt=[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());if(!txt)return;
+    const cs=getComputedStyle(el);if(cs.visibility==='hidden'||+cs.opacity===0)return;
+    seen++;
+    const size=parseFloat(cs.fontSize),bold=+cs.fontWeight>=700,large=size>=24||(bold&&size>=18.66);
+    for(const bg of bgsOf(el)){const r=ratio(over(rgb(cs.color),bg),bg);
+     if(r<(large?3:4.5)){bad.push(`${el.tagName.toLowerCase()}${el.id?'#'+el.id:''}${el.className&&typeof el.className==='string'?'.'+el.className.split(' ')[0]:''} "${el.textContent.trim().slice(0,24)}" ${r.toFixed(2)}`);break}}
+   });
+   ok(seen>150,`contrast audit looked at ${seen} text elements in the ${theme} theme`);
+   return bad};
+  for(const theme of ['light','dark']){const bad=audit(theme);ok(!bad.length,`text contrast at least 4.5:1 (3:1 for large text) in the ${theme} theme`+(bad.length?': '+bad.slice(0,8).join('; '):''))}
+  // the keyboard focus ring stands out (3:1) against the band behind it, on light and dark bands in both themes
+  for(const theme of ['light','dark']){
+   document.documentElement.dataset.theme=theme;
+   const weak=[];let checked=0;
+   for(const sel of ['#bStart','#lcopy','#apCopy','#imNext','.jump a','#langs button']){
+    const el=document.querySelector(sel);if(!el)continue;
+    el.focus();if(!el.matches(':focus-visible'))continue;checked++;
+    const cs=getComputedStyle(el),col=rgb(cs.outlineColor);
+    for(const bg of bgsOf(el.parentElement)){const rr=ratio(col,bg);if(rr<3){weak.push(sel+' '+rr.toFixed(2));break}}
+    el.blur()}
+   ok(checked>=4&&!weak.length,`focus ring has 3:1 contrast in the ${theme} theme (${checked} checked)`+(weak.length?': '+weak.join('; '):''));
+   const faint=[...document.querySelectorAll('input:not([type=checkbox]),textarea')].filter(el=>{const cs=getComputedStyle(el);return ratio(rgb(cs.borderTopColor),rgb(cs.backgroundColor))<3}).map(el=>el.id);
+   ok(!faint.length,`text field borders have 3:1 contrast in the ${theme} theme`+(faint.length?': '+faint.join(', '):''))}
+  delete document.documentElement.dataset.theme;probe.remove();
   localStorage.removeItem('litwindows.v1');
  }catch(err){r.push('FAIL exception: '+err.message)}
  const o=document.createElement('pre');o.id='__t';o.textContent=r.join('\n');document.body.append(o);

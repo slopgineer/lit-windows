@@ -24,7 +24,7 @@
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#1d1022);--ink:light-dark(#2b1430,#f8ece9);--soft:light-dark(#6b4a66,#cdb6c6);
---plum:#3b1f3a;--plum2:#4f2a4d;--on:#ffbf2e;--peach:light-dark(#ffe1cf,#33193a);--line:light-dark(#ead5cd,#4a2c4c);
+--plum:#3b1f3a;--plum2:#4f2a4d;--on:#ffbf2e;--peach:light-dark(#ffe1cf,#33193a);--line:light-dark(#ead5cd,#4a2c4c);--field:light-dark(#a07f98,#8a6a83);
 --sky1:light-dark(#ffd9c2,#2a1838);--sky2:light-dark(#f2a39f,#4b2752);--sun:light-dark(#fff1c9,#f6e7c8);
 --h3:light-dark(#e8a19c,#5a3160);--h2:light-dark(#c46f78,#3f2147);--h1:light-dark(#7a3b5c,#2a1530);
 --wall:light-dark(#fff3ea,#7a5679);--side:light-dark(#efd3c8,#5e4060);--roof:light-dark(#5b2a4a,#1f0f25);--off:light-dark(#9a7a8f,#33203a)}
@@ -43,8 +43,9 @@ p{margin:0 0 1em;max-width:68ch}a{color:inherit}
 small,.note{font-size:14px;color:var(--soft)}
 button,.btn{font:700 16px/1 "Nunito Sans",system-ui,sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
 button.main{background:var(--on);border-color:var(--on);color:#2b1430}
-button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--on);outline-offset:3px}
-input,textarea{font:16px/1.4 "Nunito Sans",system-ui,sans-serif;width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid light-dark(var(--plum),var(--on));outline-offset:3px}
+.dark :focus-visible{outline-color:var(--on)}
+input,textarea{font:16px/1.4 "Nunito Sans",system-ui,sans-serif;width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--field);background:var(--bg);color:var(--ink)}
 textarea{min-height:110px;resize:vertical}
 label{display:block;font-weight:700;margin:14px 0 6px}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -289,7 +290,7 @@ footer p{margin:0}
       <label for="lfrom" data-i18n="lfromL">From</label><input id="lfrom" autocomplete="off" placeholder="Sam" data-i18n-ph="lfromP">
     </form>
     <div>
-      <div id="preview" aria-live="polite"></div>
+      <div id="preview"></div>
       <p class="note" style="color:#e4cfdb;margin-top:12px" data-i18n="lNote">Empty fields show example text in the letter.</p>
       <div class="row" style="margin-top:22px"><button class="main" id="lcopy" type="button" data-i18n="lcopy">Copy the letter</button><span id="copied" class="note" aria-live="polite"></span></div>
     </div>

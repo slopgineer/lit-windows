@@ -11,11 +11,11 @@ The project is done when every box below is ticked. An autopilot session that ti
 - [x] At least 120 prompts for each daily practice, all universal, concrete and kind. (2026-12-23: kind 122, good 120, common 122; asserted by the tests.)
 - [x] A Spanish version, chosen automatically from `navigator.language`, with a language switch. (2026-12-23)
 - [x] Contributor docs: `CONTRIBUTING.md` (how to run checks, the honesty and inclusion rules, how to suggest a correction) and a GitHub issue template for "a claim looks wrong". (Note: the publish gate refuses autopilot commits that touch `.github/`, so the autopilot drafts the template in `docs/` and the owner moves it to `.github/ISSUE_TEMPLATE/`.) (2026-12-23: both written. **Owner action:** `git mv docs/ISSUE_TEMPLATE .github/ISSUE_TEMPLATE` and push it by hand, then update the link in CONTRIBUTING.md.)
-- [ ] A final review pass: every section checked at 360px and 1280px in light and dark, keyboard-only use end to end, nothing below 4.5:1 text contrast, and `scripts/check.sh` green.
+- [x] A final review pass: every section checked at 360px and 1280px in light and dark, keyboard-only use end to end, nothing below 4.5:1 text contrast, and `scripts/check.sh` green. (2026-12-23: contrast, control names, tab order, focus ring and field borders are now asserted by the tests in both themes. Keyboard use was checked through the markup and tests, not by pressing keys in a real browser: worth one manual Tab-through by the owner.)
 - [x] A "Citations to verify" list at the bottom of this file naming every study cited on the page, for the owner or a session with web access to check against the papers. (Autopilot sessions have no network, so they cannot verify citations themselves.)
 
 ## Next (toward the End state)
-- [ ] **Final review pass**: every section at 360px and 1280px in light and dark, keyboard-only end to end, text contrast at least 4.5:1 (check the soft greys on peach), the letter preview's noisy live region, `scripts/check.sh` green.
+Nothing left: the End state is reached. Ideas for whenever the owner restarts work are under "Later".
 
 ## Later
 - [ ] **Best possible self**: an optional writing exercise (imagine life a few years ahead where things went as well as they realistically could), with a gentle 10-minute timer. King, 2001, Personality and Social Psychology Bulletin; Meevissen, Peters & Alberts, 2011, Journal of Behavior Therapy and Experimental Psychiatry.
@@ -37,6 +37,7 @@ The project is done when every box below is ticked. An autopilot session that ti
 - [x] Keep a copy / move device: Copy as text, Copy backup code, and Restore, which merges and validates only known fields and dates. Includes reflections. (2026-12-22)
 - [x] Keyboard and screen-reader pass: section links under the title, focus kept on the swap button, an opt-in breath announcement for screen readers. On phones the orb now sits above the meditation text so it's visible while you breathe, and the circle list aligns in two columns. (2026-12-22)
 - [x] Tooling: `scripts/screenshot.sh <width> <light|dark> [section-id]` so sessions can look at their changes. (2026-12-22)
+- [x] Final review pass: removed the letter preview's live region (it re-read the whole letter on every keystroke), made the keyboard focus ring plum on light bands (the sunflower ring was about 1.6:1 on white), gave text fields a border with 3:1 contrast in both themes, and added tests for text contrast, control names, tab order, focus ring and field borders. (2026-12-23)
 - [x] Go one question deeper: three KIND and two COMMON prompts that move past small talk, and an evidence entry for Kardas, Kumar & Epley, 2022. Tests now check every prompt list cycles with no duplicates and every citation names a year. (2026-12-23)
 - [x] Ask, don't guess: a cited callout in "Talking across a divide" (Eyal, Steffel & Epley, 2018) and a sixth swap row. Section screenshots are now tall enough to show whole sections at 360px. (2026-12-23)
 - [x] Compliments and reaching out: two evidence entries (Boothby & Bohns, 2021; Liu, Rim, Min & Min, 2023) and four KIND prompts. (2026-12-23)
