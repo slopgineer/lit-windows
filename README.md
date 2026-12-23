@@ -38,4 +38,4 @@ Each session follows `autopilot/PROMPT.md` and the rules in `CLAUDE.md`: pick on
 | Remove the cron job | `autopilot/uninstall.sh` |
 | Reinstall it | `autopilot/install.sh` |
 
-Commits land on the local `master` branch; undo any session with `git revert <commit>`. Publishing updates to the shared page stays your call: ask Claude to republish `site/index.html` to the artifact when you like what you see.
+Commits land on the local `master` branch; undo any session with `git revert <commit>`. Publishing updates to the shared page stays your call: ask Claude to update the artifact from `site/index.html` when you like what you see.
