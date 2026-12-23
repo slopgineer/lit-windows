@@ -123,6 +123,9 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 .care{margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}
 footer p{margin:0}
 
+.langs{display:flex;justify-content:flex-end;gap:8px}.langs[hidden]{display:none}
+.langs button{font-size:15px;padding:0 16px}
+.langs button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:#2b1430}
 .jump{display:flex;gap:4px 22px;overflow-x:auto;white-space:nowrap;margin-top:4px}
 .jump a{flex:none;display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px}
 .week{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:560px}
@@ -146,12 +149,13 @@ footer p{margin:0}
 
 <header class="band hero">
   <div class="wrap">
+    <div class="langs" id="langs" role="group" aria-label="Language" data-i18n-aria="langGroup" hidden><button type="button" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang="es" lang="es" aria-pressed="false">Español</button></div>
     <h1>Lit windows</h1>
-    <p>Three small things a day: one kind act, three good things, and one step toward understanding someone different. Each one you finish lights a window.</p>
+    <p data-i18n="heroP">Three small things a day: one kind act, three good things, and one step toward understanding someone different. Each one you finish lights a window.</p>
     <p class="status" id="status" aria-live="polite">Today: 0 of 3 done</p>
-    <nav class="jump" aria-label="Sections"><a href="#today">Today</a><a href="#good">Notebook</a><a href="#breathe">Meditation</a><a href="#talk">Conversations</a><a href="#repair">Repair</a><a href="#letter">Thank you</a><a href="#why">Research</a></nav>
+    <nav class="jump" aria-label="Sections" data-i18n-aria="navAria"><a href="#today" data-i18n="navToday">Today</a><a href="#good" data-i18n="navGood">Notebook</a><a href="#breathe" data-i18n="navBreathe">Meditation</a><a href="#talk" data-i18n="navTalk">Conversations</a><a href="#repair" data-i18n="navRepair">Repair</a><a href="#letter" data-i18n="navLetter">Thank you</a><a href="#why" data-i18n="navWhy">Research</a></nav>
   </div>
-  <svg id="scene" viewBox="0 130 1200 310" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A village of different houses on a hill at dusk. Windows light up as you finish today's practices.">
+  <svg id="scene" viewBox="0 130 1200 310" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A village of different houses on a hill at dusk. Windows light up as you finish today's practices." data-i18n-aria="sceneAria">
     <circle cx="930" cy="240" r="62" fill="var(--sun)" opacity=".9"/>
     <path d="M0 300 C200 240 380 270 560 250 S900 200 1200 260 V440 H0Z" fill="var(--h3)"/>
     <path d="M0 360 C180 320 360 340 600 330 S960 300 1200 340 V440 H0Z" fill="var(--h2)"/>
@@ -162,42 +166,42 @@ footer p{margin:0}
 
 <section class="band dark" id="today" aria-labelledby="todayH">
   <div class="wrap">
-    <h2 id="todayH">Today's three</h2>
+    <h2 id="todayH" data-i18n="todayH">Today's three</h2>
     <p class="lede" id="dateLine">A new set appears every day.</p>
     <div class="today" id="tasks"></div>
     <div class="streak">
-      <div><b id="sDays">0</b>days practised</div>
-      <div><b id="sRun">0</b>day run</div>
-      <div><b id="sGood">0</b>good things noticed</div>
+      <div><b id="sDays">0</b><span data-i18n="sDaysL">days practised</span></div>
+      <div><b id="sRun">0</b><span data-i18n="sRunL">day run</span></div>
+      <div><b id="sGood">0</b><span data-i18n="sGoodL">good things noticed</span></div>
     </div>
-    <ol class="week" id="week" aria-label="Your last seven days"></ol>
-    <p class="note" style="margin-top:18px;color:#e4cfdb">Everything you write here stays in this browser only. Nothing is sent anywhere.</p>
+    <ol class="week" id="week" aria-label="Your last seven days" data-i18n-aria="weekAria"></ol>
+    <p class="note" style="margin-top:18px;color:#e4cfdb" data-i18n="privacy">Everything you write here stays in this browser only. Nothing is sent anywhere.</p>
   </div>
 </section>
 
 <section class="band" id="good" aria-labelledby="goodH">
   <div class="wrap two">
     <form id="jform">
-      <h2 id="goodH">Three good things</h2>
-      <p>Before bed, write down three things that went well today, however small, and why they happened. Noticing them is the practice.</p>
-      <label for="g1">First good thing</label><input id="g1" autocomplete="off" placeholder="The bus driver waited for me">
-      <label for="g2">Second</label><input id="g2" autocomplete="off" placeholder="Soup with my sister">
-      <label for="g3">Third</label><input id="g3" autocomplete="off" placeholder="Finished the hard email">
-      <label for="gwhy">Why did they happen? <small>(optional)</small></label><input id="gwhy" autocomplete="off" placeholder="I asked for help instead of struggling alone">
-      <div class="row" style="margin-top:18px"><button class="main" type="submit">Save today's three</button><span id="jmsg" class="note" aria-live="polite"></span></div>
+      <h2 id="goodH" data-i18n="goodH">Three good things</h2>
+      <p data-i18n="goodP">Before bed, write down three things that went well today, however small, and why they happened. Noticing them is the practice.</p>
+      <label for="g1" data-i18n="g1L">First good thing</label><input id="g1" autocomplete="off" placeholder="The bus driver waited for me" data-i18n-ph="g1P">
+      <label for="g2" data-i18n="g2L">Second</label><input id="g2" autocomplete="off" placeholder="Soup with my sister" data-i18n-ph="g2P">
+      <label for="g3" data-i18n="g3L">Third</label><input id="g3" autocomplete="off" placeholder="Finished the hard email" data-i18n-ph="g3P">
+      <label for="gwhy" data-i18n="gwhyL">Why did they happen? <small>(optional)</small></label><input id="gwhy" autocomplete="off" placeholder="I asked for help instead of struggling alone" data-i18n-ph="gwhyP">
+      <div class="row" style="margin-top:18px"><button class="main" type="submit" data-i18n="gSave">Save today's three</button><span id="jmsg" class="note" aria-live="polite"></span></div>
     </form>
     <div>
-      <h3 id="nbH" tabindex="-1">Your notebook</h3>
+      <h3 id="nbH" tabindex="-1" data-i18n="nbH">Your notebook</h3>
       <ul class="entries" id="entries"></ul>
       <details class="move" id="move">
-        <summary>Keep a copy, or move to another device</summary>
-        <p class="note">Your notebook lives only in this browser. Copy it to keep it safe, or paste a backup code from another device to bring your entries here. Nothing is uploaded.</p>
-        <div class="row"><button type="button" id="xText">Copy as text</button><button type="button" id="xCode">Copy backup code</button></div>
-        <label for="xOut" class="sr">Copied text</label>
+        <summary data-i18n="moveS">Keep a copy, or move to another device</summary>
+        <p class="note" data-i18n="moveP">Your notebook lives only in this browser. Copy it to keep it safe, or paste a backup code from another device to bring your entries here. Nothing is uploaded.</p>
+        <div class="row"><button type="button" id="xText" data-i18n="xText">Copy as text</button><button type="button" id="xCode" data-i18n="xCode">Copy backup code</button></div>
+        <label for="xOut" class="sr" data-i18n="xOutL">Copied text</label>
         <textarea id="xOut" readonly hidden></textarea>
-        <label for="xIn">Paste a backup code to restore</label>
+        <label for="xIn" data-i18n="xInL">Paste a backup code to restore</label>
         <textarea id="xIn" spellcheck="false" placeholder='{"app":"litwindows",...}'></textarea>
-        <div class="row" style="margin-top:12px"><button class="main" type="button" id="xRestore">Restore</button><span id="xMsg" class="note" aria-live="polite"></span></div>
+        <div class="row" style="margin-top:12px"><button class="main" type="button" id="xRestore" data-i18n="xRestore">Restore</button><span id="xMsg" class="note" aria-live="polite"></span></div>
       </details>
     </div>
   </div>
@@ -206,17 +210,17 @@ footer p{margin:0}
 <section class="band peach" id="breathe" aria-labelledby="breH">
   <div class="wrap breathe">
     <div>
-      <h2 id="breH">Widen the circle</h2>
-      <p>A loving-kindness meditation of about two and a half minutes. Breathe in as the light grows and out as it settles, wishing each person well in turn.</p>
+      <h2 id="breH" data-i18n="breH">Widen the circle</h2>
+      <p data-i18n="breP">A loving-kindness meditation of about two and a half minutes. Breathe in as the light grows and out as it settles, wishing each person well in turn.</p>
       <ul class="circles" id="circles"></ul>
       <p id="phrase" aria-live="polite">Press start when you're ready.</p>
-      <div class="row"><button class="main" id="bStart" type="button">Start</button><button id="bStop" type="button">Stop</button></div>
-      <label class="check" for="cueSr"><input type="checkbox" id="cueSr"> Announce each breath for screen readers</label>
+      <div class="row"><button class="main" id="bStart" type="button">Start</button><button id="bStop" type="button" data-i18n="bStop">Stop</button></div>
+      <label class="check" for="cueSr"><input type="checkbox" id="cueSr"> <span data-i18n="cueL">Announce each breath for screen readers</span></label>
       <p class="sr" id="cue" aria-live="polite"></p>
       <form id="fform" class="reflect" hidden>
-        <label for="feel">How do you feel? <small>(optional, one line, saved in your notebook)</small></label>
-        <input id="feel" maxlength="200" autocomplete="off" placeholder="A little softer than before">
-        <div class="row" style="margin-top:12px"><button class="main" type="submit">Save</button><button id="fskip" type="button">Not now</button><span id="fmsg" class="note" aria-live="polite"></span></div>
+        <label for="feel" data-i18n="feelL">How do you feel? <small>(optional, one line, saved in your notebook)</small></label>
+        <input id="feel" maxlength="200" autocomplete="off" placeholder="A little softer than before" data-i18n-ph="feelP">
+        <div class="row" style="margin-top:12px"><button class="main" type="submit" data-i18n="fSave">Save</button><button id="fskip" type="button" data-i18n="fskip">Not now</button><span id="fmsg" class="note" aria-live="polite"></span></div>
       </form>
     </div>
     <div class="orb" id="orb" aria-hidden="true"><span id="orbTxt">Ready</span></div>
@@ -225,88 +229,88 @@ footer p{margin:0}
 
 <section class="band" id="talk" aria-labelledby="talkH">
   <div class="wrap">
-    <h2 id="talkH">Talking across a divide</h2>
-    <p class="lede">You don't have to win a disagreement to make it better. Five moves for when you and someone else see things very differently.</p>
+    <h2 id="talkH" data-i18n="talkH">Talking across a divide</h2>
+    <p class="lede" data-i18n="talkLede">You don't have to win a disagreement to make it better. Five moves for when you and someone else see things very differently.</p>
     <ol class="steps" id="steps"></ol>
-    <div class="swap" id="swap" role="table" aria-label="Phrases to swap"></div>
+    <div class="swap" id="swap" role="table" aria-label="Phrases to swap" data-i18n-aria="swapAria"></div>
     <aside class="ask" id="ask" aria-labelledby="askH">
-      <h3 id="askH">Ask, don't guess</h3>
-      <p>Trying hard to imagine what someone else thinks feels like understanding, but in a long series of experiments it rarely made people more accurate. What worked was asking the other person and listening to the answer.</p>
+      <h3 id="askH" data-i18n="askH">Ask, don't guess</h3>
+      <p data-i18n="askP">Trying hard to imagine what someone else thinks feels like understanding, but in a long series of experiments it rarely made people more accurate. What worked was asking the other person and listening to the answer.</p>
       <cite>Eyal, Steffel &amp; Epley, 2018, Journal of Personality and Social Psychology</cite>
     </aside>
-    <p class="fact">People on each side of a divide tend to overestimate how much the other side dislikes them. The real gap is usually smaller than it feels.</p>
+    <p class="fact" data-i18n="fact">People on each side of a divide tend to overestimate how much the other side dislikes them. The real gap is usually smaller than it feels.</p>
     <div class="sub" id="imagine">
-      <h3 id="imH">Picture a good conversation</h3>
-      <p>A two-minute exercise in imagination, for any group of people you rarely meet. Go at your own pace; about half a minute on each step is plenty.</p>
+      <h3 id="imH" data-i18n="imH">Picture a good conversation</h3>
+      <p data-i18n="imP">A two-minute exercise in imagination, for any group of people you rarely meet. Go at your own pace; about half a minute on each step is plenty.</p>
       <div class="ask imag" role="group" aria-labelledby="imH">
         <div aria-live="polite"><p class="note" id="imN"></p><p class="imt" id="imT"></p></div>
-        <div class="row"><button class="main" id="imNext" type="button">Next</button><button id="imAgain" type="button" hidden>Start over</button></div>
+        <div class="row"><button class="main" id="imNext" type="button">Next</button><button id="imAgain" type="button" hidden data-i18n="imAgain">Start over</button></div>
       </div>
-      <p class="note" style="margin-top:14px">Imagining a positive meeting with someone from another group tended to make people's attitudes toward that group a little warmer. A meta-analysis found the effects were small but reliable. <cite class="blk">Crisp &amp; Turner, 2009, American Psychologist; Miles &amp; Crisp, 2014, Group Processes &amp; Intergroup Relations</cite></p>
+      <p class="note" style="margin-top:14px" data-i18n="imCite">Imagining a positive meeting with someone from another group tended to make people's attitudes toward that group a little warmer. A meta-analysis found the effects were small but reliable. <cite class="blk">Crisp &amp; Turner, 2009, American Psychologist; Miles &amp; Crisp, 2014, Group Processes &amp; Intergroup Relations</cite></p>
     </div>
   </div>
 </section>
 
 <section class="band peach" id="repair" aria-labelledby="repH">
   <div class="wrap">
-    <h2 id="repH">Repair</h2>
-    <p class="lede">Everyone hurts someone sometimes, and everyone gets hurt. Two ways to mend things: saying sorry well and, when you're ready, forgiving.</p>
+    <h2 id="repH" data-i18n="repH">Repair</h2>
+    <p class="lede" data-i18n="repLede">Everyone hurts someone sometimes, and everyone gets hurt. Two ways to mend things: saying sorry well and, when you're ready, forgiving.</p>
     <div class="two">
       <form id="aform">
-        <h3 id="apH">Saying sorry</h3>
-        <label for="apWhat">What are you sorry for?</label><textarea id="apWhat" placeholder="I snapped at you this morning when you asked about the weekend."></textarea>
-        <label for="apOwn">Own it: why it wasn't okay <small>(the most important part)</small></label><textarea id="apOwn" placeholder="That wasn't fair. You were trying to help, and I took my stress out on you. That's on me."></textarea>
-        <label for="apFix">How will you put it right?</label><textarea id="apFix" placeholder="Next time I'm stressed I'll say so instead of snapping. And dinner's on me tonight."></textarea>
+        <h3 id="apH" data-i18n="apH">Saying sorry</h3>
+        <label for="apWhat" data-i18n="apWhatL">What are you sorry for?</label><textarea id="apWhat" placeholder="I snapped at you this morning when you asked about the weekend." data-i18n-ph="apWhatP"></textarea>
+        <label for="apOwn" data-i18n="apOwnL">Own it: why it wasn't okay <small>(the most important part)</small></label><textarea id="apOwn" placeholder="That wasn't fair. You were trying to help, and I took my stress out on you. That's on me." data-i18n-ph="apOwnP"></textarea>
+        <label for="apFix" data-i18n="apFixL">How will you put it right?</label><textarea id="apFix" placeholder="Next time I'm stressed I'll say so instead of snapping. And dinner's on me tonight." data-i18n-ph="apFixP"></textarea>
       </form>
       <div>
         <div id="apPreview" class="paper"></div>
-        <p class="note" style="margin-top:12px">Empty fields show example text.</p>
-        <div class="row" style="margin-top:18px"><button class="main" id="apCopy" type="button">Copy the apology</button><span id="apMsg" class="note" aria-live="polite"></span></div>
-        <p style="margin-top:22px">Leave out "if" and "but" ("I'm sorry if you were upset", "I'm sorry, but…"): they shift the weight back onto the other person. And you don't need to ask for forgiveness straight away. Give them time.</p>
-        <p class="note">In a study of what makes apologies work, acknowledging responsibility mattered most and offering to repair the damage came second. Asking for forgiveness mattered least. <cite>Lewicki, Polin &amp; Lount, 2016, Negotiation and Conflict Management Research</cite></p>
+        <p class="note" style="margin-top:12px" data-i18n="apNote">Empty fields show example text.</p>
+        <div class="row" style="margin-top:18px"><button class="main" id="apCopy" type="button" data-i18n="apCopy">Copy the apology</button><span id="apMsg" class="note" aria-live="polite"></span></div>
+        <p style="margin-top:22px" data-i18n="apTip">Leave out "if" and "but" ("I'm sorry if you were upset", "I'm sorry, but…"): they shift the weight back onto the other person. And you don't need to ask for forgiveness straight away. Give them time.</p>
+        <p class="note" data-i18n="apCite">In a study of what makes apologies work, acknowledging responsibility mattered most and offering to repair the damage came second. Asking for forgiveness mattered least. <cite>Lewicki, Polin &amp; Lount, 2016, Negotiation and Conflict Management Research</cite></p>
       </div>
     </div>
-    <h3 id="forH" class="sub">Forgiving, when you're ready</h3>
-    <p>Forgiving means letting go of resentment and the wish for the other person to suffer, for your own sake. It isn't excusing what happened, forgetting it, or going back to someone who hurt you. You can forgive and still keep your distance.</p>
+    <h3 id="forH" class="sub" data-i18n="forH">Forgiving, when you're ready</h3>
+    <p data-i18n="forP">Forgiving means letting go of resentment and the wish for the other person to suffer, for your own sake. It isn't excusing what happened, forgetting it, or going back to someone who hurt you. You can forgive and still keep your distance.</p>
     <ol class="steps" id="fsteps" aria-labelledby="forH"></ol>
-    <p class="note" style="margin-top:24px">These steps are adapted from structured forgiveness programmes. A meta-analysis found that such programmes helped people forgive more than no treatment did. <cite>Wade, Hoyt, Kidwell &amp; Worthington, 2014, Journal of Consulting and Clinical Psychology</cite></p>
-    <p>If what happened to you was serious, such as abuse or violence, you don't owe anyone forgiveness. It can help to talk it through with a counsellor or someone you trust.</p>
+    <p class="note" style="margin-top:24px" data-i18n="forCite">These steps are adapted from structured forgiveness programmes. A meta-analysis found that such programmes helped people forgive more than no treatment did. <cite>Wade, Hoyt, Kidwell &amp; Worthington, 2014, Journal of Consulting and Clinical Psychology</cite></p>
+    <p data-i18n="forCare">If what happened to you was serious, such as abuse or violence, you don't owe anyone forgiveness. It can help to talk it through with a counsellor or someone you trust.</p>
   </div>
 </section>
 
 <section class="band dark" id="letter" aria-labelledby="letH">
   <div class="wrap two">
     <form id="lform">
-      <h2 id="letH">Say thank you</h2>
-      <p>People who send thanks consistently underestimate how much it means to the person who gets it. Write one now and send it however you like.</p>
-      <label for="lto">Who is it for?</label><input id="lto" autocomplete="off" placeholder="Ms. Okafor">
-      <label for="lwhat">What did they do?</label><textarea id="lwhat" placeholder="You stayed after class to help me with fractions when I was ready to give up."></textarea>
-      <label for="lhow">What difference did it make?</label><textarea id="lhow" placeholder="I still think of that every time I get stuck on something. I became an engineer partly because of you."></textarea>
-      <label for="lfrom">From</label><input id="lfrom" autocomplete="off" placeholder="Sam">
+      <h2 id="letH" data-i18n="letH">Say thank you</h2>
+      <p data-i18n="letP">People who send thanks consistently underestimate how much it means to the person who gets it. Write one now and send it however you like.</p>
+      <label for="lto" data-i18n="ltoL">Who is it for?</label><input id="lto" autocomplete="off" placeholder="Ms. Okafor" data-i18n-ph="ltoP">
+      <label for="lwhat" data-i18n="lwhatL">What did they do?</label><textarea id="lwhat" placeholder="You stayed after class to help me with fractions when I was ready to give up." data-i18n-ph="lwhatP"></textarea>
+      <label for="lhow" data-i18n="lhowL">What difference did it make?</label><textarea id="lhow" placeholder="I still think of that every time I get stuck on something. I became an engineer partly because of you." data-i18n-ph="lhowP"></textarea>
+      <label for="lfrom" data-i18n="lfromL">From</label><input id="lfrom" autocomplete="off" placeholder="Sam" data-i18n-ph="lfromP">
     </form>
     <div>
       <div id="preview" aria-live="polite"></div>
-      <p class="note" style="color:#e4cfdb;margin-top:12px">Empty fields show example text in the letter.</p>
-      <div class="row" style="margin-top:22px"><button class="main" id="lcopy" type="button">Copy the letter</button><span id="copied" class="note" aria-live="polite"></span></div>
+      <p class="note" style="color:#e4cfdb;margin-top:12px" data-i18n="lNote">Empty fields show example text in the letter.</p>
+      <div class="row" style="margin-top:22px"><button class="main" id="lcopy" type="button" data-i18n="lcopy">Copy the letter</button><span id="copied" class="note" aria-live="polite"></span></div>
     </div>
   </div>
 </section>
 
 <section class="band" id="why" aria-labelledby="whyH">
   <div class="wrap">
-    <h2 id="whyH">Why these practices</h2>
-    <p class="lede">Each one has been studied. The effects are modest, not magic, but they are real, and they add up when many people do them.</p>
+    <h2 id="whyH" data-i18n="whyH">Why these practices</h2>
+    <p class="lede" data-i18n="whyLede">Each one has been studied. The effects are modest, not magic, but they are real, and they add up when many people do them.</p>
     <div id="ev"></div>
     <div class="care">
-      <p><b>If things feel heavy right now,</b> these exercises are not a substitute for support. Please reach out to someone you trust or a professional. If you are in crisis, contact your local emergency number; in the US you can call or text 988 to reach the Suicide &amp; Crisis Lifeline.</p>
+      <p data-i18n="care"><b>If things feel heavy right now,</b> these exercises are not a substitute for support. Please reach out to someone you trust or a professional. If you are in crisis, contact your local emergency number; in the US you can call or text 988 to reach the Suicide &amp; Crisis Lifeline.</p>
     </div>
   </div>
 </section>
 
 <footer class="band dark">
   <div class="wrap row" style="justify-content:space-between">
-    <p>Lit windows. Pass it on to anyone who might like it.</p>
-    <p class="note" style="color:#e4cfdb">No accounts, no tracking. Your notes never leave this device. <a href="https://github.com/slopgineer/lit-windows">Source code on GitHub</a>.</p>
+    <p data-i18n="foot1">Lit windows. Pass it on to anyone who might like it.</p>
+    <p class="note" style="color:#e4cfdb" data-i18n="foot2">No accounts, no tracking. Your notes never leave this device. <a href="https://github.com/slopgineer/lit-windows">Source code on GitHub</a>.</p>
   </div>
 </footer>
 
@@ -318,8 +322,127 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* ---------- storage (optional, never required) ---------- */
 let st={days:{},journal:[]};
-try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);if(p&&typeof p==='object'){st.days=p.days&&typeof p.days==='object'?p.days:{};st.journal=Array.isArray(p.journal)?p.journal:[]}}}catch(e){}
+try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);if(p&&typeof p==='object'){st.days=p.days&&typeof p.days==='object'?p.days:{};st.journal=Array.isArray(p.journal)?p.journal:[];if(p.lang==='en'||p.lang==='es')st.lang=p.lang}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+/* ---------- language ----------
+   English is the source: static text lives in the HTML (tagged data-i18n / data-i18n-ph / data-i18n-aria) and is
+   captured into EN at start; strings built in script are in EN below. ES holds Spanish; a missing key falls back to English.
+   ES_READY stays false until every part of the Spanish version is done (ROADMAP.md): until then Spanish is only
+   reachable with ?lang=es, for testing, and the switch stays hidden. */
+const ES_READY=false;
+const EN={
+ task_kind:'One kind act',task_good:'Three good things',task_common:'One step toward understanding',
+ goodTail:' Write it in the notebook below.',markDone:'Mark as done',doneThanks:'Done, thank you',another:'Show me another',
+ statusAll:'Today: all 3 done. The whole village is lit.',statusN:n=>`Today: ${n} of 3 done`,
+ weekSr:(d,n)=>`, ${d}: ${n} of 3 practices`,dateLine:d=>`${d}. A new set appears every day.`,
+ del:'Delete',delFeel:d=>`Delete the reflection from ${d}`,delEntry:d=>`Delete the entry from ${d}`,sure:'Tap again to delete',
+ afterCircle:'After widening the circle:',why:'Why:',empty:'Your good things and reflections will collect here, newest first.',
+ needOne:'Write at least one good thing first.',savedGood:'Saved. A window just lit up.',
+ nbTitle:'Lit windows notebook',noEntries:'(No entries yet.)',
+ copiedNb:'Notebook copied. Paste it somewhere safe.',copiedCode:'Backup code copied. Paste it somewhere safe.',
+ noCopySel:'Copying isn\'t allowed here. The text is selected below: copy it by hand.',
+ badCode:'That doesn\'t look like a backup code. Paste the whole code, starting with {.',notOurs:'That code isn\'t from Lit windows.',
+ restored:(nj,nd)=>`Restored: ${nj} notebook ${nj===1?'entry':'entries'} and ${nd} ${nd===1?'day':'days'} added or updated.`,
+ nothingNew:'Nothing new in that code: everything in it is already here.',pasteFirst:'Paste a backup code into the box first.',
+ ready:'Ready',breatheIn:'Breathe in',breatheOut:'Breathe out',start:'Start',pause:'Pause',
+ pressStart:'Press start when you\'re ready.',paused:'Paused. Press start to begin again.',
+ sessionDone:'Done. Notice how you feel. Thank you for widening the circle.',
+ feelNeed:'Write a word or two first, or choose Not now.',feelSaved:'Saved in your notebook.',
+ swapInstead:'Instead of',swapTry:'Try',
+ imStep:(i,n)=>`Step ${i} of ${n}`,imDone:'Done',imNext:'Next',imFinish:'Finish',
+ imEnd:'Thank you. If a chance comes to have a conversation like that for real, you might find it easier than you expect.',
+ apology:(w,o,f)=>`I'm sorry. ${w}\n\n${o}\n\n${f}`,
+ apCopied:'Copied. Say it in your own voice, or send it.',apNoCopy:'Copying isn\'t allowed here. Select the apology text and copy it by hand.',
+ letter:(to,what,how,from)=>`Dear ${to},\n\nI've been meaning to tell you this for a while. ${what}\n\n${how}\n\nI don't think I ever properly thanked you, so: thank you. It mattered more than you probably know.\n\nWith gratitude,\n${from}`,
+ lCopied:'Copied. Now send it.',lNoCopy:'Copying isn\'t allowed here. Select the letter text and copy it by hand.'
+};
+const ES={
+ task_kind:'Un acto amable',task_good:'Tres cosas buenas',task_common:'Un paso hacia el entendimiento',
+ goodTail:' Anótalo en el cuaderno de abajo.',markDone:'Marcar como hecho',doneThanks:'Hecho, gracias',another:'Muéstrame otra',
+ statusAll:'Hoy: las 3 hechas. Todo el pueblo está iluminado.',statusN:n=>`Hoy: ${n} de 3 hechas`,
+ weekSr:(d,n)=>`, ${d}: ${n} de 3 prácticas`,dateLine:d=>`${d}. Cada día aparece un conjunto nuevo.`,
+ del:'Borrar',delFeel:d=>`Borrar la reflexión del ${d}`,delEntry:d=>`Borrar la entrada del ${d}`,sure:'Toca otra vez para borrar',
+ afterCircle:'Después de ampliar el círculo:',why:'Por qué:',empty:'Tus cosas buenas y tus reflexiones se irán reuniendo aquí, las más recientes primero.',
+ needOne:'Escribe primero al menos una cosa buena.',savedGood:'Guardado. Se acaba de encender una ventana.',
+ nbTitle:'Cuaderno de Lit windows',noEntries:'(Todavía no hay entradas.)',
+ copiedNb:'Cuaderno copiado. Pégalo en un lugar seguro.',copiedCode:'Código de respaldo copiado. Pégalo en un lugar seguro.',
+ noCopySel:'Aquí no se permite copiar. El texto está seleccionado abajo: cópialo a mano.',
+ badCode:'Eso no parece un código de respaldo. Pega el código completo, empezando por {.',notOurs:'Ese código no es de Lit windows.',
+ restored:(nj,nd)=>`Restaurado: ${nj} ${nj===1?'entrada':'entradas'} del cuaderno y ${nd} ${nd===1?'día añadido o actualizado':'días añadidos o actualizados'}.`,
+ nothingNew:'Nada nuevo en ese código: todo lo que contiene ya está aquí.',pasteFirst:'Primero pega un código de respaldo en la casilla.',
+ ready:'Cuando quieras',breatheIn:'Inhala',breatheOut:'Exhala',start:'Empezar',pause:'Pausa',
+ pressStart:'Pulsa Empezar cuando quieras.',paused:'En pausa. Pulsa Empezar para comenzar de nuevo.',
+ sessionDone:'Terminado. Fíjate en cómo te sientes. Gracias por ampliar el círculo.',
+ feelNeed:'Escribe primero una o dos palabras, o elige Ahora no.',feelSaved:'Guardado en tu cuaderno.',
+ swapInstead:'En vez de',swapTry:'Prueba',
+ imStep:(i,n)=>`Paso ${i} de ${n}`,imDone:'Terminado',imNext:'Siguiente',imFinish:'Terminar',
+ imEnd:'Gracias. Si surge la ocasión de tener una conversación así de verdad, quizá te resulte más fácil de lo que esperas.',
+ apology:(w,o,f)=>`Lo siento. ${w}\n\n${o}\n\n${f}`,
+ apCopied:'Copiado. Dilo con tu propia voz, o envíalo.',apNoCopy:'Aquí no se permite copiar. Selecciona el texto de la disculpa y cópialo a mano.',
+ letter:(to,what,how,from)=>`Hola, ${to}:\n\nHace tiempo que quería decirte esto. ${what}\n\n${how}\n\nCreo que nunca te di las gracias como es debido, así que: gracias. Significó más de lo que seguramente imaginas.\n\nCon gratitud,\n${from}`,
+ lCopied:'Copiado. Ahora envíala.',lNoCopy:'Aquí no se permite copiar. Selecciona el texto de la carta y cópialo a mano.',
+ // static text (keys match data-i18n* attributes in the HTML)
+ heroP:'Tres cosas pequeñas al día: un acto amable, tres cosas buenas y un paso para entender a alguien diferente. Cada una que completas enciende una ventana.',
+ langGroup:'Idioma',navAria:'Secciones',navToday:'Hoy',navGood:'Cuaderno',navBreathe:'Meditación',navTalk:'Conversaciones',navRepair:'Reparar',navLetter:'Gracias',navWhy:'Investigación',
+ sceneAria:'Un pueblo de casas distintas en una colina al atardecer. Las ventanas se encienden a medida que completas las prácticas de hoy.',
+ todayH:'Las tres de hoy',sDaysL:'días de práctica',sRunL:'días seguidos',sGoodL:'cosas buenas anotadas',weekAria:'Tus últimos siete días',
+ privacy:'Todo lo que escribes aquí se queda solo en este navegador. No se envía nada a ningún sitio.',
+ goodH:'Tres cosas buenas',goodP:'Antes de dormir, anota tres cosas que hoy salieron bien, por pequeñas que sean, y por qué pasaron. Fijarte en ellas es la práctica.',
+ g1L:'Primera cosa buena',g2L:'Segunda',g3L:'Tercera',gwhyL:'¿Por qué pasaron? <small>(opcional)</small>',
+ g1P:'El conductor del autobús me esperó',g2P:'Sopa con mi hermana',g3P:'Terminé el correo difícil',gwhyP:'Pedí ayuda en vez de luchar a solas',
+ gSave:'Guardar las tres de hoy',nbH:'Tu cuaderno',moveS:'Guardar una copia o pasar a otro dispositivo',
+ moveP:'Tu cuaderno vive solo en este navegador. Cópialo para guardarlo a salvo, o pega un código de respaldo de otro dispositivo para traer aquí tus entradas. No se sube nada.',
+ xText:'Copiar como texto',xCode:'Copiar código de respaldo',xOutL:'Texto copiado',xInL:'Pega un código de respaldo para restaurar',xRestore:'Restaurar',
+ breH:'Ampliar el círculo',breP:'Una meditación de bondad amorosa de unos dos minutos y medio. Inhala mientras crece la luz y exhala mientras se calma, deseando el bien a cada persona, una tras otra.',
+ bStop:'Detener',cueL:'Anunciar cada respiración para lectores de pantalla',
+ feelL:'¿Cómo te sientes? <small>(opcional, una línea, se guarda en tu cuaderno)</small>',feelP:'Un poco más en calma que antes',fSave:'Guardar',fskip:'Ahora no',
+ talkH:'Hablar cuando pensamos distinto',talkLede:'No hace falta ganar un desacuerdo para mejorarlo. Cinco pasos para cuando tú y otra persona ven las cosas de forma muy distinta.',
+ swapAria:'Frases para cambiar',askH:'Pregunta, no adivines',
+ askP:'Esforzarse por imaginar lo que piensa otra persona da la sensación de entenderla, pero en una larga serie de experimentos rara vez hizo que la gente acertara más. Lo que funcionó fue preguntarle y escuchar la respuesta.',
+ fact:'A cada lado de una división, la gente tiende a sobrestimar cuánto le desagrada al otro lado. La distancia real suele ser menor de lo que parece.',
+ imH:'Imagina una buena conversación',imP:'Un ejercicio de imaginación de dos minutos, para cualquier grupo de personas con quienes casi nunca coincides. Ve a tu ritmo; con medio minuto por paso basta.',
+ imAgain:'Empezar de nuevo',
+ imCite:'Imaginar un encuentro positivo con alguien de otro grupo tendió a volver un poco más cálidas las actitudes hacia ese grupo. Un metaanálisis encontró que los efectos eran pequeños pero fiables. <cite class="blk">Crisp &amp; Turner, 2009, American Psychologist; Miles &amp; Crisp, 2014, Group Processes &amp; Intergroup Relations</cite>',
+ repH:'Reparar',repLede:'Todos hacemos daño a alguien alguna vez, y a todos nos lo hacen. Dos maneras de arreglar las cosas: pedir perdón bien y, cuando sea el momento, perdonar.',
+ apH:'Pedir perdón',apWhatL:'¿Por qué pides perdón?',apOwnL:'Asúmelo: por qué no estuvo bien <small>(la parte más importante)</small>',apFixL:'¿Cómo lo vas a reparar?',
+ apWhatP:'Esta mañana te contesté mal cuando me preguntaste por el fin de semana.',
+ apOwnP:'No fue justo. Intentabas ayudar y descargué mi estrés contigo. Eso es cosa mía.',
+ apFixP:'La próxima vez que tenga estrés, lo diré en lugar de contestar mal. Y esta noche la cena corre de mi cuenta.',
+ apNote:'Los campos vacíos muestran un texto de ejemplo.',apCopy:'Copiar la disculpa',
+ apTip:'Deja fuera el "si" y el "pero" ("Siento si te molestó", "Lo siento, pero…"): devuelven el peso a la otra persona. Y no hace falta pedir que te perdonen enseguida. Dale tiempo.',
+ apCite:'En un estudio sobre qué hace que una disculpa funcione, reconocer la responsabilidad fue lo que más importó, y ofrecer reparar el daño quedó en segundo lugar. Pedir que te perdonen fue lo que menos importó. <cite>Lewicki, Polin &amp; Lount, 2016, Negotiation and Conflict Management Research</cite>',
+ forH:'Perdonar, cuando sea el momento',
+ forP:'Perdonar significa soltar el resentimiento y el deseo de que la otra persona sufra, por tu propio bien. No es excusar lo que pasó, ni olvidarlo, ni volver con alguien que te hizo daño. Puedes perdonar y mantener la distancia.',
+ forCite:'Estos pasos están adaptados de programas estructurados de perdón. Un metaanálisis encontró que estos programas ayudaban a perdonar más que no recibir ningún tratamiento. <cite>Wade, Hoyt, Kidwell &amp; Worthington, 2014, Journal of Consulting and Clinical Psychology</cite>',
+ forCare:'Si lo que te pasó fue grave, como maltrato o violencia, no le debes el perdón a nadie. Puede ayudarte hablarlo con un profesional o con alguien de confianza.',
+ letH:'Da las gracias',letP:'Quienes dan las gracias suelen subestimar cuánto significan para quien las recibe. Escribe una nota ahora y envíala como quieras.',
+ ltoL:'¿Para quién es?',lwhatL:'¿Qué hizo?',lhowL:'¿Qué cambió para ti?',lfromL:'De parte de',
+ ltoP:'Sra. Okafor',lwhatP:'Te quedaste después de clase para ayudarme con las fracciones cuando estaba a punto de rendirme.',
+ lhowP:'Todavía lo recuerdo cada vez que me atasco con algo. En parte me dediqué a la ingeniería gracias a ti.',lfromP:'Sam',
+ lNote:'Los campos vacíos muestran un texto de ejemplo en la carta.',lcopy:'Copiar la carta',
+ whyH:'Por qué estas prácticas',whyLede:'Cada una ha sido estudiada. Los efectos son modestos, no mágicos, pero son reales, y se suman cuando mucha gente las practica.',
+ care:'<b>Si ahora mismo las cosas pesan,</b> estos ejercicios no sustituyen el apoyo de otras personas. Busca a alguien de confianza o a un profesional. Si estás en crisis, llama al número de emergencias de tu país; en EE. UU. puedes llamar o enviar un mensaje de texto al 988 para contactar con la Suicide &amp; Crisis Lifeline.',
+ foot1:'Lit windows. Compártelo con quien creas que le puede gustar.',
+ foot2:'Sin cuentas, sin rastreo. Tus notas nunca salen de este dispositivo. <a href="https://github.com/slopgineer/lit-windows">Código fuente en GitHub</a>.'
+};
+const I18N=[['data-i18n','html'],['data-i18n-ph','placeholder'],['data-i18n-aria','aria-label']];
+const tagged=()=>document.querySelectorAll('[data-i18n],[data-i18n-ph],[data-i18n-aria]');
+tagged().forEach(el=>{for(const [a,p] of I18N){const k=el.getAttribute(a);if(k&&!(k in EN))EN[k]=p==='html'?el.innerHTML:el.getAttribute(p)}});
+let lang='en',qLang=null;
+try{qLang=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(qLang==='en'||qLang==='es')lang=qLang;
+else if(ES_READY){qLang=null;if(st.lang)lang=st.lang;else{try{if(/^es(-|$)/i.test(navigator.language||''))lang='es'}catch(e){}}}
+else qLang=null;
+const T=(k,...a)=>{const v=lang==='es'&&k in ES?ES[k]:EN[k];return typeof v==='function'?v(...a):v};
+const LOC=()=>{const n=(navigator.language||'').toLowerCase();return lang==='es'?(n.startsWith('es')?navigator.language:'es'):(n.startsWith('en')?undefined:'en')};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function applyStatic(){
+ document.documentElement.lang=lang;
+ tagged().forEach(el=>{for(const [a,p] of I18N){const k=el.getAttribute(a);if(!k)continue;const v=T(k);if(p==='html'){if(el.innerHTML!==v)el.innerHTML=v}else el.setAttribute(p,v)}});
+ document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang?'true':'false'));
+}
+applyStatic();
 
 /* ---------- dates (local) ---------- */
 const now=new Date();
@@ -327,7 +450,7 @@ const pad=n=>String(n).padStart(2,'0');
 const keyOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const today=keyOf(now);
 const dayNo=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5);
-const nice=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})};
+const nice=k=>{const [y,m,d]=k.split('-').map(Number);return cap(new Date(y,m-1,d).toLocaleDateString(LOC(),{weekday:'long',month:'long',day:'numeric'}))};
 
 /* ---------- daily prompts ---------- */
 const KIND=[
@@ -702,12 +825,12 @@ const COMMON=[
 ];
 // days[date].alt = {kind:n, ...} counts how many times "Show me another" was pressed for a task today
 const TASKS=[
- {id:'kind',label:'One kind act',list:KIND,off:0,tail:''},
- {id:'good',label:'Three good things',list:GOOD,off:5,tail:' Write it in the notebook below.'},
- {id:'common',label:'One step toward understanding',list:COMMON,off:11,tail:''}
+ {id:'kind',list:KIND,off:0,tail:''},
+ {id:'good',list:GOOD,off:5,tail:'goodTail'},
+ {id:'common',list:COMMON,off:11,tail:''}
 ];
 const altOf=id=>{const a=st.days[today]&&st.days[today].alt;const n=a&&a[id];return Number.isInteger(n)&&n>0?n:0};
-const textOf=t=>t.list[(dayNo+t.off+altOf(t.id))%t.list.length]+t.tail;
+const textOf=t=>t.list[(dayNo+t.off+altOf(t.id))%t.list.length]+(t.tail?T(t.tail):'');
 
 /* ---------- village ---------- */
 const HOUSES=[
@@ -741,9 +864,9 @@ const rank=wins.map((_,i)=>i).sort((a,b)=>((a*37+11)%97)-((b*37+11)%97)).reduce(
 const doneToday=()=>st.days[today]||{};
 function renderTasks(){
  const d=doneToday();
- $('tasks').innerHTML=TASKS.map(t=>`<div class="task"><span class="kind">${esc(t.label)}</span><p id="tx-${t.id}">${esc(textOf(t))}</p><div class="acts"><button type="button" data-t="${t.id}" aria-pressed="${d[t.id]?'true':'false'}">${d[t.id]?'Done, thank you':'Mark as done'}</button><button type="button" class="alt" data-alt="${t.id}" aria-describedby="tx-${t.id}">Show me another</button></div></div>`).join('');
+ $('tasks').innerHTML=TASKS.map(t=>`<div class="task"><span class="kind">${esc(T('task_'+t.id))}</span><p id="tx-${t.id}">${esc(textOf(t))}</p><div class="acts"><button type="button" data-t="${t.id}" aria-pressed="${d[t.id]?'true':'false'}">${esc(T(d[t.id]?'doneThanks':'markDone'))}</button><button type="button" class="alt" data-alt="${t.id}" aria-describedby="tx-${t.id}">${esc(T('another'))}</button></div></div>`).join('');
  const n=TASKS.filter(t=>d[t.id]).length;
- $('status').textContent=n===3?'Today: all 3 done. The whole village is lit.':`Today: ${n} of 3 done`;
+ $('status').textContent=n===3?T('statusAll'):T('statusN',n);
  const litCount=Math.round(wins.length*n/3);
  wins.forEach((w,i)=>w.classList.toggle('lit',rank[i]<litCount));
  // a day counts when any of the three practices was done (a reflection alone doesn't)
@@ -762,9 +885,9 @@ function renderWeek(){
  for(let i=6;i>=0;i--){
   const c=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i),k=keyOf(c),d=st.days[k]||{};
   const on=TASKS.map(t=>d[t.id]===true),n=on.filter(Boolean).length;
-  const long=c.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  const long=nice(k);
   const w=(x,y,j)=>`<rect class="wl${on[j]?' on':''}" x="${x}" y="${y}" width="7" height="7" rx="1.5"/>`;
-  out.push(`<li${i===0?' class="now" aria-current="date"':''}><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M3 18 L20 4 L37 18Z" fill="#a9789f"/><rect x="7" y="18" width="26" height="24" fill="#f8ece9"/>${w(11,22,0)}${w(22,22,1)}${w(16.5,32,2)}</svg>${esc(c.toLocaleDateString(undefined,{weekday:'short'}))}<span class="sr">, ${esc(long)}: ${n} of 3 practices</span></li>`);
+  out.push(`<li${i===0?' class="now" aria-current="date"':''}><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M3 18 L20 4 L37 18Z" fill="#a9789f"/><rect x="7" y="18" width="26" height="24" fill="#f8ece9"/>${w(11,22,0)}${w(22,22,1)}${w(16.5,32,2)}</svg>${esc(cap(c.toLocaleDateString(LOC(),{weekday:'short'})))}<span class="sr">${esc(T('weekSr',long,n))}</span></li>`);
  }
  $('week').innerHTML=out.join('');
 }
@@ -776,7 +899,7 @@ $('tasks').addEventListener('click',e=>{
  const d={...doneToday()};d[b.dataset.t]=!d[b.dataset.t];st.days[today]=d;save();renderTasks();
  const nb=document.querySelector(`button[data-t="${b.dataset.t}"]`);if(nb)nb.focus();
 });
-$('dateLine').textContent=nice(today)+'. A new set appears every day.';
+const showDate=()=>{$('dateLine').textContent=T('dateLine',nice(today))};
 
 /* ---------- journal ---------- */
 // reflections after the meditation live with their day: days[date].feel = {text, t}
@@ -786,24 +909,24 @@ function renderJournal(){
  const feels=Object.keys(st.days).filter(feelOf).map(k=>({t:feelOf(k).t||0,k,f:feelOf(k)}));
  const list=[...goods,...feels].sort((a,b)=>b.t-a.t);
  $('entries').innerHTML=list.length?list.map(x=>{
-  if(x.f){const day=esc(nice(x.k));return `<li><div class="top"><span>${day}</span><button type="button" data-feel="${esc(x.k)}" aria-label="Delete the reflection from ${day}">Delete</button></div><p class="feel"><small>After widening the circle:</small> ${esc(x.f.text)}</p></li>`}
-  const e=x.e,day=esc(nice(e.d||today));
-  return `<li><div class="top"><span>${day}</span><button type="button" data-del="${esc(e.t)}" aria-label="Delete the entry from ${day}">Delete</button></div><ol>${(e.items||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${e.why?`<small>Why: ${esc(e.why)}</small>`:''}</li>`;
- }).join(''):'<li class="empty">Your good things and reflections will collect here, newest first.</li>';
+  if(x.f){const day=nice(x.k);return `<li><div class="top"><span>${esc(day)}</span><button type="button" data-feel="${esc(x.k)}" aria-label="${esc(T('delFeel',day))}">${esc(T('del'))}</button></div><p class="feel"><small>${esc(T('afterCircle'))}</small> ${esc(x.f.text)}</p></li>`}
+  const e=x.e,day=nice(e.d||today);
+  return `<li><div class="top"><span>${esc(day)}</span><button type="button" data-del="${esc(e.t)}" aria-label="${esc(T('delEntry',day))}">${esc(T('del'))}</button></div><ol>${(e.items||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${e.why?`<small>${esc(T('why'))} ${esc(e.why)}</small>`:''}</li>`;
+ }).join(''):`<li class="empty">${esc(T('empty'))}</li>`;
 }
 $('jform').addEventListener('submit',e=>{
  e.preventDefault();
  const items=['g1','g2','g3'].map(i=>$(i).value.trim()).filter(Boolean);
- if(!items.length){$('jmsg').textContent='Write at least one good thing first.';return}
+ if(!items.length){$('jmsg').textContent=T('needOne');return}
  st.journal.push({d:today,t:Date.now(),items,why:$('gwhy').value.trim()});
  const d={...doneToday(),good:true};st.days[today]=d;save();
  ['g1','g2','g3','gwhy'].forEach(i=>$(i).value='');
- $('jmsg').textContent='Saved. A window just lit up.';
+ $('jmsg').textContent=T('savedGood');
  renderJournal();renderTasks();
 });
 $('entries').addEventListener('click',e=>{
  const b=e.target.closest('button[data-del],button[data-feel]');if(!b)return;
- if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to delete';return}
+ if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=T('sure');return}
  if(b.dataset.feel){const d={...st.days[b.dataset.feel]};delete d.feel;st.days[b.dataset.feel]=d}
  else st.journal=st.journal.filter(x=>String(x.t)!==b.dataset.del);
  save();renderJournal();renderTasks();
@@ -813,30 +936,30 @@ $('entries').addEventListener('click',e=>{
 /* ---------- keep a copy / move devices ---------- */
 const DATE=/^\d{4}-\d{2}-\d{2}$/;
 const asText=()=>{
- const lines=['Lit windows notebook',''];
+ const lines=[T('nbTitle'),''];
  const goods=st.journal.map(e=>({t:e.t||0,k:e.d||today,e}));
  const feels=Object.keys(st.days).filter(feelOf).map(k=>({t:feelOf(k).t||0,k,f:feelOf(k)}));
  [...goods,...feels].sort((a,b)=>a.t-b.t).forEach(x=>{
   lines.push(nice(x.k));
-  if(x.f)lines.push('  After widening the circle: '+x.f.text);
-  else{(x.e.items||[]).forEach((it,i)=>lines.push('  '+(i+1)+'. '+it));if(x.e.why)lines.push('  Why: '+x.e.why)}
+  if(x.f)lines.push('  '+T('afterCircle')+' '+x.f.text);
+  else{(x.e.items||[]).forEach((it,i)=>lines.push('  '+(i+1)+'. '+it));if(x.e.why)lines.push('  '+T('why')+' '+x.e.why)}
   lines.push('');
  });
- if(lines.length===2)lines.push('(No entries yet.)');
+ if(lines.length===2)lines.push(T('noEntries'));
  return lines.join('\n');
 };
 const asCode=()=>JSON.stringify({app:'litwindows',v:1,days:st.days,journal:st.journal});
-async function share(text,label){
+async function share(text,done){
  const o=$('xOut');o.value=text;o.hidden=false;
- try{await navigator.clipboard.writeText(text);$('xMsg').textContent=label+' copied. Paste it somewhere safe.'}
- catch(e){o.focus();o.select();$('xMsg').textContent='Copying isn\'t allowed here. The text is selected below: copy it by hand.'}
+ try{await navigator.clipboard.writeText(text);$('xMsg').textContent=T(done)}
+ catch(e){o.focus();o.select();$('xMsg').textContent=T('noCopySel')}
 }
-$('xText').addEventListener('click',()=>share(asText(),'Notebook'));
-$('xCode').addEventListener('click',()=>share(asCode(),'Backup code'));
+$('xText').addEventListener('click',()=>share(asText(),'copiedNb'));
+$('xCode').addEventListener('click',()=>share(asCode(),'copiedCode'));
 // merge a backup into what is here; only known fields with the right types are taken
 function restore(raw){
- let p;try{p=JSON.parse(raw)}catch(e){return 'That doesn\'t look like a backup code. Paste the whole code, starting with {.'}
- if(!p||typeof p!=='object'||(p.app&&p.app!=='litwindows'))return 'That code isn\'t from Lit windows.';
+ let p;try{p=JSON.parse(raw)}catch(e){return [false,T('badCode')]}
+ if(!p||typeof p!=='object'||(p.app&&p.app!=='litwindows'))return [false,T('notOurs')];
  const days=p.days&&typeof p.days==='object'?p.days:{},journal=Array.isArray(p.journal)?p.journal:[];
  let nd=0,nj=0;
  for(const k of Object.keys(days)){
@@ -855,13 +978,13 @@ function restore(raw){
   st.journal.push({d:typeof e.d==='string'&&DATE.test(e.d)?e.d:today,t,items,why:typeof e.why==='string'?e.why.trim().slice(0,500):''});have.add(String(t));nj++;
  }
  save();renderJournal();renderTasks();
- return nd||nj?`Restored: ${nj} notebook ${nj===1?'entry':'entries'} and ${nd} ${nd===1?'day':'days'} added or updated.`:'Nothing new in that code: everything in it is already here.';
+ return [true,nd||nj?T('restored',nj,nd):T('nothingNew')];
 }
 $('xRestore').addEventListener('click',()=>{
  const raw=$('xIn').value.trim();
- if(!raw){$('xMsg').textContent='Paste a backup code into the box first.';return}
- const msg=restore(raw);$('xMsg').textContent=msg;
- if(msg.startsWith('Restored')||msg.startsWith('Nothing new'))$('xIn').value='';
+ if(!raw){$('xMsg').textContent=T('pasteFirst');return}
+ const [done,msg]=restore(raw);$('xMsg').textContent=msg;
+ if(done)$('xIn').value='';
 });
 
 /* ---------- loving-kindness ---------- */
@@ -876,19 +999,20 @@ $('circles').innerHTML=CIRCLES.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}
 const BREATHS=3,IN=4000,OUT=6000;
 let timer=null,step=0;
 const orb=$('orb');
-function stopB(msg){clearTimeout(timer);timer=null;orb.classList.remove('in','out');$('orbTxt').textContent='Ready';document.querySelectorAll('.circles li').forEach(l=>l.classList.remove('now'));$('bStart').textContent='Start';if(msg)$('phrase').textContent=msg}
+$('orbTxt').textContent=T('ready');$('bStart').textContent=T('start');$('phrase').textContent=T('pressStart');
+function stopB(msg){clearTimeout(timer);timer=null;orb.classList.remove('in','out');$('orbTxt').textContent=T('ready');document.querySelectorAll('.circles li').forEach(l=>l.classList.remove('now'));$('bStart').textContent=T('start');if(msg)$('phrase').textContent=msg}
 function tick(){
  const total=CIRCLES.length*BREATHS*2;
- if(step>=total){stopB('Done. Notice how you feel. Thank you for widening the circle.');showReflect();return}
+ if(step>=total){stopB(T('sessionDone'));showReflect();return}
  const ci=Math.floor(step/(BREATHS*2)),inhale=step%2===0;
  document.querySelectorAll('.circles li').forEach((l,i)=>l.classList.toggle('now',i===ci));
  if(step%(BREATHS*2)===0)$('phrase').textContent=CIRCLES[ci][2];
  orb.classList.toggle('in',inhale);orb.classList.toggle('out',!inhale);
- $('orbTxt').textContent=inhale?'Breathe in':'Breathe out';
+ $('orbTxt').textContent=T(inhale?'breatheIn':'breatheOut');
  if($('cueSr').checked)$('cue').textContent=$('orbTxt').textContent;
  step++;timer=setTimeout(tick,inhale?IN:OUT);
 }
-$('bStart').addEventListener('click',()=>{if(timer){stopB('Paused. Press start to begin again.');return}$('fform').hidden=true;step=0;$('bStart').textContent='Pause';tick()});
+$('bStart').addEventListener('click',()=>{if(timer){stopB(T('paused'));return}$('fform').hidden=true;step=0;$('bStart').textContent=T('pause');tick()});
 // optional one-line reflection, offered only when a full session ends
 function showReflect(){
  const f=feelOf(today);
@@ -897,12 +1021,12 @@ function showReflect(){
 $('fform').addEventListener('submit',e=>{
  e.preventDefault();
  const text=$('feel').value.trim().slice(0,200);
- if(!text){$('fmsg').textContent='Write a word or two first, or choose Not now.';return}
+ if(!text){$('fmsg').textContent=T('feelNeed');return}
  st.days[today]={...doneToday(),feel:{text,t:Date.now()}};save();renderJournal();
- $('fmsg').textContent='Saved in your notebook.';
+ $('fmsg').textContent=T('feelSaved');
 });
-$('fskip').addEventListener('click',()=>{$('fform').hidden=true;$('phrase').textContent='Press start when you\'re ready.';$('bStart').focus()});
-$('bStop').addEventListener('click',()=>{$('fform').hidden=true;stopB('Press start when you\'re ready.')});
+$('fskip').addEventListener('click',()=>{$('fform').hidden=true;$('phrase').textContent=T('pressStart');$('bStart').focus()});
+$('bStop').addEventListener('click',()=>{$('fform').hidden=true;stopB(T('pressStart'))});
 
 /* ---------- talk ---------- */
 const STEPS=[
@@ -921,7 +1045,8 @@ const SWAP=[
  ['Why would anyone believe that?','What worries you most about this?'],
  ['I know what you\'re going to say.','I don\'t want to guess. What do you actually think?']
 ];
-$('swap').innerHTML='<div class="h" role="row"><span role="columnheader">Instead of</span><span role="columnheader">Try</span></div>'+SWAP.map(([a,b])=>`<div role="row"><s role="cell">${esc(a)}</s><span role="cell">${esc(b)}</span></div>`).join('');
+const renderSwap=()=>{$('swap').innerHTML=`<div class="h" role="row"><span role="columnheader">${esc(T('swapInstead'))}</span><span role="columnheader">${esc(T('swapTry'))}</span></div>`+SWAP.map(([a,b])=>`<div role="row"><s role="cell">${esc(a)}</s><span role="cell">${esc(b)}</span></div>`).join('')};
+renderSwap();
 
 /* ---------- picture a good conversation (imagined contact), self-paced ---------- */
 const IMAGINE=[
@@ -933,9 +1058,9 @@ const IMAGINE=[
 let im=0;
 function showImagine(){
  const done=im>=IMAGINE.length;
- $('imN').textContent=done?'Done':`Step ${im+1} of ${IMAGINE.length}`;
- $('imT').textContent=done?'Thank you. If a chance comes to have a conversation like that for real, you might find it easier than you expect.':IMAGINE[im];
- $('imNext').hidden=done;$('imNext').textContent=im===IMAGINE.length-1?'Finish':'Next';
+ $('imN').textContent=done?T('imDone'):T('imStep',im+1,IMAGINE.length);
+ $('imT').textContent=done?T('imEnd'):IMAGINE[im];
+ $('imNext').hidden=done;$('imNext').textContent=T(im===IMAGINE.length-1?'imFinish':'imNext');
  $('imAgain').hidden=im===0;
 }
 $('imNext').addEventListener('click',()=>{im++;showImagine();if(im>=IMAGINE.length)$('imAgain').focus()});
@@ -945,14 +1070,14 @@ showImagine();
 /* ---------- repair: apology builder + forgiveness steps ---------- */
 function apology(){
  const v=i=>$(i).value.trim()||$(i).placeholder;
- return `I'm sorry. ${v('apWhat')}\n\n${v('apOwn')}\n\n${v('apFix')}`;
+ return T('apology',v('apWhat'),v('apOwn'),v('apFix'));
 }
 const showApology=()=>{$('apPreview').textContent=apology()};
 $('aform').addEventListener('input',showApology);
 $('aform').addEventListener('submit',e=>e.preventDefault());
 $('apCopy').addEventListener('click',async()=>{
- try{await navigator.clipboard.writeText(apology());$('apMsg').textContent='Copied. Say it in your own voice, or send it.'}
- catch(e){$('apMsg').textContent='Copying isn\'t allowed here. Select the apology text and copy it by hand.'}
+ try{await navigator.clipboard.writeText(apology());$('apMsg').textContent=T('apCopied')}
+ catch(e){$('apMsg').textContent=T('apNoCopy')}
 });
 showApology();
 const FSTEPS=[
@@ -968,14 +1093,14 @@ $('fsteps').innerHTML=FSTEPS.map(([a,b],i)=>`<li><span class="n" aria-hidden="tr
 function letter(){
  const v=i=>$(i).value.trim();
  const to=v('lto')||$('lto').placeholder,what=v('lwhat')||$('lwhat').placeholder,how=v('lhow')||$('lhow').placeholder,from=v('lfrom')||$('lfrom').placeholder;
- return `Dear ${to},\n\nI've been meaning to tell you this for a while. ${what}\n\n${how}\n\nI don't think I ever properly thanked you, so: thank you. It mattered more than you probably know.\n\nWith gratitude,\n${from}`;
+ return T('letter',to,what,how,from);
 }
 const showLetter=()=>{$('preview').textContent=letter()};
 $('lform').addEventListener('input',showLetter);
 $('lform').addEventListener('submit',e=>e.preventDefault());
 $('lcopy').addEventListener('click',async()=>{
- try{await navigator.clipboard.writeText(letter());$('copied').textContent='Copied. Now send it.'}
- catch(e){$('copied').textContent='Copying isn\'t allowed here. Select the letter text and copy it by hand.'}
+ try{await navigator.clipboard.writeText(letter());$('copied').textContent=T('lCopied')}
+ catch(e){$('copied').textContent=T('lNoCopy')}
 });
 showLetter();
 
@@ -1003,7 +1128,19 @@ const EVG=[
 // EV texts are trusted literals (they contain &amp; entities), never user input
 $('ev').innerHTML=EVG.map(([g,list],i)=>`<h3 class="evg" id="evg${i}">${g}</h3><ul class="ev" aria-labelledby="evg${i}">${list.map(([h,p,c])=>`<li><h4>${h}</h4><p>${p}</p><cite>${c}</cite></li>`).join('')}</ul>`).join('');
 
-renderTasks();renderJournal();
+showDate();renderTasks();renderJournal();
+
+/* ---------- language switch: re-render everything in place, keeping what the person typed ---------- */
+function setLang(l){
+ if(l!=='en'&&l!=='es')return;
+ lang=l;st.lang=l;save();
+ applyStatic();showDate();renderTasks();renderJournal();renderSwap();showImagine();showApology();showLetter();
+ if(!timer){$('orbTxt').textContent=T('ready');$('bStart').textContent=T('start');$('phrase').textContent=T($('fform').hidden?'pressStart':'sessionDone')}
+ else $('bStart').textContent=T('pause');
+ ['jmsg','xMsg','fmsg','apMsg','copied'].forEach(i=>{$(i).textContent=''});
+}
+$('langs').addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(b)setLang(b.dataset.lang)});
+$('langs').hidden=!(ES_READY||qLang);
 
 /* ---------- offline + install (public site only; the artifact sandbox refuses service workers) ---------- */
 try{if((location.protocol==='https:'||location.hostname==='localhost')&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}

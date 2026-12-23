@@ -148,6 +148,28 @@ addEventListener('load',async()=>{
   $('imAgain').click();
   ok($('imN').textContent==='Step 1 of 4'&&document.activeElement===$('imNext'),'Start over returns to step 1 with focus on Next');
   ok(/Miles & Crisp, 2014/.test($('imagine').textContent),'imagined-contact exercise is cited');
+
+  // language: English by default; Spanish switch re-renders in place and keeps what was typed
+  ok(document.documentElement.lang==='en'&&$('langs').hidden,'English by default; the language switch stays hidden until Spanish is complete');
+  const tags=[...document.querySelectorAll('[data-i18n],[data-i18n-ph],[data-i18n-aria]')];
+  const snap=el=>[el.hasAttribute('data-i18n')?el.innerHTML:null,el.hasAttribute('data-i18n-ph')?el.placeholder:null,el.hasAttribute('data-i18n-aria')?el.getAttribute('aria-label'):null];
+  const en0=new Map(tags.map(el=>[el,snap(el)]));
+  $('lto').value='Ana';$('lform').dispatchEvent(new Event('input'));
+  document.querySelector('#langs button[data-lang="es"]').click();
+  ok(document.documentElement.lang==='es','choosing Español sets <html lang="es">');
+  const same=tags.filter(el=>{const a=en0.get(el),b=snap(el);return a.some((v,i)=>v!==null&&v===b[i])&&el.getAttribute('data-i18n-ph')!=='lfromP'});
+  ok(!same.length,'every tagged interface string has a Spanish version'+(same.length?' (missing: '+same.map(e=>e.getAttribute('data-i18n')||e.getAttribute('data-i18n-ph')||e.getAttribute('data-i18n-aria')).join(', ')+')':''));
+  ok($('todayH').textContent==='Las tres de hoy'&&/^Hoy: \d de 3 hechas/.test($('status').textContent),'headings and status line switch to Spanish');
+  ok(/Marcar como hecho|Hecho, gracias/.test(document.querySelector('button[data-t="kind"]').textContent)&&document.querySelector('button[data-alt]').textContent==='Muéstrame otra','task buttons switch to Spanish');
+  ok($('preview').textContent.startsWith('Hola, Ana:')&&$('lto').value==='Ana','the letter switches language and keeps what was typed');
+  ok(document.querySelector('#langs button[data-lang="es"]').getAttribute('aria-pressed')==='true','the switch shows Español as chosen');
+  let st4={};try{st4=JSON.parse(localStorage.getItem('litwindows.v1'))}catch(err){}
+  ok(st4.lang==='es'&&st4.days&&Array.isArray(st4.journal),'language choice saved as an extra field; days and journal kept');
+  $('xCode').click();await wait(30);
+  ok(!('lang' in JSON.parse($('xOut').value)),'backup code carries only notebook data');
+  document.querySelector('#langs button[data-lang="en"]').click();
+  ok(document.documentElement.lang==='en'&&$('todayH').textContent==='Today\'s three'&&$('preview').textContent.startsWith('Dear Ana,'),'switching back restores English');
+  ok(tags.every(el=>JSON.stringify(snap(el))===JSON.stringify(en0.get(el))),'English text is restored exactly');
   localStorage.removeItem('litwindows.v1');
  }catch(err){r.push('FAIL exception: '+err.message)}
  const o=document.createElement('pre');o.id='__t';o.textContent=r.join('\n');document.body.append(o);

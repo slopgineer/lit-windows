@@ -1,24 +1,27 @@
 #!/usr/bin/env bash
 # Screenshots site/index.html in headless Chromium so you can look at it with an image viewer (or Claude's Read tool).
 #
-#   scripts/screenshot.sh <width> <light|dark> [section-id]
+#   scripts/screenshot.sh <width> <light|dark> [section-id] [en|es]
 #
 #   width       viewport width in px, e.g. 360, 720, 1280
 #   theme       light or dark (sets data-theme on <html>, as the artifact viewer does)
 #   section-id  optional: show only the band (<header>/<section>/<footer>) with this id, with its
 #               hidden elements revealed, e.g. "breathe" to see the reflection form
+#               (pass "" for the whole page when you also want a language)
+#   language    optional: opens the page with ?lang=en or ?lang=es
 #
 # Output: site/.shots/<width>-<theme>[-<section>].png (git-ignored). Prints the path.
 set -eu
 cd "$(dirname "$0")/.."
-W="${1:?width}"; THEME="${2:?light or dark}"; SEC="${3:-}"
+W="${1:?width}"; THEME="${2:?light or dark}"; SEC="${3:-}"; LNG="${4:-}"
+case "$LNG" in ''|en|es) ;; *) echo "language: en or es" >&2; exit 2;; esac
 case "$W" in ''|*[!0-9]*) echo "width must be a number" >&2; exit 2;; esac
 case "$THEME" in light|dark) ;; *) echo "theme must be light or dark" >&2; exit 2;; esac
 case "$SEC" in *[!a-zA-Z0-9_-]*) echo "section id: letters, digits, - and _ only" >&2; exit 2;; esac
 export PATH="/snap/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 CHROME="$(command -v chromium || command -v chromium-browser || command -v google-chrome)"
 mkdir -p site/.shots
-OUT="site/.shots/${W}-${THEME}${SEC:+-$SEC}.png"
+OUT="site/.shots/${W}-${THEME}${SEC:+-$SEC}${LNG:+-$LNG}.png"
 TMP="site/.shot-tmp.html"
 INJECT=""
 if [ -n "$SEC" ]; then
@@ -34,7 +37,7 @@ print(p)
 EOF
 H=$([ -n "$SEC" ] && echo 4000 || echo 9000)
 timeout 120 "$CHROME" --headless --disable-gpu --no-sandbox --hide-scrollbars --virtual-time-budget=4000 \
-  --window-size="$W,$H" --screenshot="$PWD/$OUT" "file://$PWD/$TMP" >/dev/null 2>&1 || true
+  --window-size="$W,$H" --screenshot="$PWD/$OUT" "file://$PWD/$TMP${LNG:+?lang=$LNG}" >/dev/null 2>&1 || true
 rm -f "$TMP"
 python3 - "$OUT" <<'EOF'
 # Trim the empty space below the page so the image isn't mostly blank.
