@@ -14,6 +14,7 @@ It's free and private, and it works offline, in English and Spanish (chosen from
 - **Widen the circle**: a 2.5-minute guided loving-kindness meditation, with an optional reflection afterwards.
 - **Talking across a divide**: five moves and phrase swaps for disagreements, a note on asking rather than guessing, and a two-minute "picture a good conversation" exercise.
 - **Repair**: an apology builder that puts taking responsibility first, and gentle steps for forgiving, when you're ready.
+- **For you**: a "best possible self" writing exercise with a gentle 10-minute timer (nothing you write there is saved).
 - **Say thank you**: builds a gratitude letter you can copy and send.
 - **Why these practices**: the research behind each one, with sources and honest effect sizes.
 

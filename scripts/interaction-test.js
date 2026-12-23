@@ -153,6 +153,29 @@ addEventListener('load',async()=>{
   ok($('imN').textContent==='Step 1 of 4'&&document.activeElement===$('imNext'),'Start over returns to step 1 with focus on Next');
   ok(/Miles & Crisp, 2014/.test($('imagine').textContent),'imagined-contact exercise is cited');
 
+  // for you: best possible self with a 10-minute timer
+  ok(document.querySelector('.jump a[href="#self"]')&&$('bpsClock').textContent==='10:00'&&$('bpsGo').textContent==='Start the 10-minute timer'&&$('bpsReset').hidden,'best possible self starts with a 10:00 timer and a section link');
+  $('bpsCopy').click();await wait(10);
+  ok(/Write something first/.test($('bpsCopied').textContent),'copying an empty page asks for writing first');
+  const realNow=Date.now;
+  $('bpsGo').click();
+  ok($('bpsGo').textContent==='Pause'&&/ten minutes/.test($('bpsMsg').textContent)&&!$('bpsReset').hidden,'starting the timer announces it and offers Pause and Reset');
+  Date.now=()=>realNow()+4*60e3;await wait(300);
+  ok(/^[56]:\d\d$/.test($('bpsClock').textContent),'the timer counts down by the clock ('+$('bpsClock').textContent+')');
+  $('bpsGo').click();
+  const paused=$('bpsClock').textContent;
+  Date.now=()=>realNow()+8*60e3;await wait(300);
+  ok($('bpsGo').textContent==='Resume'&&$('bpsClock').textContent===paused,'Pause stops the countdown and offers Resume');
+  $('bpsGo').click();$('bpsGo').focus();
+  Date.now=()=>realNow()+20*60e3;await wait(300);
+  ok($('bpsClock').textContent==='0:00'&&/Ten minutes are up/.test($('bpsMsg').textContent)&&$('bpsGo').hidden,'when time is up it says so gently and hides the start button');
+  ok(document.activeElement===$('bpsReset'),'focus moves to Reset if it was on the hidden button');
+  Date.now=realNow;
+  $('bpsReset').click();
+  ok($('bpsClock').textContent==='10:00'&&!$('bpsGo').hidden&&$('bpsReset').hidden&&document.activeElement===$('bpsGo'),'Reset returns to 10:00 with focus on Start');
+  ok(/King, 2001/.test($('bps').textContent)&&/Meevissen, Peters & Alberts, 2011/.test($('bps').textContent),'best possible self is cited');
+  ok(!/bps/i.test(localStorage.getItem('litwindows.v1')||''),'nothing from best possible self is stored');
+
   // language: English by default; Spanish switch re-renders in place and keeps what was typed
   ok(document.documentElement.lang==='en'&&!$('langs').hidden&&document.querySelector('#langs button[data-lang="en"]').getAttribute('aria-pressed')==='true','English for an English browser, with a visible language switch');
   ok([...document.querySelectorAll('#langs button')].every(b=>b.getBoundingClientRect().height>=44)&&$('langs').getAttribute('aria-label')==='Language','language buttons are 44px tall and labelled as a group');
@@ -178,6 +201,7 @@ addEventListener('load',async()=>{
   ok(document.querySelector('#steps h3').textContent==='Pregunta primero'&&document.querySelector('#fsteps h4').textContent==='Nombra la herida','conversation and forgiveness steps in Spanish');
   ok(/Simplemente te equivocas/.test($('swap').textContent)&&document.querySelectorAll('#swap [role=row]').length===7&&/En vez de/.test($('swap').textContent),'phrase swaps in Spanish');
   ok(/^Piensa en un grupo/.test($('imT').textContent)&&$('imN').textContent==='Paso 1 de 4','imagined-contact steps in Spanish');
+  ok($('bpsGo').textContent==='Empezar el temporizador de 10 minutos'&&$('bpsH').textContent==='Tu mejor yo posible','best possible self in Spanish');
   const evEs=[...document.querySelectorAll('#ev cite')].map(c=>c.textContent);
   ok(document.querySelector('#ev h3.evg').textContent==='Amabilidad y generosidad'&&JSON.stringify(evEs)===JSON.stringify(cites),'evidence in Spanish, citations unchanged');
   $('bStart').click();

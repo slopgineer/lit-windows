@@ -116,6 +116,11 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 .imag .imt{font:600 22px/1.35 Fraunces,Georgia,serif;margin:0 0 18px;min-height:4em}
 .sub{margin-top:clamp(40px,6vw,64px)}
 
+/* for you */
+.clock{margin:0;font-weight:700}.clock span:first-child{font:600 28px/1 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums}
+#bpsText{min-height:200px}
+#bpsMsg{min-height:1.5em;margin:10px 0 6px}
+
 /* evidence */
 .evg{margin:clamp(32px,5vw,48px) 0 0;font-size:clamp(22px,2.6vw,26px)}
 .ev{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
@@ -154,7 +159,7 @@ footer p{margin:0}
     <h1>Lit windows</h1>
     <p data-i18n="heroP">Three small things a day: one kind act, three good things, and one step toward understanding someone different. Each one you finish lights a window.</p>
     <p class="status" id="status" aria-live="polite">Today: 0 of 3 done</p>
-    <nav class="jump" aria-label="Sections" data-i18n-aria="navAria"><a href="#today" data-i18n="navToday">Today</a><a href="#good" data-i18n="navGood">Notebook</a><a href="#breathe" data-i18n="navBreathe">Meditation</a><a href="#talk" data-i18n="navTalk">Conversations</a><a href="#repair" data-i18n="navRepair">Repair</a><a href="#letter" data-i18n="navLetter">Thank you</a><a href="#why" data-i18n="navWhy">Research</a></nav>
+    <nav class="jump" aria-label="Sections" data-i18n-aria="navAria"><a href="#today" data-i18n="navToday">Today</a><a href="#good" data-i18n="navGood">Notebook</a><a href="#breathe" data-i18n="navBreathe">Meditation</a><a href="#talk" data-i18n="navTalk">Conversations</a><a href="#repair" data-i18n="navRepair">Repair</a><a href="#self" data-i18n="navSelf">For you</a><a href="#letter" data-i18n="navLetter">Thank you</a><a href="#why" data-i18n="navWhy">Research</a></nav>
   </div>
   <svg id="scene" viewBox="0 130 1200 310" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A village of different houses on a hill at dusk. Windows light up as you finish today's practices." data-i18n-aria="sceneAria">
     <circle cx="930" cy="240" r="62" fill="var(--sun)" opacity=".9"/>
@@ -279,6 +284,26 @@ footer p{margin:0}
   </div>
 </section>
 
+<section class="band" id="self" aria-labelledby="selfH">
+  <div class="wrap">
+    <h2 id="selfH" data-i18n="selfH">For you</h2>
+    <p class="lede" data-i18n="selfLede">Quiet exercises just for you, for whenever you have a few minutes.</p>
+    <div class="two">
+      <div id="bps">
+        <h3 id="bpsH" data-i18n="bpsH">Your best possible self</h3>
+        <p data-i18n="bpsP">Imagine your life a few years from now, after things have gone as well as they realistically could. You worked hard and things worked out. Write about what that life is like: not a fantasy, but a good future you can believe in.</p>
+        <p class="note" data-i18n="bpsIdeas">If you're stuck: Who is around you? What does an ordinary day look like? What are you proud of? What helped you get there?</p>
+        <label for="bpsText" data-i18n="bpsL">Write here <small>(not saved: it stays only until you leave the page)</small></label>
+        <textarea id="bpsText" placeholder="It's a weekday morning a few years from now. I wake up and…" data-i18n-ph="bpsPh"></textarea>
+        <div class="row" style="margin-top:14px"><p class="clock"><span id="bpsClock" role="timer">10:00</span> <span data-i18n="bpsLeft">left</span></p><button class="main" id="bpsGo" type="button">Start the 10-minute timer</button><button id="bpsReset" type="button" hidden data-i18n="bpsReset">Reset</button></div>
+        <p id="bpsMsg" class="note" aria-live="polite"></p>
+        <div class="row"><button id="bpsCopy" type="button" data-i18n="bpsCopy">Copy what I wrote</button><span id="bpsCopied" class="note" aria-live="polite"></span></div>
+        <p class="note" style="margin-top:18px" data-i18n="bpsCite">In one study, people who wrote about their best possible future self for 20 minutes on four days in a row were in a better mood afterwards than people who wrote about a neutral topic. In another, imagining a best possible self for a few minutes a day over two weeks made people a little more optimistic. <cite class="blk">King, 2001, Personality and Social Psychology Bulletin; Meevissen, Peters &amp; Alberts, 2011, Journal of Behavior Therapy and Experimental Psychiatry</cite></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band dark" id="letter" aria-labelledby="letH">
   <div class="wrap two">
     <form id="lform">
@@ -357,7 +382,11 @@ const EN={
  apology:(w,o,f)=>`I'm sorry. ${w}\n\n${o}\n\n${f}`,
  apCopied:'Copied. Say it in your own voice, or send it.',apNoCopy:'Copying isn\'t allowed here. Select the apology text and copy it by hand.',
  letter:(to,what,how,from)=>`Dear ${to},\n\nI've been meaning to tell you this for a while. ${what}\n\n${how}\n\nI don't think I ever properly thanked you, so: thank you. It mattered more than you probably know.\n\nWith gratitude,\n${from}`,
- lCopied:'Copied. Now send it.',lNoCopy:'Copying isn\'t allowed here. Select the letter text and copy it by hand.'
+ lCopied:'Copied. Now send it.',lNoCopy:'Copying isn\'t allowed here. Select the letter text and copy it by hand.',
+ bpsStart:'Start the 10-minute timer',bpsPause:'Pause',bpsResume:'Resume',
+ bpsStarted:'Timer started: ten minutes. Write whatever comes; spelling doesn\'t matter.',bpsPaused:'Paused.',
+ bpsUp:'Ten minutes are up. Finish your thought; there\'s no rush.',
+ bpsCopied:'Copied. Keep it somewhere you can find it again.',bpsNoCopy:'Copying isn\'t allowed here. Select your text and copy it by hand.',bpsEmpty:'Write something first.'
 };
 const ES={
  task_kind:'Un acto amable',task_good:'Tres cosas buenas',task_common:'Un paso hacia el entendimiento',
@@ -384,6 +413,10 @@ const ES={
  apCopied:'Copiado. Dilo con tu propia voz, o envíalo.',apNoCopy:'Aquí no se permite copiar. Selecciona el texto de la disculpa y cópialo a mano.',
  letter:(to,what,how,from)=>`Hola, ${to}:\n\nHace tiempo que quería decirte esto. ${what}\n\n${how}\n\nCreo que nunca te di las gracias como es debido, así que: gracias. Significó más de lo que seguramente imaginas.\n\nCon gratitud,\n${from}`,
  lCopied:'Copiado. Ahora envíala.',lNoCopy:'Aquí no se permite copiar. Selecciona el texto de la carta y cópialo a mano.',
+ bpsStart:'Empezar el temporizador de 10 minutos',bpsPause:'Pausa',bpsResume:'Seguir',
+ bpsStarted:'Temporizador en marcha: diez minutos. Escribe lo que te venga; la ortografía no importa.',bpsPaused:'En pausa.',
+ bpsUp:'Ya pasaron los diez minutos. Termina tu idea, sin prisa.',
+ bpsCopied:'Copiado. Guárdalo donde puedas volver a encontrarlo.',bpsNoCopy:'Aquí no se permite copiar. Selecciona tu texto y cópialo a mano.',bpsEmpty:'Escribe algo primero.',
  // static text (keys match data-i18n* attributes in the HTML)
  heroP:'Tres cosas pequeñas al día: un acto amable, tres cosas buenas y un paso para entender a alguien diferente. Cada una que completas enciende una ventana.',
  langGroup:'Idioma',navAria:'Secciones',navToday:'Hoy',navGood:'Cuaderno',navBreathe:'Meditación',navTalk:'Conversaciones',navRepair:'Reparar',navLetter:'Gracias',navWhy:'Investigación',
@@ -418,6 +451,13 @@ const ES={
  forP:'Perdonar significa soltar el resentimiento y el deseo de que la otra persona sufra, por tu propio bien. No es excusar lo que pasó, ni olvidarlo, ni volver con alguien que te hizo daño. Puedes perdonar y mantener la distancia.',
  forCite:'Estos pasos están adaptados de programas estructurados de perdón. Un metaanálisis encontró que estos programas ayudaban a perdonar más que no recibir ningún tratamiento. <cite>Wade, Hoyt, Kidwell &amp; Worthington, 2014, Journal of Consulting and Clinical Psychology</cite>',
  forCare:'Si lo que te pasó fue grave, como maltrato o violencia, no le debes el perdón a nadie. Puede ayudarte hablarlo con un profesional o con alguien de confianza.',
+ navSelf:'Para ti',selfH:'Para ti',selfLede:'Ejercicios tranquilos solo para ti, para cuando tengas unos minutos.',
+ bpsH:'Tu mejor yo posible',
+ bpsP:'Imagina tu vida dentro de unos años, cuando las cosas hayan salido tan bien como podían salir de forma realista. Te esforzaste y todo salió bien. Escribe cómo es esa vida: no una fantasía, sino un buen futuro en el que puedas creer.',
+ bpsIdeas:'Si no sabes por dónde empezar: ¿Quién está a tu alrededor? ¿Cómo es un día normal? ¿De qué sientes orgullo? ¿Qué te ayudó a llegar ahí?',
+ bpsL:'Escribe aquí <small>(no se guarda: solo se queda hasta que salgas de la página)</small>',
+ bpsPh:'Es la mañana de un día entre semana, dentro de unos años. Me despierto y…',bpsLeft:'restantes',bpsReset:'Reiniciar',bpsCopy:'Copiar lo que escribí',
+ bpsCite:'En un estudio, quienes escribieron sobre su mejor yo posible en el futuro durante 20 minutos, cuatro días seguidos, estaban de mejor humor después que quienes escribieron sobre un tema neutro. En otro, imaginar un mejor yo posible unos minutos al día durante dos semanas hizo que la gente fuera un poco más optimista. <cite class="blk">King, 2001, Personality and Social Psychology Bulletin; Meevissen, Peters &amp; Alberts, 2011, Journal of Behavior Therapy and Experimental Psychiatry</cite>',
  letH:'Da las gracias',letP:'Quienes dan las gracias suelen subestimar cuánto significan para quien las recibe. Escribe una nota ahora y envíala como quieras.',
  ltoL:'¿Para quién es?',lwhatL:'¿Qué hizo?',lhowL:'¿Qué cambió para ti?',lfromL:'De parte de',
  ltoP:'Sra. Okafor',lwhatP:'Te quedaste después de clase para ayudarme con las fracciones cuando estaba a punto de rendirme.',
@@ -1505,6 +1545,36 @@ const FSTEPS_ES=[
 const renderFsteps=()=>{$('fsteps').innerHTML=pick(FSTEPS,FSTEPS_ES).map(([a,b],i)=>`<li><span class="n" aria-hidden="true">${i+1}</span><h4>${esc(a)}</h4><span class="note">${esc(b)}</span></li>`).join('')};
 renderFsteps();
 
+/* ---------- for you: best possible self, with a gentle 10-minute timer (nothing here is saved) ---------- */
+// the timer counts against a clock time, so it stays right even if the browser slows timers in a background tab
+const BPS_MS=10*60*1000;
+let bpsLeft=BPS_MS,bpsEnd=0,bpsT=null;
+const mmss=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+pad(s%60)};
+function bpsShow(){
+ $('bpsClock').textContent=mmss(bpsLeft);
+ $('bpsGo').textContent=T(bpsT?'bpsPause':bpsLeft<BPS_MS?'bpsResume':'bpsStart');
+ $('bpsGo').hidden=bpsLeft<=0;
+ $('bpsReset').hidden=bpsLeft===BPS_MS&&!bpsT;
+}
+function bpsTick(){
+ bpsLeft=Math.max(0,bpsEnd-Date.now());
+ if(bpsLeft<=0){bpsT=null;const f=document.activeElement===$('bpsGo');$('bpsMsg').textContent=T('bpsUp');bpsShow();if(f)$('bpsReset').focus();return}
+ bpsT=setTimeout(bpsTick,250);bpsShow();
+}
+$('bpsGo').addEventListener('click',()=>{
+ if(bpsT){clearTimeout(bpsT);bpsT=null;bpsLeft=Math.max(0,bpsEnd-Date.now());$('bpsMsg').textContent=T('bpsPaused');bpsShow();return}
+ if(bpsLeft===BPS_MS)$('bpsMsg').textContent=T('bpsStarted');else $('bpsMsg').textContent='';
+ bpsEnd=Date.now()+bpsLeft;bpsTick();
+});
+$('bpsReset').addEventListener('click',()=>{clearTimeout(bpsT);bpsT=null;bpsLeft=BPS_MS;$('bpsMsg').textContent='';bpsShow();$('bpsGo').focus()});
+$('bpsCopy').addEventListener('click',async()=>{
+ const t=$('bpsText').value.trim();
+ if(!t){$('bpsCopied').textContent=T('bpsEmpty');return}
+ try{await navigator.clipboard.writeText(t);$('bpsCopied').textContent=T('bpsCopied')}
+ catch(e){$('bpsText').focus();$('bpsText').select();$('bpsCopied').textContent=T('bpsNoCopy')}
+});
+bpsShow();
+
 /* ---------- letter ---------- */
 function letter(){
  const v=i=>$(i).value.trim();
@@ -1574,10 +1644,10 @@ showDate();renderTasks();renderJournal();
 function setLang(l){
  if(l!=='en'&&l!=='es')return;
  lang=l;st.lang=l;save();
- applyStatic();showDate();renderTasks();renderJournal();renderCircles();renderSteps();renderSwap();showImagine();renderFsteps();renderEv();showApology();showLetter();
+ applyStatic();showDate();renderTasks();renderJournal();renderCircles();renderSteps();renderSwap();showImagine();renderFsteps();renderEv();showApology();showLetter();bpsShow();
  if(!timer){$('orbTxt').textContent=T('ready');$('bStart').textContent=T('start');$('phrase').textContent=T($('fform').hidden?'pressStart':'sessionDone')}
  else $('bStart').textContent=T('pause');
- ['jmsg','xMsg','fmsg','apMsg','copied'].forEach(i=>{$(i).textContent=''});
+ ['jmsg','xMsg','fmsg','apMsg','copied','bpsMsg','bpsCopied'].forEach(i=>{$(i).textContent=''});
 }
 $('langs').addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(b)setLang(b.dataset.lang)});
 $('langs').hidden=!(ES_READY||qLang);
