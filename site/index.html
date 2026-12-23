@@ -75,6 +75,8 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 .circles li b{color:var(--ink);min-width:9.5em}
 .circles li.now{color:var(--ink)}.circles li.now b{text-decoration:underline;text-decoration-color:var(--on);text-decoration-thickness:4px;text-underline-offset:6px}
 #phrase{font:600 22px/1.3 Fraunces,Georgia,serif;min-height:2.6em}
+.reflect{margin-top:20px;padding-top:6px;border-top:1px solid var(--line)}
+.entries .feel{margin:6px 0 0}
 
 /* talk */
 .steps{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:24px}
@@ -144,7 +146,7 @@ footer p{margin:0}
       <div class="row" style="margin-top:18px"><button class="main" type="submit">Save today's three</button><span id="jmsg" class="note" aria-live="polite"></span></div>
     </form>
     <div>
-      <h3>Your notebook</h3>
+      <h3 id="nbH" tabindex="-1">Your notebook</h3>
       <ul class="entries" id="entries"></ul>
     </div>
   </div>
@@ -158,6 +160,11 @@ footer p{margin:0}
       <ul class="circles" id="circles"></ul>
       <p id="phrase" aria-live="polite">Press start when you're ready.</p>
       <div class="row"><button class="main" id="bStart" type="button">Start</button><button id="bStop" type="button">Stop</button></div>
+      <form id="fform" class="reflect" hidden>
+        <label for="feel">How do you feel? <small>(optional, one line, saved in your notebook)</small></label>
+        <input id="feel" maxlength="200" autocomplete="off" placeholder="A little softer than before">
+        <div class="row" style="margin-top:12px"><button class="main" type="submit">Save</button><button id="fskip" type="button">Not now</button><span id="fmsg" class="note" aria-live="polite"></span></div>
+      </form>
     </div>
     <div class="orb" id="orb" aria-hidden="true"><span id="orbTxt">Ready</span></div>
   </div>
@@ -339,7 +346,8 @@ function renderTasks(){
  $('status').textContent=n===3?'Today: all 3 done. The whole village is lit.':`Today: ${n} of 3 done`;
  const litCount=Math.round(wins.length*n/3);
  wins.forEach((w,i)=>w.classList.toggle('lit',rank[i]<litCount));
- const days=Object.keys(st.days).filter(k=>Object.values(st.days[k]||{}).some(Boolean)).sort();
+ // a day counts when any of the three practices was done (a reflection alone doesn't)
+ const days=Object.keys(st.days).filter(k=>{const d=st.days[k];return d&&typeof d==='object'&&TASKS.some(t=>d[t.id]===true)}).sort();
  $('sDays').textContent=days.length;
  let run=0;const c=new Date(now.getFullYear(),now.getMonth(),now.getDate());
  if(!days.includes(today))c.setDate(c.getDate()-1);
@@ -355,9 +363,17 @@ $('tasks').addEventListener('click',e=>{
 $('dateLine').textContent=nice(today)+'. A new set appears every day.';
 
 /* ---------- journal ---------- */
+// reflections after the meditation live with their day: days[date].feel = {text, t}
+const feelOf=k=>{const f=st.days[k]&&st.days[k].feel;return f&&typeof f==='object'&&typeof f.text==='string'&&f.text?f:null};
 function renderJournal(){
- const list=[...st.journal].sort((a,b)=>(b.t||0)-(a.t||0));
- $('entries').innerHTML=list.length?list.map(e=>`<li><div class="top"><span>${esc(nice(e.d||today))}</span><button type="button" data-del="${esc(e.t)}" aria-label="Delete the entry from ${esc(nice(e.d||today))}">Delete</button></div><ol>${(e.items||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${e.why?`<small>Why: ${esc(e.why)}</small>`:''}</li>`).join(''):'<li class="empty">Your good things will collect here, newest first.</li>';
+ const goods=st.journal.map(e=>({t:e.t||0,e}));
+ const feels=Object.keys(st.days).filter(feelOf).map(k=>({t:feelOf(k).t||0,k,f:feelOf(k)}));
+ const list=[...goods,...feels].sort((a,b)=>b.t-a.t);
+ $('entries').innerHTML=list.length?list.map(x=>{
+  if(x.f){const day=esc(nice(x.k));return `<li><div class="top"><span>${day}</span><button type="button" data-feel="${esc(x.k)}" aria-label="Delete the reflection from ${day}">Delete</button></div><p class="feel"><small>After widening the circle:</small> ${esc(x.f.text)}</p></li>`}
+  const e=x.e,day=esc(nice(e.d||today));
+  return `<li><div class="top"><span>${day}</span><button type="button" data-del="${esc(e.t)}" aria-label="Delete the entry from ${day}">Delete</button></div><ol>${(e.items||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${e.why?`<small>Why: ${esc(e.why)}</small>`:''}</li>`;
+ }).join(''):'<li class="empty">Your good things and reflections will collect here, newest first.</li>';
 }
 $('jform').addEventListener('submit',e=>{
  e.preventDefault();
@@ -370,9 +386,12 @@ $('jform').addEventListener('submit',e=>{
  renderJournal();renderTasks();
 });
 $('entries').addEventListener('click',e=>{
- const b=e.target.closest('button[data-del]');if(!b)return;
+ const b=e.target.closest('button[data-del],button[data-feel]');if(!b)return;
  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to delete';return}
- st.journal=st.journal.filter(x=>String(x.t)!==b.dataset.del);save();renderJournal();renderTasks();
+ if(b.dataset.feel){const d={...st.days[b.dataset.feel]};delete d.feel;st.days[b.dataset.feel]=d}
+ else st.journal=st.journal.filter(x=>String(x.t)!==b.dataset.del);
+ save();renderJournal();renderTasks();
+ $('nbH').focus();
 });
 
 /* ---------- loving-kindness ---------- */
@@ -390,7 +409,7 @@ const orb=$('orb');
 function stopB(msg){clearTimeout(timer);timer=null;orb.classList.remove('in','out');$('orbTxt').textContent='Ready';document.querySelectorAll('.circles li').forEach(l=>l.classList.remove('now'));$('bStart').textContent='Start';if(msg)$('phrase').textContent=msg}
 function tick(){
  const total=CIRCLES.length*BREATHS*2;
- if(step>=total){stopB('Done. Notice how you feel. Thank you for widening the circle.');return}
+ if(step>=total){stopB('Done. Notice how you feel. Thank you for widening the circle.');showReflect();return}
  const ci=Math.floor(step/(BREATHS*2)),inhale=step%2===0;
  document.querySelectorAll('.circles li').forEach((l,i)=>l.classList.toggle('now',i===ci));
  if(step%(BREATHS*2)===0)$('phrase').textContent=CIRCLES[ci][2];
@@ -398,8 +417,21 @@ function tick(){
  $('orbTxt').textContent=inhale?'Breathe in':'Breathe out';
  step++;timer=setTimeout(tick,inhale?IN:OUT);
 }
-$('bStart').addEventListener('click',()=>{if(timer){stopB('Paused. Press start to begin again.');return}step=0;$('bStart').textContent='Pause';tick()});
-$('bStop').addEventListener('click',()=>stopB('Press start when you\'re ready.'));
+$('bStart').addEventListener('click',()=>{if(timer){stopB('Paused. Press start to begin again.');return}$('fform').hidden=true;step=0;$('bStart').textContent='Pause';tick()});
+// optional one-line reflection, offered only when a full session ends
+function showReflect(){
+ const f=feelOf(today);
+ $('feel').value=f?f.text:'';$('fmsg').textContent='';$('fform').hidden=false;
+}
+$('fform').addEventListener('submit',e=>{
+ e.preventDefault();
+ const text=$('feel').value.trim().slice(0,200);
+ if(!text){$('fmsg').textContent='Write a word or two first, or choose Not now.';return}
+ st.days[today]={...doneToday(),feel:{text,t:Date.now()}};save();renderJournal();
+ $('fmsg').textContent='Saved in your notebook.';
+});
+$('fskip').addEventListener('click',()=>{$('fform').hidden=true;$('phrase').textContent='Press start when you\'re ready.';$('bStart').focus()});
+$('bStop').addEventListener('click',()=>{$('fform').hidden=true;stopB('Press start when you\'re ready.')});
 
 /* ---------- talk ---------- */
 const STEPS=[
