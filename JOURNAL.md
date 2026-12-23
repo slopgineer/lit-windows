@@ -31,3 +31,6 @@ Added three KIND prompts and two COMMON prompts that nudge past small talk (what
 
 ## 2026-12-23: compliments and reaching out (autopilot)
 Two evidence entries: people underestimate how good a sincere compliment makes the other person feel and overestimate the awkwardness (Boothby & Bohns, 2021, PSPB), and underestimate how much a short message or small gift is appreciated, especially as a surprise (Liu, Rim, Min & Min, 2023, JPSP). Four KIND prompts in the same spirit (35 kind prompts now). The evidence list has 12 entries, so grouping it by section (in "Later") is due soon. Next: giving to someone else.
+
+## 2026-12-23: give to someone else (autopilot)
+Evidence entry: people asked to spend a small sum on someone else were happier by evening than those who spent it on themselves, with similar links in many countries (Dunn, Aknin & Norton, 2008, Science; Aknin et al., 2013, JPSP). Two KIND prompts about giving a little, each offering a no-cost alternative (time, a skill, a kind word) because many people have nothing to spare. Next: awe walk.
