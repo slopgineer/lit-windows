@@ -8,14 +8,13 @@ Research items list the studies to cite. Describe effects modestly, cite authors
 The project is done when every box below is ticked. An autopilot session that ticks the last one creates `autopilot/STOP` containing "End state reached" and stops; after that only the owner restarts work.
 - [x] Public at https://slopgineer.github.io/lit-windows/, installable (manifest, icons) and fully usable offline (service worker), with self-hosted fonts and a link-preview image. (2026-12-23)
 - [x] Every item in "Next" below is done. (The original research list, finished 2026-12-23. "Next" now holds only the work toward the remaining boxes below.)
-- [ ] At least 120 prompts for each daily practice, all universal, concrete and kind.
+- [x] At least 120 prompts for each daily practice, all universal, concrete and kind. (2026-12-23: kind 122, good 120, common 122; asserted by the tests.)
 - [ ] A Spanish version, chosen automatically from `navigator.language`, with a language switch.
 - [x] Contributor docs: `CONTRIBUTING.md` (how to run checks, the honesty and inclusion rules, how to suggest a correction) and a GitHub issue template for "a claim looks wrong". (Note: the publish gate refuses autopilot commits that touch `.github/`, so the autopilot drafts the template in `docs/` and the owner moves it to `.github/ISSUE_TEMPLATE/`.) (2026-12-23: both written. **Owner action:** `git mv docs/ISSUE_TEMPLATE .github/ISSUE_TEMPLATE` and push it by hand, then update the link in CONTRIBUTING.md.)
 - [ ] A final review pass: every section checked at 360px and 1280px in light and dark, keyboard-only use end to end, nothing below 4.5:1 text contrast, and `scripts/check.sh` green.
 - [ ] A "Citations to verify" list at the bottom of this file naming every study cited on the page, for the owner or a session with web access to check against the papers. (Autopilot sessions have no network, so they cannot verify citations themselves.)
 
 ## Next (toward the End state)
-- [ ] **COMMON prompts to 120**: same rules, no partisan positions; include shared-identity prompts (neighbours, parents, fans of the same team, people from the same town). Tests assert the count.
 - [ ] **Spanish, part 1: language machinery and interface text.** A string table for every fixed interface string, language chosen from `navigator.language` (Spanish for `es*`), a labelled switch in the header, the choice saved as an optional new field `lang` in `litwindows.v1` (keep `days` and `journal` untouched), and `<html lang>` updated. Tests for the switch and the default.
 - [ ] **Spanish, part 2: the daily prompts** (all three lists, same order and length as English so a day's prompt matches across languages).
 - [ ] **Spanish, part 3: section content**: meditation, conversation guide, repair, letter, evidence text (citations stay as published).
@@ -53,3 +52,4 @@ The project is done when every box below is ticked. An autopilot session that ti
 - [x] Contributor docs: `CONTRIBUTING.md` (how to report a wrong claim, the rules, running checks, pull requests) and a "claim looks wrong" issue template in `docs/ISSUE_TEMPLATE/` for the owner to move. README lists Repair and the new conversation tools. (2026-12-23)
 - [x] KIND prompts to 122, checked by hand against the existing ones for near-duplicates. Tests assert a minimum count per list (kind 120; raise good and common as they grow), no duplicates, and complete sentences under 200 characters. (2026-12-23)
 - [x] GOOD prompts to 120, including savouring prompts (slow down, linger on details, share it, take a mental photograph). (2026-12-23)
+- [x] COMMON prompts to 122: curiosity and fairness across faith, generation, culture, ability and politics, with no side taken, plus shared-identity prompts (neighbours, fans, the same town, the same bus). The Later item "Shared identity" is covered by these prompts; it stays in Later only for a possible cited evidence entry. (2026-12-23)
