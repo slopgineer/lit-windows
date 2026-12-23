@@ -195,6 +195,11 @@ footer p{margin:0}
       <label for="g3" data-i18n="g3L">Third</label><input id="g3" autocomplete="off" placeholder="Finished the hard email" data-i18n-ph="g3P">
       <label for="gwhy" data-i18n="gwhyL">Why did they happen? <small>(optional)</small></label><input id="gwhy" autocomplete="off" placeholder="I asked for help instead of struggling alone" data-i18n-ph="gwhyP">
       <div class="row" style="margin-top:18px"><button class="main" type="submit" data-i18n="gSave">Save today's three</button><span id="jmsg" class="note" aria-live="polite"></span></div>
+      <aside class="ask" id="savour" aria-labelledby="savH">
+        <h3 id="savH" data-i18n="savH">Savour it</h3>
+        <p data-i18n="savP">Noticing a good thing is the start. To let it last a little longer: slow down and stay with it, notice the details, tell someone about it, or take a mental photograph to look back on later. Psychologists call this savouring, and have described many ways people do it.</p>
+        <cite>Bryant &amp; Veroff, 2007, Savoring: A New Model of Positive Experience</cite>
+      </aside>
     </form>
     <div>
       <h3 id="nbH" tabindex="-1" data-i18n="nbH">Your notebook</h3>
@@ -438,7 +443,8 @@ const ES={
  goodH:'Tres cosas buenas',goodP:'Antes de dormir, anota tres cosas que hoy salieron bien, por pequeñas que sean, y por qué pasaron. Fijarte en ellas es la práctica.',
  g1L:'Primera cosa buena',g2L:'Segunda',g3L:'Tercera',gwhyL:'¿Por qué pasaron? <small>(opcional)</small>',
  g1P:'El conductor del autobús me esperó',g2P:'Sopa con mi hermana',g3P:'Terminé el correo difícil',gwhyP:'Pedí ayuda en vez de luchar a solas',
- gSave:'Guardar las tres de hoy',nbH:'Tu cuaderno',moveS:'Guardar una copia o pasar a otro dispositivo',
+ gSave:'Guardar las tres de hoy',
+ savH:'Saboréalo',savP:'Fijarte en algo bueno es el comienzo. Para que dure un poco más: ve más despacio y quédate en ese momento, fíjate en los detalles, cuéntaselo a alguien o toma una fotografía mental para recordarlo después. En psicología a esto se le llama saborear (en inglés, <i lang="en">savoring</i>), y se han descrito muchas maneras de hacerlo.',nbH:'Tu cuaderno',moveS:'Guardar una copia o pasar a otro dispositivo',
  moveP:'Tu cuaderno vive solo en este navegador. Cópialo para guardarlo a salvo, o pega un código de respaldo de otro dispositivo para traer aquí tus entradas. No se sube nada.',
  xText:'Copiar como texto',xCode:'Copiar código de respaldo',xOutL:'Texto copiado',xInL:'Pega un código de respaldo para restaurar',xRestore:'Restaurar',
  breH:'Ampliar el círculo',breP:'Una meditación de bondad amorosa de unos dos minutos y medio. Inhala mientras crece la luz y exhala mientras se calma, deseando el bien a cada persona, una tras otra.',

@@ -126,6 +126,7 @@ addEventListener('load',async()=>{
   ok(cites.some(c=>/Dunn, Aknin & Norton, 2008, Science/.test(c)),'prosocial spending evidence is cited');
   ok(cites.some(c=>/Sturm et al., 2022, Emotion/.test(c)),'awe walk evidence is cited');
   ok(/Eyal, Steffel & Epley, 2018/.test(($('ask')||{}).textContent||'')&&$('talk').contains($('ask')),'"Ask, don\'t guess" callout sits in the conversation guide, cited');
+  ok($('good').contains($('savour'))&&/Bryant & Veroff, 2007/.test($('savour').textContent)&&/tell someone/.test($('savour').textContent),'savouring note in the notebook section, cited');
   ok([...document.querySelectorAll('#swap [role=row]')].some(r=>/What do you actually think/.test(r.textContent)),'swap table has the ask-don\'t-guess row');
 
   // repair: apology builder and forgiveness steps
