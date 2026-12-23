@@ -15,7 +15,6 @@ The project is done when every box below is ticked. An autopilot session that ti
 - [ ] A "Citations to verify" list at the bottom of this file naming every study cited on the page, for the owner or a session with web access to check against the papers. (Autopilot sessions have no network, so they cannot verify citations themselves.)
 
 ## Next
-- [ ] **Awe walk**: a GOOD prompt ("On a walk, look for one thing that's vast or surprising") and an evidence entry: weekly 15-minute awe walks raised prosocial positive emotions in older adults over eight weeks. Sturm et al., 2022, Emotion.
 - [ ] **Repair: apologising and forgiving**: a new section after "Talking across a divide". Apology: a short builder whose most important part is taking responsibility (Lewicki, Polin & Lount, 2016, Negotiation and Conflict Management Research). Forgiveness: a few steps adapted from structured forgiveness programmes, with the note that forgiving doesn't mean excusing or reconciling. Wade, Hoyt, Kidwell & Worthington, 2014, Journal of Consulting and Clinical Psychology (meta-analysis: these programmes help people forgive more than no treatment does). Add interaction tests.
 - [ ] **Picture a good conversation**: a 2-minute guided imagined-contact exercise (imagine a relaxed, positive conversation with a stranger from a group you rarely meet). Crisp & Turner, 2009, American Psychologist; Miles & Crisp, 2014, Group Processes & Intergroup Relations (meta-analysis, small reliable effects on attitudes).
 
@@ -46,3 +45,4 @@ The project is done when every box below is ticked. An autopilot session that ti
 - [x] Ask, don't guess: a cited callout in "Talking across a divide" (Eyal, Steffel & Epley, 2018) and a sixth swap row. Section screenshots are now tall enough to show whole sections at 360px. (2026-12-23)
 - [x] Compliments and reaching out: two evidence entries (Boothby & Bohns, 2021; Liu, Rim, Min & Min, 2023) and four KIND prompts. (2026-12-23)
 - [x] Give to someone else: an evidence entry (Dunn, Aknin & Norton, 2008; Aknin et al., 2013) and two KIND prompts, each with a no-cost alternative. (2026-12-23)
+- [x] Awe walk: two GOOD prompts (one works from a window, for people who can't walk) and an evidence entry (Sturm et al., 2022, Emotion). (2026-12-23)

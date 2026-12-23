@@ -34,3 +34,6 @@ Two evidence entries: people underestimate how good a sincere compliment makes t
 
 ## 2026-12-23: give to someone else (autopilot)
 Evidence entry: people asked to spend a small sum on someone else were happier by evening than those who spent it on themselves, with similar links in many countries (Dunn, Aknin & Norton, 2008, Science; Aknin et al., 2013, JPSP). Two KIND prompts about giving a little, each offering a no-cost alternative (time, a skill, a kind word) because many people have nothing to spare. Next: awe walk.
+
+## 2026-12-23: awe walk (autopilot)
+Two GOOD prompts about noticing something vast or surprising; the first says "on a walk, or simply looking out of a window" so it works for people who can't walk. Evidence entry: in an eight-week study, older adults on weekly 15-minute awe walks reported more joy and prosocial emotions than those on ordinary walks (Sturm et al., 2022, Emotion). Next: the Repair section (apology and forgiveness).
