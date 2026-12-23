@@ -154,7 +154,8 @@ addEventListener('load',async()=>{
   ok(/Miles & Crisp, 2014/.test($('imagine').textContent),'imagined-contact exercise is cited');
 
   // language: English by default; Spanish switch re-renders in place and keeps what was typed
-  ok(document.documentElement.lang==='en'&&$('langs').hidden,'English by default; the language switch stays hidden until Spanish is complete');
+  ok(document.documentElement.lang==='en'&&!$('langs').hidden&&document.querySelector('#langs button[data-lang="en"]').getAttribute('aria-pressed')==='true','English for an English browser, with a visible language switch');
+  ok([...document.querySelectorAll('#langs button')].every(b=>b.getBoundingClientRect().height>=44)&&$('langs').getAttribute('aria-label')==='Language','language buttons are 44px tall and labelled as a group');
   const tags=[...document.querySelectorAll('[data-i18n],[data-i18n-ph],[data-i18n-aria]')];
   const snap=el=>[el.hasAttribute('data-i18n')?el.innerHTML:null,el.hasAttribute('data-i18n-ph')?el.placeholder:null,el.hasAttribute('data-i18n-aria')?el.getAttribute('aria-label'):null];
   const en0=new Map(tags.map(el=>[el,snap(el)]));
@@ -172,6 +173,16 @@ addEventListener('load',async()=>{
    ok(steps===CNT[id]&&seen.size===steps&&[...seen].every(t=>!EN_PROMPTS[id].has(t)&&/[.?!]["”]?$/.test(t)&&t.length<=220),`${id} prompts in Spanish: same count as English (${steps}), no duplicates, all translated`);
   }
   ok(/Anótalo en el cuaderno de abajo\.$/.test($('tx-good').textContent),'the good-things prompt ends with the Spanish notebook hint');
+  // section content
+  ok(document.querySelector('#circles li b').textContent==='A ti'&&document.querySelectorAll('#circles li').length===5,'meditation circles in Spanish');
+  ok(document.querySelector('#steps h3').textContent==='Pregunta primero'&&document.querySelector('#fsteps h4').textContent==='Nombra la herida','conversation and forgiveness steps in Spanish');
+  ok(/Simplemente te equivocas/.test($('swap').textContent)&&document.querySelectorAll('#swap [role=row]').length===7&&/En vez de/.test($('swap').textContent),'phrase swaps in Spanish');
+  ok(/^Piensa en un grupo/.test($('imT').textContent)&&$('imN').textContent==='Paso 1 de 4','imagined-contact steps in Spanish');
+  const evEs=[...document.querySelectorAll('#ev cite')].map(c=>c.textContent);
+  ok(document.querySelector('#ev h3.evg').textContent==='Amabilidad y generosidad'&&JSON.stringify(evEs)===JSON.stringify(cites),'evidence in Spanish, citations unchanged');
+  $('bStart').click();
+  ok(/^Que yo esté a salvo/.test($('phrase').textContent)&&$('orbTxt').textContent==='Inhala','meditation runs in Spanish');
+  $('bStop').click();
   let st4={};try{st4=JSON.parse(localStorage.getItem('litwindows.v1'))}catch(err){}
   ok(st4.lang==='es'&&st4.days&&Array.isArray(st4.journal),'language choice saved as an extra field; days and journal kept');
   $('xCode').click();await wait(30);

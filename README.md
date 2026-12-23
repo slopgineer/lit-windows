@@ -4,7 +4,7 @@
 
 **Open it:** https://slopgineer.github.io/lit-windows/
 
-It's free and private, and it works offline. You can install it on your phone or computer from your browser's menu ("Add to Home Screen" or "Install").
+It's free and private, and it works offline, in English and Spanish (chosen from your browser's language, with a switch at the top; add `?lang=es` to a link to share the Spanish version). You can install it on your phone or computer from your browser's menu ("Add to Home Screen" or "Install").
 
 ![A village of small houses on a hill at dusk, every window lit](site/og.png)
 

@@ -328,9 +328,10 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 /* ---------- language ----------
    English is the source: static text lives in the HTML (tagged data-i18n / data-i18n-ph / data-i18n-aria) and is
    captured into EN at start; strings built in script are in EN below. ES holds Spanish; a missing key falls back to English.
-   ES_READY stays false until every part of the Spanish version is done (ROADMAP.md): until then Spanish is only
-   reachable with ?lang=es, for testing, and the switch stays hidden. */
-const ES_READY=false;
+   The language comes from ?lang=en|es if given, else the saved choice, else navigator.language (Spanish for es*).
+   ES_READY=false would hide the switch and turn off detection (Spanish reachable only with ?lang=es), for a future
+   language that is still being translated. */
+const ES_READY=true;
 const EN={
  task_kind:'One kind act',task_good:'Three good things',task_common:'One step toward understanding',
  goodTail:' Write it in the notebook below.',markDone:'Mark as done',doneThanks:'Done, thank you',another:'Show me another',
@@ -437,6 +438,8 @@ else qLang=null;
 const T=(k,...a)=>{const v=lang==='es'&&k in ES?ES[k]:EN[k];return typeof v==='function'?v(...a):v};
 const LOC=()=>{const n=(navigator.language||'').toLowerCase();return lang==='es'?(n.startsWith('es')?navigator.language:'es'):(n.startsWith('en')?undefined:'en')};
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+// section content lists: the Spanish one is used only when it lines up item for item with the English one
+const pick=(en,es)=>lang==='es'&&es.length===en.length?es:en;
 function applyStatic(){
  document.documentElement.lang=lang;
  tagged().forEach(el=>{for(const [a,p] of I18N){const k=el.getAttribute(a);if(!k)continue;const v=T(k);if(p==='html'){if(el.innerHTML!==v)el.innerHTML=v}else el.setAttribute(p,v)}});
@@ -1369,7 +1372,15 @@ const CIRCLES=[
  ['Someone you find hard','only if it feels right','Start small; this is not approval. May you, too, be safe, well and at ease.'],
  ['Everyone, everywhere','the whole world','May all people, near and far, be safe, well and at ease.']
 ];
-$('circles').innerHTML=CIRCLES.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('');
+const CIRCLES_ES=[
+ ['A ti','primero, siempre','Que yo esté a salvo. Que yo esté bien. Que yo esté en paz.'],
+ ['A alguien que quieres','alguien que te hace sonreír','Que estés a salvo. Que estés bien. Que estés en paz.'],
+ ['A alguien que apenas conoces','una cara conocida','Alguien del barrio, de una caja, una cara del autobús. Que estés a salvo, bien y en paz.'],
+ ['A alguien que te cuesta','solo si te parece bien','Empieza poco a poco; esto no es dar tu aprobación. Que tú también estés a salvo, bien y en paz.'],
+ ['A todo el mundo, en todas partes','el mundo entero','Que todas las personas, cerca y lejos, estén a salvo, bien y en paz.']
+];
+const renderCircles=()=>{$('circles').innerHTML=pick(CIRCLES,CIRCLES_ES).map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')};
+renderCircles();
 const BREATHS=3,IN=4000,OUT=6000;
 let timer=null,step=0;
 const orb=$('orb');
@@ -1380,7 +1391,7 @@ function tick(){
  if(step>=total){stopB(T('sessionDone'));showReflect();return}
  const ci=Math.floor(step/(BREATHS*2)),inhale=step%2===0;
  document.querySelectorAll('.circles li').forEach((l,i)=>l.classList.toggle('now',i===ci));
- if(step%(BREATHS*2)===0)$('phrase').textContent=CIRCLES[ci][2];
+ if(step%(BREATHS*2)===0)$('phrase').textContent=pick(CIRCLES,CIRCLES_ES)[ci][2];
  orb.classList.toggle('in',inhale);orb.classList.toggle('out',!inhale);
  $('orbTxt').textContent=T(inhale?'breatheIn':'breatheOut');
  if($('cueSr').checked)$('cue').textContent=$('orbTxt').textContent;
@@ -1410,7 +1421,15 @@ const STEPS=[
  ['Share a story','A moment that shaped your view persuades more gently than a statistic.'],
  ['Name what you share','A value you both hold, even if you differ on how to honour it.']
 ];
-$('steps').innerHTML=STEPS.map(([a,b],i)=>`<li><span class="n" aria-hidden="true">${i+1}</span><h3>${esc(a)}</h3>${b.startsWith('"')?`<q>${esc(b.slice(1,-1))}</q>`:`<span class="note">${esc(b)}</span>`}</li>`).join('');
+const STEPS_ES=[
+ ['Pregunta primero','"¿Qué es lo que más te importa de esto?"'],
+ ['Escucha hasta el final','No prepares tu respuesta mientras habla la otra persona. Deja que el silencio se asiente.'],
+ ['Devuélvelo con tus palabras','"Entonces, lo que entiendo es… ¿lo he entendido bien?"'],
+ ['Comparte una historia','Un momento que dio forma a tu opinión convence con más suavidad que una estadística.'],
+ ['Nombra lo que hay en común','Un valor que defienden ambas personas, aunque difieran en cómo honrarlo.']
+];
+const renderSteps=()=>{$('steps').innerHTML=pick(STEPS,STEPS_ES).map(([a,b],i)=>`<li><span class="n" aria-hidden="true">${i+1}</span><h3>${esc(a)}</h3>${b.startsWith('"')?`<q>${esc(b.slice(1,-1))}</q>`:`<span class="note">${esc(b)}</span>`}</li>`).join('')};
+renderSteps();
 const SWAP=[
  ['You\'re just wrong.','I see it differently. Can I tell you why, and then hear why you see it your way?'],
  ['People like you always…','What experiences brought you to that view?'],
@@ -1419,7 +1438,15 @@ const SWAP=[
  ['Why would anyone believe that?','What worries you most about this?'],
  ['I know what you\'re going to say.','I don\'t want to guess. What do you actually think?']
 ];
-const renderSwap=()=>{$('swap').innerHTML=`<div class="h" role="row"><span role="columnheader">${esc(T('swapInstead'))}</span><span role="columnheader">${esc(T('swapTry'))}</span></div>`+SWAP.map(([a,b])=>`<div role="row"><s role="cell">${esc(a)}</s><span role="cell">${esc(b)}</span></div>`).join('')};
+const SWAP_ES=[
+ ['Simplemente te equivocas.','Yo lo veo de otra manera. ¿Te cuento por qué, y luego me cuentas por qué lo ves así?'],
+ ['La gente como tú siempre…','¿Qué experiencias te llevaron a esa opinión?'],
+ ['Eso es ridículo.','¿Qué tendría que ser cierto para que eso tuviera sentido? Ayúdame a entenderlo.'],
+ ['Da igual. Olvídalo.','No creo que hoy lleguemos a un acuerdo, pero me alegra que lo hayamos hablado.'],
+ ['¿Cómo puede alguien creerse eso?','¿Qué es lo que más te preocupa de esto?'],
+ ['Ya sé lo que vas a decir.','No quiero adivinarlo. ¿Qué piensas de verdad?']
+];
+const renderSwap=()=>{$('swap').innerHTML=`<div class="h" role="row"><span role="columnheader">${esc(T('swapInstead'))}</span><span role="columnheader">${esc(T('swapTry'))}</span></div>`+pick(SWAP,SWAP_ES).map(([a,b])=>`<div role="row"><s role="cell">${esc(a)}</s><span role="cell">${esc(b)}</span></div>`).join('')};
 renderSwap();
 
 /* ---------- picture a good conversation (imagined contact), self-paced ---------- */
@@ -1429,11 +1456,17 @@ const IMAGINE=[
  'Imagine the two of you talking, relaxed and friendly. What do you ask them? What do they tell you? Find one thing you have in common.',
  'Notice how the conversation feels as it ends. Hold on to one thing you learned about them.'
 ];
+const IMAGINE_ES=[
+ 'Piensa en un grupo de personas con quienes casi nunca pasas tiempo: otra fe o ninguna, otra generación, otras ideas políticas, otro país u otro origen.',
+ 'Imagina que conoces a una persona de ese grupo en un sitio corriente: una parada de autobús, una sala de espera, una fila para el café. Imagina el lugar con detalle.',
+ 'Imagina una charla entre esa persona y tú, relajada y amable. ¿Qué le preguntas? ¿Qué te cuenta? Encuentra una cosa en común.',
+ 'Fíjate en cómo se siente la conversación al terminar. Quédate con una cosa que aprendiste de esa persona.'
+];
 let im=0;
 function showImagine(){
  const done=im>=IMAGINE.length;
  $('imN').textContent=done?T('imDone'):T('imStep',im+1,IMAGINE.length);
- $('imT').textContent=done?T('imEnd'):IMAGINE[im];
+ $('imT').textContent=done?T('imEnd'):pick(IMAGINE,IMAGINE_ES)[im];
  $('imNext').hidden=done;$('imNext').textContent=T(im===IMAGINE.length-1?'imFinish':'imNext');
  $('imAgain').hidden=im===0;
 }
@@ -1461,7 +1494,15 @@ const FSTEPS=[
  ['Choose it','Write one line, just for you, about what you are setting down.'],
  ['Hold on gently','Old feelings may come back. That isn\'t failure. Remind yourself of the choice you made.']
 ];
-$('fsteps').innerHTML=FSTEPS.map(([a,b],i)=>`<li><span class="n" aria-hidden="true">${i+1}</span><h4>${esc(a)}</h4><span class="note">${esc(b)}</span></li>`).join('');
+const FSTEPS_ES=[
+ ['Nombra la herida','Di con claridad, para ti, lo que pasó y cómo te afectó. No le quites importancia.'],
+ ['Intenta entender','Sin excusarlo, pregúntate qué presiones, miedos o historia pudo haber detrás.'],
+ ['Recuerda cuando te perdonaron','Piensa en una vez que hiciste daño a alguien y esa persona lo dejó ir. El perdón es algo que das, no algo que la otra persona tenga que ganarse.'],
+ ['Elígelo','Escribe una línea, solo para ti, sobre lo que estás soltando.'],
+ ['Sostenlo con suavidad','Los viejos sentimientos pueden volver. Eso no es fracasar. Recuerda la decisión que tomaste.']
+];
+const renderFsteps=()=>{$('fsteps').innerHTML=pick(FSTEPS,FSTEPS_ES).map(([a,b],i)=>`<li><span class="n" aria-hidden="true">${i+1}</span><h4>${esc(a)}</h4><span class="note">${esc(b)}</span></li>`).join('')};
+renderFsteps();
 
 /* ---------- letter ---------- */
 function letter(){
@@ -1499,8 +1540,32 @@ const EVG=[
  ['We misjudge the other side','Partisans overestimate how much the other side dislikes them. Correcting that mistaken belief reduced negative assumptions about the other side\'s motives.','Lees &amp; Cikara, 2020, Nature Human Behaviour'],
  ['Contact reduces prejudice','A meta-analysis of more than 500 studies found that contact between members of different groups typically reduces prejudice.','Pettigrew &amp; Tropp, 2006, Journal of Personality and Social Psychology']]]
 ];
+// Spanish: [group title, [[heading, finding], ...]] in the same order; citations always come from EVG, as published
+const EVG_ES=[
+ ['Amabilidad y generosidad',[
+ ['Los pequeños actos amables benefician a quien los hace','Un metaanálisis de experimentos encontró que hacer actos amables tiene un efecto positivo, de pequeño a mediano, en el bienestar de quien los hace.'],
+ ['Dar puede sentar mejor que recibir','Personas que recibieron una pequeña suma para gastarla en otra persona estaban más felices al final del día que quienes debían gastarla en sí mismas. Estudios posteriores encontraron relaciones parecidas en muchos países, ricos y pobres. La cantidad no tenía que ser grande.'],
+ ['Los cumplidos sientan mejor de lo que tememos','Quienes hacían un cumplido sincero subestimaban lo bien que haría sentir a la otra persona, y sobrestimaban lo incómodo que sería el momento.'],
+ ['Dar señales de vida se agradece','Quienes enviaban un mensaje corto o un pequeño regalo a alguien de su entorno subestimaban cuánto se agradecería, sobre todo cuando llegaba por sorpresa.']]],
+ ['Gratitud y atención',[
+ ['Anotar lo bueno ayuda','En un ensayo conocido, escribir cada noche durante una semana tres cosas buenas y por qué pasaron aumentó la felicidad y redujo los síntomas depresivos durante meses. Otros estudios sobre gratitud muestran mejoras parecidas, más pequeñas.'],
+ ['Dar las gracias sienta mejor de lo que creemos','Quienes escribían cartas de agradecimiento subestimaban lo sorprendidas y contentas que se sentirían las personas que las recibían, y sobrestimaban lo incómodo que sería.'],
+ ['Un poco de asombro da mucho de sí','En un estudio de ocho semanas, personas mayores que daban cada semana un paseo de 15 minutos buscando cosas que les causaran asombro contaron más alegría y más sentimientos cálidos y de conexión, como la compasión y la gratitud, que quienes daban paseos normales.']]],
+ ['Conexión',[
+ ['Desear el bien a otros crea conexión','La práctica de la bondad amorosa aumentó las emociones positivas diarias a lo largo de varias semanas, e incluso unos pocos minutos aumentaron la sensación de conexión con desconocidos.'],
+ ['Los desconocidos son buena compañía','Personas que viajaban al trabajo y a las que se pidió hablar con un desconocido tuvieron trayectos más agradables que quienes iban en silencio, lo contrario de lo que predecían.'],
+ ['Hablar en profundidad sale mejor de lo que esperamos','La gente esperaba que las conversaciones sobre temas importantes con desconocidos fueran más incómodas y menos agradables de lo que resultaron, y subestimaba cuánto le interesaría a la otra persona lo que tenía que decir.']]],
+ ['Entenderse a pesar de las diferencias',[
+ ['Escuchar cambia opiniones','En experimentos de campo, conversaciones breves basadas en escuchar sin juzgar e intercambiar historias personales redujeron los prejuicios, con efectos todavía medibles meses después. Los argumentos por sí solos no lo lograron.'],
+ ['Juzgamos mal al otro lado','Quienes se identifican con un partido sobrestiman cuánto les desagradan al otro lado. Corregir esa creencia equivocada redujo las suposiciones negativas sobre los motivos del otro lado.'],
+ ['El contacto reduce los prejuicios','Un metaanálisis de más de 500 estudios encontró que el contacto entre miembros de grupos distintos suele reducir los prejuicios.']]]
+];
 // EV texts are trusted literals (they contain &amp; entities), never user input
-$('ev').innerHTML=EVG.map(([g,list],i)=>`<h3 class="evg" id="evg${i}">${g}</h3><ul class="ev" aria-labelledby="evg${i}">${list.map(([h,p,c])=>`<li><h4>${h}</h4><p>${p}</p><cite>${c}</cite></li>`).join('')}</ul>`).join('');
+const renderEv=()=>{
+ const es=lang==='es'&&EVG_ES.length===EVG.length&&EVG_ES.every((g,i)=>g[1].length===EVG[i][1].length);
+ $('ev').innerHTML=EVG.map(([g,list],i)=>`<h3 class="evg" id="evg${i}">${es?EVG_ES[i][0]:g}</h3><ul class="ev" aria-labelledby="evg${i}">${list.map(([h,p,c],j)=>`<li><h4>${es?EVG_ES[i][1][j][0]:h}</h4><p>${es?EVG_ES[i][1][j][1]:p}</p><cite>${c}</cite></li>`).join('')}</ul>`).join('');
+};
+renderEv();
 
 showDate();renderTasks();renderJournal();
 
@@ -1508,7 +1573,7 @@ showDate();renderTasks();renderJournal();
 function setLang(l){
  if(l!=='en'&&l!=='es')return;
  lang=l;st.lang=l;save();
- applyStatic();showDate();renderTasks();renderJournal();renderSwap();showImagine();showApology();showLetter();
+ applyStatic();showDate();renderTasks();renderJournal();renderCircles();renderSteps();renderSwap();showImagine();renderFsteps();renderEv();showApology();showLetter();
  if(!timer){$('orbTxt').textContent=T('ready');$('bStart').textContent=T('start');$('phrase').textContent=T($('fform').hidden?'pressStart':'sessionDone')}
  else $('bStart').textContent=T('pause');
  ['jmsg','xMsg','fmsg','apMsg','copied'].forEach(i=>{$(i).textContent=''});
