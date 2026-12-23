@@ -107,9 +107,13 @@ addEventListener('load',async()=>{
 
   // content: each prompt list cycles fully with no duplicates; every citation names a year
   const MIN={kind:120,good:120,common:120}; // End state in ROADMAP.md: at least 120 per practice
-  for(const id of ['kind','good','common']){
-   const first=$('tx-'+id).textContent,seen=new Set([first]);let steps=1;
+  // cycle(id) presses "Show me another" until the prompt comes round again; returns the set of prompts and the step count
+  const cycle=id=>{const first=$('tx-'+id).textContent,seen=new Set([first]);let steps=1;
    for(;steps<1000;steps++){document.querySelector(`button[data-alt="${id}"]`).click();const t=$('tx-'+id).textContent;if(t===first)break;seen.add(t)}
+   return [seen,steps]};
+  const CNT={},EN_PROMPTS={};
+  for(const id of ['kind','good','common']){
+   const [seen,steps]=cycle(id);CNT[id]=steps;EN_PROMPTS[id]=seen;
    ok(seen.size===steps&&steps>=MIN[id],`${id} prompts cycle with no duplicates, at least ${MIN[id]} (${steps})`);
    ok([...seen].every(t=>/[.?!]["”]?$/.test(t)&&t.length<=200),`${id} prompts are complete sentences under 200 characters`);
   }
@@ -163,6 +167,11 @@ addEventListener('load',async()=>{
   ok(/Marcar como hecho|Hecho, gracias/.test(document.querySelector('button[data-t="kind"]').textContent)&&document.querySelector('button[data-alt]').textContent==='Muéstrame otra','task buttons switch to Spanish');
   ok($('preview').textContent.startsWith('Hola, Ana:')&&$('lto').value==='Ana','the letter switches language and keeps what was typed');
   ok(document.querySelector('#langs button[data-lang="es"]').getAttribute('aria-pressed')==='true','the switch shows Español as chosen');
+  for(const id of ['kind','good','common']){
+   const [seen,steps]=cycle(id);
+   ok(steps===CNT[id]&&seen.size===steps&&[...seen].every(t=>!EN_PROMPTS[id].has(t)&&/[.?!]["”]?$/.test(t)&&t.length<=220),`${id} prompts in Spanish: same count as English (${steps}), no duplicates, all translated`);
+  }
+  ok(/Anótalo en el cuaderno de abajo\.$/.test($('tx-good').textContent),'the good-things prompt ends with the Spanish notebook hint');
   let st4={};try{st4=JSON.parse(localStorage.getItem('litwindows.v1'))}catch(err){}
   ok(st4.lang==='es'&&st4.days&&Array.isArray(st4.journal),'language choice saved as an extra field; days and journal kept');
   $('xCode').click();await wait(30);
