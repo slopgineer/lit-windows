@@ -21,4 +21,5 @@ Dusk village: peach-to-rose sky, plum (`#3b1f3a`) bands, sunflower accent (`#ffb
 ## Files
 - `site/index.html`: the whole app.
 - `scripts/check.sh`: static + headless-Chromium checks; `scripts/interaction-test.js`: click-through tests it injects.
+- `scripts/screenshot.sh <width> <light|dark> [section-id]`: renders the page (or one section, with hidden parts revealed) to `site/.shots/*.png` so you can look at it.
 - `ROADMAP.md`: what to do next. `JOURNAL.md`: dated log of every session.

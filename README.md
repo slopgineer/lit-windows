@@ -13,20 +13,22 @@ No accounts, tracking or network calls. Open `site/index.html` in any browser, o
 
 ## Checks
 ```
-scripts/check.sh
+scripts/check.sh                               # static checks, headless-Chromium render, click-through tests
+scripts/screenshot.sh 360 dark breathe         # look at one section (or omit the id for the whole page)
 ```
-Static checks, a headless-Chromium render, and click-through interaction tests. Must pass before every commit.
+`check.sh` must pass before every commit. Screenshots land in `site/.shots/` (git-ignored).
 
 ## Autopilot (resumes development when your usage resets)
 cron runs `autopilot/run.sh` every 30 minutes. A tick usually does nothing; it starts a headless Claude Code session only when:
 
 - no `autopilot/STOP` file exists,
-- the last session ended at least `MIN_GAP_HOURS` ago (default 5, about one usage window), or a usage-limit retry is due (every 30 min after a limit),
-- fewer than `MAX_SESSIONS_PER_DAY` sessions (default 4) have run today.
+- no session is already running,
+- a usage-limit retry is due (every 30 min after a limit, so work resumes soon after your usage resets), or the last session ended on its own at least `MIN_GAP_HOURS` ago (default 1),
+- fewer than `MAX_SESSIONS_PER_DAY` sessions (default 12) have run today.
 
-Each session follows `autopilot/PROMPT.md` and the rules in `CLAUDE.md`: pick one roadmap item, build it, pass `scripts/check.sh`, update `ROADMAP.md` and `JOURNAL.md`, commit locally.
+Each session follows `autopilot/PROMPT.md` and the rules in `CLAUDE.md`. It works through the roadmap item by item until its usage runs out (or after 5 hours): build, pass `scripts/check.sh`, check the visuals with `scripts/screenshot.sh`, update `ROADMAP.md` and `JOURNAL.md`, commit, then on to the next item. When the roadmap runs low, it adds research-backed items it is confident about.
 
-**What it can do:** edit files inside this folder, read files, run `scripts/check.sh`, and run `git status/diff/log/show/add/commit/restore`. **What it cannot do:** use the network or MCP servers, push, publish, or touch anything outside this folder. Anything else is denied automatically. If a session ever changes `autopilot/` or `CLAUDE.md`, the autopilot pauses itself and explains why in `autopilot/STOP`.
+**What it can do:** edit files inside this folder, read files, run `scripts/check.sh` and `scripts/screenshot.sh`, and run `git status/diff/log/show/add/commit/restore`. **What it cannot do:** use the network or MCP servers, push, publish, or touch anything outside this folder. Anything else is denied automatically. If a session ever changes `autopilot/` or `CLAUDE.md`, the autopilot pauses itself and explains why in `autopilot/STOP`.
 
 | To… | Run |
 |---|---|

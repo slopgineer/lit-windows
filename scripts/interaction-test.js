@@ -51,6 +51,59 @@ addEventListener('load',async()=>{
   const fd=document.querySelector('#entries button[data-feel]');fd.click();fd.click();
   ok(!document.querySelector('#entries .feel'),'reflection can be deleted from the notebook');
   ok(document.activeElement===$('nbH'),'focus moves to the notebook heading after a delete');
+
+  // section links
+  const jump=[...document.querySelectorAll('.jump a')];
+  ok(jump.length>=5&&jump.every(a=>document.getElementById(a.getAttribute('href').slice(1))),'every section link has a target');
+
+  // week view
+  const wk=()=>[...document.querySelectorAll('#week li')];
+  ok(wk().length===7,'week view shows seven days');
+  ok(wk()[6].classList.contains('now')&&wk()[6].getAttribute('aria-current')==='date','today is the last day and marked current');
+  const litToday=()=>wk()[6].querySelectorAll('.wl.on').length;
+  ok(litToday()===0,'no windows lit in the week view before any practice');
+  document.querySelector('button[data-t="common"]').click();
+  ok(litToday()===1&&/1 of 3 practices/.test(wk()[6].textContent),'week view lights a window per practice, with a text label');
+
+  // show me another
+  const txt=()=>$('tx-kind').textContent;
+  const before=txt();
+  document.querySelector('button[data-alt="kind"]').click();
+  ok(txt()!==before,'Show me another changes the prompt');
+  ok(document.activeElement===document.querySelector('button[data-alt="kind"]'),'focus stays on Show me another');
+  ok(document.querySelector('button[data-t="common"]').getAttribute('aria-pressed')==='true','swapping keeps the done state');
+  const swapped=txt();
+  let st2={};try{st2=JSON.parse(localStorage.getItem('litwindows.v1'))}catch(err){}
+  ok(Object.values(st2.days||{}).some(x=>x&&x.alt&&x.alt.kind===1),'the swapped prompt is remembered for today');
+  ok($('sDays').textContent==='1','a swap alone does not change counts');
+
+  // keep a copy / restore
+  $('g1').value='Backup me';$('jform').requestSubmit();
+  $('xText').click();await wait(30);
+  ok(!$('xOut').hidden&&/1\. Backup me/.test($('xOut').value),'Copy as text shows a readable notebook');
+  $('xCode').click();await wait(30);
+  const code=$('xOut').value;
+  ok(JSON.parse(code).app==='litwindows','backup code is valid JSON');
+  $('xIn').value='not json';$('xRestore').click();
+  ok(/doesn't look like/.test($('xMsg').textContent),'a bad code is rejected with a clear message');
+  $('xIn').value='{"app":"other"}';$('xRestore').click();
+  ok(/isn't from Lit windows/.test($('xMsg').textContent),'a code from another app is rejected');
+  $('xIn').value=code;$('xRestore').click();
+  ok(/Nothing new/.test($('xMsg').textContent),'restoring the same code adds nothing twice');
+  localStorage.removeItem('litwindows.v1');
+  const other=JSON.stringify({app:'litwindows',v:1,days:{'2020-01-02':{kind:true,good:'yes',feel:{text:'Old <b>day</b>',t:5}},'bad-key':{kind:true}},journal:[{d:'2020-01-02',t:7,items:['From my phone',3]},{t:8,items:[]}]});
+  $('xIn').value=other;$('xRestore').click();
+  ok(/1 notebook entry and 1 day/.test($('xMsg').textContent),'restore merges new entries and days: '+$('xMsg').textContent);
+  ok([...document.querySelectorAll('#entries li')].some(li=>/From my phone/.test(li.textContent)),'restored entry appears in the notebook');
+  ok([...document.querySelectorAll('#entries .feel')].some(x=>/Old <b>day<\/b>/.test(x.textContent)),'restored reflection appears, escaped');
+  let st3={};try{st3=JSON.parse(localStorage.getItem('litwindows.v1'))}catch(err){}
+  ok(st3.days['2020-01-02'].good===undefined&&!st3.days['bad-key'],'restore ignores wrong types and bad dates');
+  ok($('sDays').textContent==='2','restored practised days count');
+
+  // breath cue for screen readers
+  $('cueSr').checked=true;$('bStart').click();
+  ok($('cue').textContent==='Breathe in','breath cue announced when chosen');
+  $('bStop').click();$('cueSr').checked=false;
   localStorage.removeItem('litwindows.v1');
  }catch(err){r.push('FAIL exception: '+err.message)}
  const o=document.createElement('pre');o.id='__t';o.textContent=r.join('\n');document.body.append(o);

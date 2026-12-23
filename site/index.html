@@ -71,8 +71,8 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 .orb.out::before{transform:scale(.62);transition-duration:6s}
 .orb span{position:relative;font:600 24px/1.2 Fraunces,Georgia,serif;color:#2b1430;text-align:center;padding:0 18%}
 .circles{list-style:none;padding:0;margin:18px 0;display:grid;gap:8px}
-.circles li{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);color:var(--soft)}
-.circles li b{color:var(--ink);min-width:9.5em}
+.circles li{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);color:var(--soft)}
+.circles li b{color:var(--ink)}
 .circles li.now{color:var(--ink)}.circles li.now b{text-decoration:underline;text-decoration-color:var(--on);text-decoration-thickness:4px;text-underline-offset:6px}
 #phrase{font:600 22px/1.3 Fraunces,Georgia,serif;min-height:2.6em}
 .reflect{margin-top:20px;padding-top:6px;border-top:1px solid var(--line)}
@@ -100,6 +100,22 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 .care{margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}
 footer p{margin:0}
 
+.jump{display:flex;gap:4px 22px;overflow-x:auto;white-space:nowrap;margin-top:4px}
+.jump a{flex:none;display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px}
+.week{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:560px}
+.week li{text-align:center;font-size:13px;line-height:1.3;color:#e4cfdb}
+.week svg{display:block;width:100%;max-width:58px;margin:0 auto 6px}
+.week .wl{fill:#7d5a78}.week .wl.on{fill:var(--on)}
+.week li.now{color:#fff;font-weight:700}
+.task .acts{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.task .alt{border:0;padding:0 4px;color:#e4cfdb;text-decoration:underline;text-underline-offset:4px}
+.move{margin-top:28px;border-top:1px solid var(--line);padding-top:8px}
+.move summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.move textarea{min-height:90px;font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.check{display:flex;gap:10px;align-items:center;font-weight:400;margin:16px 0 0;min-height:44px}
+.check input{width:22px;height:22px;flex:none;accent-color:var(--plum)}
+@media(max-width:760px){.orb{order:-1;width:min(62vw,250px)}}
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -110,6 +126,7 @@ footer p{margin:0}
     <h1>Lit windows</h1>
     <p>Three small things a day: one kind act, three good things, and one step toward understanding someone different. Each one you finish lights a window.</p>
     <p class="status" id="status" aria-live="polite">Today: 0 of 3 done</p>
+    <nav class="jump" aria-label="Sections"><a href="#today">Today</a><a href="#good">Notebook</a><a href="#breathe">Meditation</a><a href="#talk">Conversations</a><a href="#letter">Thank you</a><a href="#why">Research</a></nav>
   </div>
   <svg id="scene" viewBox="0 130 1200 310" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A village of different houses on a hill at dusk. Windows light up as you finish today's practices.">
     <circle cx="930" cy="240" r="62" fill="var(--sun)" opacity=".9"/>
@@ -130,6 +147,7 @@ footer p{margin:0}
       <div><b id="sRun">0</b>day run</div>
       <div><b id="sGood">0</b>good things noticed</div>
     </div>
+    <ol class="week" id="week" aria-label="Your last seven days"></ol>
     <p class="note" style="margin-top:18px;color:#e4cfdb">Everything you write here stays in this browser only. Nothing is sent anywhere.</p>
   </div>
 </section>
@@ -148,6 +166,16 @@ footer p{margin:0}
     <div>
       <h3 id="nbH" tabindex="-1">Your notebook</h3>
       <ul class="entries" id="entries"></ul>
+      <details class="move" id="move">
+        <summary>Keep a copy, or move to another device</summary>
+        <p class="note">Your notebook lives only in this browser. Copy it to keep it safe, or paste a backup code from another device to bring your entries here. Nothing is uploaded.</p>
+        <div class="row"><button type="button" id="xText">Copy as text</button><button type="button" id="xCode">Copy backup code</button></div>
+        <label for="xOut" class="sr">Copied text</label>
+        <textarea id="xOut" readonly hidden></textarea>
+        <label for="xIn">Paste a backup code to restore</label>
+        <textarea id="xIn" spellcheck="false" placeholder='{"app":"litwindows",...}'></textarea>
+        <div class="row" style="margin-top:12px"><button class="main" type="button" id="xRestore">Restore</button><span id="xMsg" class="note" aria-live="polite"></span></div>
+      </details>
     </div>
   </div>
 </section>
@@ -160,6 +188,8 @@ footer p{margin:0}
       <ul class="circles" id="circles"></ul>
       <p id="phrase" aria-live="polite">Press start when you're ready.</p>
       <div class="row"><button class="main" id="bStart" type="button">Start</button><button id="bStop" type="button">Stop</button></div>
+      <label class="check" for="cueSr"><input type="checkbox" id="cueSr"> Announce each breath for screen readers</label>
+      <p class="sr" id="cue" aria-live="polite"></p>
       <form id="fform" class="reflect" hidden>
         <label for="feel">How do you feel? <small>(optional, one line, saved in your notebook)</small></label>
         <input id="feel" maxlength="200" autocomplete="off" placeholder="A little softer than before">
@@ -302,12 +332,14 @@ const COMMON=[
  'Let someone finish their whole thought today without interrupting, especially if you disagree.',
  'Think about a conflict in the news. What fear might each side be carrying?'
 ];
-const pick=(arr,off)=>arr[(dayNo+off)%arr.length];
+// days[date].alt = {kind:n, ...} counts how many times "Show me another" was pressed for a task today
 const TASKS=[
- {id:'kind',label:'One kind act',text:pick(KIND,0)},
- {id:'good',label:'Three good things',text:pick(GOOD,5)+' Write it in the notebook below.'},
- {id:'common',label:'One step toward understanding',text:pick(COMMON,11)}
+ {id:'kind',label:'One kind act',list:KIND,off:0,tail:''},
+ {id:'good',label:'Three good things',list:GOOD,off:5,tail:' Write it in the notebook below.'},
+ {id:'common',label:'One step toward understanding',list:COMMON,off:11,tail:''}
 ];
+const altOf=id=>{const a=st.days[today]&&st.days[today].alt;const n=a&&a[id];return Number.isInteger(n)&&n>0?n:0};
+const textOf=t=>t.list[(dayNo+t.off+altOf(t.id))%t.list.length]+t.tail;
 
 /* ---------- village ---------- */
 const HOUSES=[
@@ -341,7 +373,7 @@ const rank=wins.map((_,i)=>i).sort((a,b)=>((a*37+11)%97)-((b*37+11)%97)).reduce(
 const doneToday=()=>st.days[today]||{};
 function renderTasks(){
  const d=doneToday();
- $('tasks').innerHTML=TASKS.map(t=>`<div class="task"><span class="kind">${esc(t.label)}</span><p>${esc(t.text)}</p><div><button type="button" data-t="${t.id}" aria-pressed="${d[t.id]?'true':'false'}">${d[t.id]?'Done, thank you':'Mark as done'}</button></div></div>`).join('');
+ $('tasks').innerHTML=TASKS.map(t=>`<div class="task"><span class="kind">${esc(t.label)}</span><p id="tx-${t.id}">${esc(textOf(t))}</p><div class="acts"><button type="button" data-t="${t.id}" aria-pressed="${d[t.id]?'true':'false'}">${d[t.id]?'Done, thank you':'Mark as done'}</button><button type="button" class="alt" data-alt="${t.id}" aria-describedby="tx-${t.id}">Show me another</button></div></div>`).join('');
  const n=TASKS.filter(t=>d[t.id]).length;
  $('status').textContent=n===3?'Today: all 3 done. The whole village is lit.':`Today: ${n} of 3 done`;
  const litCount=Math.round(wins.length*n/3);
@@ -354,8 +386,24 @@ function renderTasks(){
  while(days.includes(keyOf(c))){run++;c.setDate(c.getDate()-1)}
  $('sRun').textContent=run;
  $('sGood').textContent=st.journal.reduce((a,e)=>a+(Array.isArray(e.items)?e.items.length:0),0);
+ renderWeek();
+}
+// the last seven days as little houses: one window per practice
+function renderWeek(){
+ const out=[];
+ for(let i=6;i>=0;i--){
+  const c=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i),k=keyOf(c),d=st.days[k]||{};
+  const on=TASKS.map(t=>d[t.id]===true),n=on.filter(Boolean).length;
+  const long=c.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  const w=(x,y,j)=>`<rect class="wl${on[j]?' on':''}" x="${x}" y="${y}" width="7" height="7" rx="1.5"/>`;
+  out.push(`<li${i===0?' class="now" aria-current="date"':''}><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M3 18 L20 4 L37 18Z" fill="#a9789f"/><rect x="7" y="18" width="26" height="24" fill="#f8ece9"/>${w(11,22,0)}${w(22,22,1)}${w(16.5,32,2)}</svg>${esc(c.toLocaleDateString(undefined,{weekday:'short'}))}<span class="sr">, ${esc(long)}: ${n} of 3 practices</span></li>`);
+ }
+ $('week').innerHTML=out.join('');
 }
 $('tasks').addEventListener('click',e=>{
+ const a=e.target.closest('button[data-alt]');
+ if(a){const id=a.dataset.alt,d={...doneToday()};d.alt={...(d.alt&&typeof d.alt==='object'?d.alt:{}),[id]:altOf(id)+1};st.days[today]=d;save();renderTasks();
+  const na=document.querySelector(`button[data-alt="${id}"]`);if(na)na.focus();return}
  const b=e.target.closest('button[data-t]');if(!b)return;
  const d={...doneToday()};d[b.dataset.t]=!d[b.dataset.t];st.days[today]=d;save();renderTasks();
  const nb=document.querySelector(`button[data-t="${b.dataset.t}"]`);if(nb)nb.focus();
@@ -394,6 +442,60 @@ $('entries').addEventListener('click',e=>{
  $('nbH').focus();
 });
 
+/* ---------- keep a copy / move devices ---------- */
+const DATE=/^\d{4}-\d{2}-\d{2}$/;
+const asText=()=>{
+ const lines=['Lit windows notebook',''];
+ const goods=st.journal.map(e=>({t:e.t||0,k:e.d||today,e}));
+ const feels=Object.keys(st.days).filter(feelOf).map(k=>({t:feelOf(k).t||0,k,f:feelOf(k)}));
+ [...goods,...feels].sort((a,b)=>a.t-b.t).forEach(x=>{
+  lines.push(nice(x.k));
+  if(x.f)lines.push('  After widening the circle: '+x.f.text);
+  else{(x.e.items||[]).forEach((it,i)=>lines.push('  '+(i+1)+'. '+it));if(x.e.why)lines.push('  Why: '+x.e.why)}
+  lines.push('');
+ });
+ if(lines.length===2)lines.push('(No entries yet.)');
+ return lines.join('\n');
+};
+const asCode=()=>JSON.stringify({app:'litwindows',v:1,days:st.days,journal:st.journal});
+async function share(text,label){
+ const o=$('xOut');o.value=text;o.hidden=false;
+ try{await navigator.clipboard.writeText(text);$('xMsg').textContent=label+' copied. Paste it somewhere safe.'}
+ catch(e){o.focus();o.select();$('xMsg').textContent='Copying isn\'t allowed here. The text is selected below: copy it by hand.'}
+}
+$('xText').addEventListener('click',()=>share(asText(),'Notebook'));
+$('xCode').addEventListener('click',()=>share(asCode(),'Backup code'));
+// merge a backup into what is here; only known fields with the right types are taken
+function restore(raw){
+ let p;try{p=JSON.parse(raw)}catch(e){return 'That doesn\'t look like a backup code. Paste the whole code, starting with {.'}
+ if(!p||typeof p!=='object'||(p.app&&p.app!=='litwindows'))return 'That code isn\'t from Lit windows.';
+ const days=p.days&&typeof p.days==='object'?p.days:{},journal=Array.isArray(p.journal)?p.journal:[];
+ let nd=0,nj=0;
+ for(const k of Object.keys(days)){
+  const v=days[k];if(!DATE.test(k)||!v||typeof v!=='object')continue;
+  const cur={...(st.days[k]||{})},was=JSON.stringify(cur);
+  TASKS.forEach(t=>{if(v[t.id]===true)cur[t.id]=true});
+  const f=v.feel;
+  if(f&&typeof f==='object'&&typeof f.text==='string'&&f.text.trim()){const nf={text:f.text.trim().slice(0,200),t:Number(f.t)||0};const cf=feelOf(k);if(!cf||(cf.t||0)<nf.t)cur.feel=nf}
+  if(JSON.stringify(cur)!==was){st.days[k]=cur;nd++}
+ }
+ const have=new Set(st.journal.map(e=>String(e.t)));
+ for(const e of journal){
+  if(!e||typeof e!=='object'||!Array.isArray(e.items))continue;
+  const items=e.items.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim().slice(0,500)).slice(0,10);
+  const t=Number(e.t);if(!items.length||!t||have.has(String(t)))continue;
+  st.journal.push({d:typeof e.d==='string'&&DATE.test(e.d)?e.d:today,t,items,why:typeof e.why==='string'?e.why.trim().slice(0,500):''});have.add(String(t));nj++;
+ }
+ save();renderJournal();renderTasks();
+ return nd||nj?`Restored: ${nj} notebook ${nj===1?'entry':'entries'} and ${nd} ${nd===1?'day':'days'} added or updated.`:'Nothing new in that code: everything in it is already here.';
+}
+$('xRestore').addEventListener('click',()=>{
+ const raw=$('xIn').value.trim();
+ if(!raw){$('xMsg').textContent='Paste a backup code into the box first.';return}
+ const msg=restore(raw);$('xMsg').textContent=msg;
+ if(msg.startsWith('Restored')||msg.startsWith('Nothing new'))$('xIn').value='';
+});
+
 /* ---------- loving-kindness ---------- */
 const CIRCLES=[
  ['Yourself','first, always','May I be safe. May I be well. May I be at ease.'],
@@ -415,6 +517,7 @@ function tick(){
  if(step%(BREATHS*2)===0)$('phrase').textContent=CIRCLES[ci][2];
  orb.classList.toggle('in',inhale);orb.classList.toggle('out',!inhale);
  $('orbTxt').textContent=inhale?'Breathe in':'Breathe out';
+ if($('cueSr').checked)$('cue').textContent=$('orbTxt').textContent;
  step++;timer=setTimeout(tick,inhale?IN:OUT);
 }
 $('bStart').addEventListener('click',()=>{if(timer){stopB('Paused. Press start to begin again.');return}$('fform').hidden=true;step=0;$('bStart').textContent='Pause';tick()});

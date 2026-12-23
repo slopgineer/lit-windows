@@ -46,7 +46,7 @@ find "$LOGS" -name '*.log' ! -name autopilot.log -mtime +"$LOG_RETENTION_DAYS" -
 
 # Tools the unattended session may use. acceptEdits allows file edits inside this folder only;
 # --permission-prompts none denies anything else that would normally ask you.
-ALLOW=(Read Glob Grep "Bash(scripts/check.sh)" "Bash(git status:*)" "Bash(git diff:*)" "Bash(git log:*)"
+ALLOW=(Read Glob Grep "Bash(scripts/check.sh)" "Bash(scripts/screenshot.sh:*)" "Bash(git status:*)" "Bash(git diff:*)" "Bash(git log:*)"
        "Bash(git show:*)" "Bash(git add:*)" "Bash(git commit:*)" "Bash(git restore:*)")
 DENY=(WebFetch WebSearch Agent "Bash(git push:*)" "Bash(git reset:*)" "Bash(git config:*)")
 
@@ -74,8 +74,8 @@ fi
 if grep -qiE "usage limit|limit reached|hit your limit|out of (extra )?usage|rate.?limit|resets? (at|in) " "$out"; then
   note "usage limit reported; retrying in ${LIMIT_RETRY_MINUTES}m (rc=$rc, log: $out)"
   [ $TEST -eq 0 ] && echo $((now + LIMIT_RETRY_MINUTES * 60)) > "$STATE/next_try"
-elif [ $rc -eq 0 ]; then
-  note "session finished (log: $out)"
+elif [ $rc -eq 0 ] || [ $rc -eq 124 ]; then
+  note "session finished$([ $rc -eq 124 ] && echo " (time limit)") (log: $out)"
   if [ $TEST -eq 0 ]; then
     echo "$(date +%F) $(date +%T) $out" >> "$STATE/sessions"
     echo $((now + MIN_GAP_HOURS * 3600)) > "$STATE/next_try"
