@@ -12,7 +12,8 @@ It's free and private, and it works offline. You can install it on your phone or
 - **Today's three**: a new kind act, good-things prompt and understanding prompt each day, with "Show me another" if one doesn't fit. A week view shows the last seven days as little houses.
 - **Three good things notebook**: write down what went well and why.
 - **Widen the circle**: a 2.5-minute guided loving-kindness meditation, with an optional reflection afterwards.
-- **Talking across a divide**: five moves and phrase swaps for disagreements.
+- **Talking across a divide**: five moves and phrase swaps for disagreements, a note on asking rather than guessing, and a two-minute "picture a good conversation" exercise.
+- **Repair**: an apology builder that puts taking responsibility first, and gentle steps for forgiving, when you're ready.
 - **Say thank you**: builds a gratitude letter you can copy and send.
 - **Why these practices**: the research behind each one, with sources and honest effect sizes.
 
@@ -22,7 +23,7 @@ No accounts, no analytics, no tracking, no cookies. The page makes no requests t
 ## The research
 Every practice comes from published studies, and they're cited on the page. The effects are modest, not magic. These exercises are not therapy. If you're struggling, please reach out to someone you trust or a professional. In a crisis, contact your local emergency number; in the US you can call or text 988.
 
-If you spot a citation or claim that's wrong or overstated, please open an issue. Accuracy matters more to this project than anything else.
+If you spot a citation or claim that's wrong or overstated, please open an issue. Accuracy matters more to this project than anything else. [CONTRIBUTING.md](CONTRIBUTING.md) explains what to include, and how to help in other ways.
 
 ## Run it locally
 It's plain HTML, CSS and JavaScript with no build step:
