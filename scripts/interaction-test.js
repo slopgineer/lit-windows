@@ -113,6 +113,8 @@ addEventListener('load',async()=>{
   }
   const cites=[...document.querySelectorAll('#ev cite')].map(c=>c.textContent);
   ok(cites.every(c=>/\b(19|20)\d\d\b/.test(c)),'every evidence entry cites a year');
+  ok(cites.every(c=>c.split(';').every(s=>/\b(19|20)\d\d, \S/.test(s))),'every cited study names its journal after the year');
+  ok(document.querySelectorAll('#ev h3.evg').length===4&&document.querySelectorAll('#ev ul.ev').length===4&&document.querySelectorAll('#ev li h4').length===cites.length,'evidence grouped under four theme headings');
   ok(cites.some(c=>/Kardas, Kumar & Epley, 2022/.test(c)),'deeper-conversation evidence is cited');
   ok(cites.some(c=>/Boothby & Bohns, 2021/.test(c))&&cites.some(c=>/Liu, Rim, Min & Min, 2023/.test(c)),'compliment and reaching-out evidence is cited');
   ok(cites.some(c=>/Dunn, Aknin & Norton, 2008, Science/.test(c)),'prosocial spending evidence is cited');

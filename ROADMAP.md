@@ -7,14 +7,23 @@ Research items list the studies to cite. Describe effects modestly, cite authors
 ## End state: a finished public, installable site
 The project is done when every box below is ticked. An autopilot session that ticks the last one creates `autopilot/STOP` containing "End state reached" and stops; after that only the owner restarts work.
 - [x] Public at https://slopgineer.github.io/lit-windows/, installable (manifest, icons) and fully usable offline (service worker), with self-hosted fonts and a link-preview image. (2026-12-23)
-- [ ] Every item in "Next" below is done.
+- [x] Every item in "Next" below is done. (The original research list, finished 2026-12-23. "Next" now holds only the work toward the remaining boxes below.)
 - [ ] At least 120 prompts for each daily practice, all universal, concrete and kind.
 - [ ] A Spanish version, chosen automatically from `navigator.language`, with a language switch.
-- [ ] Contributor docs: `CONTRIBUTING.md` (how to run checks, the honesty and inclusion rules, how to suggest a correction) and a GitHub issue template for "a claim looks wrong".
+- [ ] Contributor docs: `CONTRIBUTING.md` (how to run checks, the honesty and inclusion rules, how to suggest a correction) and a GitHub issue template for "a claim looks wrong". (Note: the publish gate refuses autopilot commits that touch `.github/`, so the autopilot drafts the template in `docs/` and the owner moves it to `.github/ISSUE_TEMPLATE/`.)
 - [ ] A final review pass: every section checked at 360px and 1280px in light and dark, keyboard-only use end to end, nothing below 4.5:1 text contrast, and `scripts/check.sh` green.
 - [ ] A "Citations to verify" list at the bottom of this file naming every study cited on the page, for the owner or a session with web access to check against the papers. (Autopilot sessions have no network, so they cannot verify citations themselves.)
 
-## Next
+## Next (toward the End state)
+- [ ] **Contributor docs**: `CONTRIBUTING.md` (run `scripts/check.sh`, the honesty, inclusion, privacy and accessibility rules, how to suggest a correction) and `docs/ISSUE_TEMPLATE/claim-looks-wrong.md`, ready for the owner to move into `.github/ISSUE_TEMPLATE/`.
+- [ ] **KIND prompts to 120**: universal, concrete, kind, nothing that needs money without a free alternative, nothing that assumes a job, family, faith, body or place. Tests assert the count.
+- [ ] **GOOD prompts to 120**: same rules (include savouring prompts: linger on a good moment, share it, notice details). Tests assert the count.
+- [ ] **COMMON prompts to 120**: same rules, no partisan positions; include shared-identity prompts (neighbours, parents, fans of the same team, people from the same town). Tests assert the count.
+- [ ] **Spanish, part 1: language machinery and interface text.** A string table for every fixed interface string, language chosen from `navigator.language` (Spanish for `es*`), a labelled switch in the header, the choice saved as an optional new field `lang` in `litwindows.v1` (keep `days` and `journal` untouched), and `<html lang>` updated. Tests for the switch and the default.
+- [ ] **Spanish, part 2: the daily prompts** (all three lists, same order and length as English so a day's prompt matches across languages).
+- [ ] **Spanish, part 3: section content**: meditation, conversation guide, repair, letter, evidence text (citations stay as published).
+- [ ] **Citations to verify**: a list at the bottom of this file naming every study cited on the page, with what the page claims it found.
+- [ ] **Final review pass**: every section at 360px and 1280px in light and dark, keyboard-only end to end, text contrast at least 4.5:1 (check the soft greys on peach), the letter preview's noisy live region, `scripts/check.sh` green.
 
 ## Later
 - [ ] **Best possible self**: an optional writing exercise (imagine life a few years ahead where things went as well as they realistically could), with a gentle 10-minute timer. King, 2001, Personality and Social Psychology Bulletin; Meevissen, Peters & Alberts, 2011, Journal of Behavior Therapy and Experimental Psychiatry.
@@ -23,12 +32,9 @@ The project is done when every box below is ticked. An autopilot session that ti
 - [ ] **We're more alike than we think**: expand the misperception fact with a "guess, then see" card, but only with figures you are certain of. Otherwise describe findings qualitatively: Voelkel et al., 2024, Science (a megastudy that tested 25 short interventions; many reduced partisan animosity), Mernyk et al., 2022, PNAS (correcting exaggerated beliefs about the other side's support for political violence reduced people's own support).
 - [ ] **Shared identity**: COMMON prompts that recall identities people share across divides (neighbours, parents, fans of the same team, people from the same town). Gaertner & Dovidio, 2000, Reducing Intergroup Bias: The Common Ingroup Identity Model.
 - [ ] Tap a day in the week view to see that day's prompts and notebook entries.
-- [ ] More prompts, so a full year passes before any repeats (keep them universal, concrete and kind).
 - [ ] Gentle evening reminder text the person can copy into their own phone's reminders.
-- [ ] Translations (Spanish first), with a language switch that respects `navigator.language`.
 - [ ] Printable one-page version of "Talking across a divide" (as a section styled for print, since window.print is blocked in the sandbox).
 - [ ] Maybe offer the reflection prompt after a session stopped near the end, too (today it appears only when a full session finishes).
-- [ ] Group the evidence list by section (Kindness, Gratitude, Connection, Understanding) once it passes about 12 entries.
 
 ## Done
 - [x] First version: daily three with village, three good things notebook, loving-kindness breathing guide, talking-across-a-divide guide, thank-you letter builder, evidence section, crisis note. (2026-12-22)
@@ -46,3 +52,4 @@ The project is done when every box below is ticked. An autopilot session that ti
 - [x] Awe walk: two GOOD prompts (one works from a window, for people who can't walk) and an evidence entry (Sturm et al., 2022, Emotion). (2026-12-23)
 - [x] Repair: a new section after "Talking across a divide" with an apology builder (taking responsibility marked as the most important part; Lewicki, Polin & Lount, 2016) and five forgiveness steps (Wade, Hoyt, Kidwell & Worthington, 2014), saying that forgiving isn't excusing or reconciling and is never owed. Step circles stand out more in the dark theme. (2026-12-23)
 - [x] Picture a good conversation: a self-paced, four-step imagined-contact exercise at the end of "Talking across a divide" (Crisp & Turner, 2009; Miles & Crisp, 2014), with Next / Finish / Start over and managed focus. (2026-12-23)
+- [x] Evidence grouped under four theme headings (Kindness and giving; Gratitude and noticing; Connection; Understanding across divides), with journal names for the three citations that lacked one. A test checks that every cited study names its journal. (2026-12-23)
