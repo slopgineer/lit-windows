@@ -127,6 +127,17 @@ addEventListener('load',async()=>{
   ok(cites.some(c=>/Sturm et al., 2022, Emotion/.test(c)),'awe walk evidence is cited');
   ok(/Eyal, Steffel & Epley, 2018/.test(($('ask')||{}).textContent||'')&&$('talk').contains($('ask')),'"Ask, don\'t guess" callout sits in the conversation guide, cited');
   ok($('good').contains($('savour'))&&/Bryant & Veroff, 2007/.test($('savour').textContent)&&/tell someone/.test($('savour').textContent),'savouring note in the notebook section, cited');
+  // guess, then see
+  const gb=(i,j)=>document.querySelector(`#guessCards button[data-g="${i}"][data-o="${j}"]`);
+  ok(document.querySelectorAll('#guessCards .ask').length===2&&document.querySelectorAll('#guessCards [role=group] button').length===6&&$('ga0').textContent===''&&$('ga0').getAttribute('aria-live')==='polite','two guess cards with three answers each, answers hidden at first');
+  gb(0,1).click();
+  ok(/^Not quite\. Too high/.test($('ga0').textContent)&&gb(0,1).getAttribute('aria-pressed')==='true'&&$('ga1').textContent==='','a wrong guess reveals the finding gently, only for that card');
+  gb(0,0).click();
+  ok(/^You got it\./.test($('ga0').textContent)&&gb(0,1).getAttribute('aria-pressed')==='false'&&gb(0,0).getAttribute('aria-pressed')==='true','changing the guess updates the answer and the pressed state');
+  gb(1,2).click();
+  ok(/^You got it\. Many of them did/.test($('ga1').textContent),'second card reveals its finding');
+  ok(/Mernyk, Pink, Druckman & Willer, 2022, Proceedings/.test($('guess').textContent)&&/Voelkel et al\., 2024, Science/.test($('guess').textContent)&&!/Lees/.test($('guess').textContent),'guess cards cite Mernyk and Voelkel only');
+  ok(!/\d+ ?%/.test($('guess').textContent),'guess cards quote no percentages');
   ok([...document.querySelectorAll('#swap [role=row]')].some(r=>/What do you actually think/.test(r.textContent)),'swap table has the ask-don\'t-guess row');
 
   // repair: apology builder and forgiveness steps
@@ -221,6 +232,7 @@ addEventListener('load',async()=>{
   ok(/^Piensa en un grupo/.test($('imT').textContent)&&$('imN').textContent==='Paso 1 de 4','imagined-contact steps in Spanish');
   ok($('bpsGo').textContent==='Empezar los 10 minutos'&&$('bpsH').textContent==='Tu mejor yo posible','best possible self in Spanish');
   ok(/^Piensa en algo/.test($('kvT').textContent)&&$('kvN').textContent==='Paso 1 de 4'&&$('kvNext').textContent==='Siguiente','self-compassion break in Spanish');
+  ok(/^Así es\. Demasiado altas/.test($('ga0').textContent)&&gb(0,0).textContent==='Demasiado altas'&&gb(0,0).getAttribute('aria-pressed')==='true'&&/Voelkel et al\., 2024, Science/.test($('guess').textContent),'guess cards switch to Spanish, keeping the answers and citations');
   const evEs=[...document.querySelectorAll('#ev cite')].map(c=>c.textContent);
   ok(document.querySelector('#ev h3.evg').textContent==='Amabilidad y generosidad'&&JSON.stringify(evEs)===JSON.stringify(cites),'evidence in Spanish, citations unchanged');
   $('bStart').click();

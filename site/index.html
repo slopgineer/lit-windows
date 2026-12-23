@@ -103,6 +103,10 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 .swap .h{font-weight:700;border-bottom-width:2px}
 .ask{margin-top:40px;background:var(--peach);border-radius:16px;padding:clamp(18px,3vw,28px);max-width:720px}
 .ask p{margin:0}.ask cite{display:block;font-style:normal;font-size:14px;color:var(--soft);margin-top:10px}
+.guess{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-top:18px}
+.guess .ask{margin-top:0;max-width:none;display:flex;flex-direction:column;gap:14px}
+.guess .gq{font-weight:700}
+.guess button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:#2b1430}
 .fact{margin-top:40px;font:600 clamp(22px,3vw,28px)/1.3 Fraunces,Georgia,serif;max-width:40ch}
 
 /* letter */
@@ -250,6 +254,11 @@ footer p{margin:0}
       <cite>Eyal, Steffel &amp; Epley, 2018, Journal of Personality and Social Psychology</cite>
     </aside>
     <p class="fact" data-i18n="fact">People on each side of a divide tend to overestimate how much the other side dislikes them. The real gap is usually smaller than it feels.</p>
+    <div class="sub" id="guess">
+      <h3 id="guH" data-i18n="guH">Guess, then see</h3>
+      <p data-i18n="guP">Two quick questions about how people on opposite sides see each other. Pick an answer to see what researchers found.</p>
+      <div class="guess" id="guessCards"></div>
+    </div>
     <div class="sub" id="imagine">
       <h3 id="imH" data-i18n="imH">Picture a good conversation</h3>
       <p data-i18n="imP">A two-minute exercise in imagination, for any group of people you rarely meet. Go at your own pace; about half a minute on each step is plenty.</p>
@@ -395,6 +404,7 @@ const EN={
  imStep:(i,n)=>`Step ${i} of ${n}`,imDone:'Done',imNext:'Next',imFinish:'Finish',
  imEnd:'Thank you. If a chance comes to have a conversation like that for real, you might find it easier than you expect.',
  kvEnd:'Thank you. Those three sentences are yours to come back to whenever you need them.',
+ guRight:'You got it.',guNot:'Not quite.',
  apology:(w,o,f)=>`I'm sorry. ${w}\n\n${o}\n\n${f}`,
  apCopied:'Copied. Say it in your own voice, or send it.',apNoCopy:'Copying isn\'t allowed here. Select the apology text and copy it by hand.',
  letter:(to,what,how,from)=>`Dear ${to},\n\nI've been meaning to tell you this for a while. ${what}\n\n${how}\n\nI don't think I ever properly thanked you, so: thank you. It mattered more than you probably know.\n\nWith gratitude,\n${from}`,
@@ -426,6 +436,8 @@ const ES={
  imStep:(i,n)=>`Paso ${i} de ${n}`,imDone:'Terminado',imNext:'Siguiente',imFinish:'Terminar',
  imEnd:'Gracias. Si surge la ocasión de tener una conversación así de verdad, quizá te resulte más fácil de lo que esperas.',
  kvEnd:'Gracias. Esas tres frases son tuyas, para volver a ellas siempre que las necesites.',
+ guRight:'Así es.',guNot:'No del todo.',
+ guH:'Adivina y compara',guP:'Dos preguntas rápidas sobre cómo se ven las personas de lados opuestos. Elige una respuesta para ver lo que encontraron los estudios.',
  apology:(w,o,f)=>`Lo siento. ${w}\n\n${o}\n\n${f}`,
  apCopied:'Copiado. Dilo con tu propia voz, o envíalo.',apNoCopy:'Aquí no se permite copiar. Selecciona el texto de la disculpa y cópialo a mano.',
  letter:(to,what,how,from)=>`Hola, ${to}:\n\nHace tiempo que quería decirte esto. ${what}\n\n${how}\n\nCreo que nunca te di las gracias como es debido, así que: gracias. Significó más de lo que seguramente imaginas.\n\nCon gratitud,\n${from}`,
@@ -1508,6 +1520,40 @@ const SWAP_ES=[
  ['¿Cómo puede alguien creerse eso?','¿Qué es lo que más te preocupa de esto?'],
  ['Ya sé lo que vas a decir.','No quiero adivinarlo. ¿Qué piensas de verdad?']
 ];
+/* guess, then see: findings described in words only, no figures (see "Citations to verify" in ROADMAP.md) */
+const GUESS=[
+ {q:'In US studies, people guessed how much those on the other side of politics would support violence to get their way. Compared with what the other side actually said, were the guesses…',
+  o:['Too high','About right','Too low'],right:0,
+  a:'Too high, by a wide margin. The other side\'s real support for political violence was far lower than people guessed. And when people were shown the real answers, their own support for violence fell too.',
+  c:'Mernyk, Pink, Druckman &amp; Willer, 2022, Proceedings of the National Academy of Sciences'},
+ {q:'A large study tested 25 short exercises meant to reduce hostility between supporters of the two main US parties. How many of them do you think helped?',
+  o:['Hardly any','A few','Many'],right:2,
+  a:'Many of them did: a large share of the 25 exercises reduced hostility toward the other party, at least in the short term. Hostility between groups is not fixed.',
+  c:'Voelkel et al., 2024, Science'}
+];
+const GUESS_ES=[
+ {q:'En estudios hechos en EE. UU., se pidió a la gente que adivinara cuánto apoyaría el otro lado político la violencia para salirse con la suya. Comparadas con lo que el otro lado respondió de verdad, ¿esas suposiciones fueron…?',
+  o:['Demasiado altas','Más o menos acertadas','Demasiado bajas'],
+  a:'Demasiado altas, y por mucho. El apoyo real del otro lado a la violencia política era mucho menor de lo que se creía. Y cuando la gente vio las respuestas reales, su propio apoyo a la violencia también bajó.'},
+ {q:'Un estudio grande puso a prueba 25 ejercicios breves pensados para reducir la hostilidad entre votantes de los dos grandes partidos de EE. UU. ¿Cuántos crees que ayudaron?',
+  o:['Casi ninguno','Unos pocos','Muchos'],
+  a:'Muchos: una gran parte de los 25 ejercicios redujo la hostilidad hacia el otro partido, al menos a corto plazo. La hostilidad entre grupos no es algo fijo.'}
+];
+const guessed=GUESS.map(()=>-1);
+// the answer appears in a live region that is always present, so screen readers announce it
+function fillGuess(i){
+ const g=pick(GUESS,GUESS_ES)[i],ch=guessed[i];
+ document.querySelectorAll(`#guessCards button[data-g="${i}"]`).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.o===ch)));
+ $('ga'+i).textContent=ch<0?'':T(ch===GUESS[i].right?'guRight':'guNot')+' '+g.a;
+}
+function renderGuess(){
+ const L=pick(GUESS,GUESS_ES);
+ $('guessCards').innerHTML=GUESS.map((g,i)=>`<div class="ask"><p class="gq" id="gq${i}">${esc(L[i].q)}</p><div class="row" role="group" aria-labelledby="gq${i}">${L[i].o.map((o,j)=>`<button type="button" data-g="${i}" data-o="${j}" aria-pressed="false">${esc(o)}</button>`).join('')}</div><p class="ga" id="ga${i}" aria-live="polite"></p><cite>${g.c}</cite></div>`).join('');
+ GUESS.forEach((_,i)=>fillGuess(i));
+}
+$('guessCards').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;const i=+b.dataset.g;guessed[i]=+b.dataset.o;fillGuess(i)});
+renderGuess();
+
 const renderSwap=()=>{$('swap').innerHTML=`<div class="h" role="row"><span role="columnheader">${esc(T('swapInstead'))}</span><span role="columnheader">${esc(T('swapTry'))}</span></div>`+pick(SWAP,SWAP_ES).map(([a,b])=>`<div role="row"><s role="cell">${esc(a)}</s><span role="cell">${esc(b)}</span></div>`).join('')};
 renderSwap();
 
@@ -1684,7 +1730,7 @@ showDate();renderTasks();renderJournal();
 function setLang(l){
  if(l!=='en'&&l!=='es')return;
  lang=l;st.lang=l;save();
- applyStatic();showDate();renderTasks();renderJournal();renderCircles();renderSteps();renderSwap();showImagine();renderFsteps();renderEv();showApology();showLetter();bpsShow();showKv();
+ applyStatic();showDate();renderTasks();renderJournal();renderCircles();renderSteps();renderSwap();renderGuess();showImagine();renderFsteps();renderEv();showApology();showLetter();bpsShow();showKv();
  if(!timer){$('orbTxt').textContent=T('ready');$('bStart').textContent=T('start');$('phrase').textContent=T($('fform').hidden?'pressStart':'sessionDone')}
  else $('bStart').textContent=T('pause');
  ['jmsg','xMsg','fmsg','apMsg','copied','bpsMsg','bpsCopied'].forEach(i=>{$(i).textContent=''});
