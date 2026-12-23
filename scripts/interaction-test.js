@@ -125,6 +125,7 @@ addEventListener('load',async()=>{
   ok(cites.some(c=>/Boothby & Bohns, 2021/.test(c))&&cites.some(c=>/Liu, Rim, Min & Min, 2023/.test(c)),'compliment and reaching-out evidence is cited');
   ok(cites.some(c=>/Dunn, Aknin & Norton, 2008, Science/.test(c)),'prosocial spending evidence is cited');
   ok(cites.some(c=>/Sturm et al., 2022, Emotion/.test(c)),'awe walk evidence is cited');
+  ok(cites.some(c=>/Gaertner & Dovidio, 2000, Reducing Intergroup Bias/.test(c))&&[...document.querySelectorAll('#ev h4')].some(h=>/bigger "we"/.test(h.textContent)),'shared-identity evidence is cited');
   ok(/Eyal, Steffel & Epley, 2018/.test(($('ask')||{}).textContent||'')&&$('talk').contains($('ask')),'"Ask, don\'t guess" callout sits in the conversation guide, cited');
   ok($('good').contains($('savour'))&&/Bryant & Veroff, 2007/.test($('savour').textContent)&&/tell someone/.test($('savour').textContent),'savouring note in the notebook section, cited');
   // guess, then see
