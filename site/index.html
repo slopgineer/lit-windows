@@ -143,6 +143,14 @@ footer p{margin:0}
 .week svg{display:block;width:100%;max-width:58px;margin:0 auto 6px}
 .week .wl{fill:#7d5a78}.week .wl.on{fill:var(--on)}
 .week li.now{color:#fff;font-weight:700}
+.week button{display:block;width:100%;min-height:44px;padding:6px 0;border:0;border-radius:10px;font:inherit;color:inherit;line-height:1.3}
+.week button[aria-expanded=true]{background:var(--plum2);box-shadow:inset 0 -3px 0 var(--on)}
+.weekHint{font-size:14px;color:#e4cfdb;margin:10px 0 0}
+.dayview{margin-top:18px;max-width:720px;background:var(--plum2);border-radius:16px;padding:clamp(18px,3vw,28px)}
+.dayview ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:12px}
+.dayview .dvk{display:block;font-size:15px;color:#e4cfdb}.dayview .dvk b{color:#fff}
+.dayview .dvn ol{margin:0;padding-left:22px}.dayview small{color:#e4cfdb}
+.dayview h4{font-size:18px}.dayview p{margin:0 0 18px}
 .task .acts{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
 .task .alt{border:0;padding:0 4px;color:#e4cfdb;text-decoration:underline;text-underline-offset:4px}
 .move{margin-top:28px;border-top:1px solid var(--line);padding-top:8px}
@@ -185,6 +193,8 @@ footer p{margin:0}
       <div><b id="sGood">0</b><span data-i18n="sGoodL">good things noticed</span></div>
     </div>
     <ol class="week" id="week" aria-label="Your last seven days" data-i18n-aria="weekAria"></ol>
+    <p class="weekHint" data-i18n="weekHint">Tap a day to look back at its prompts and what you wrote.</p>
+    <div class="dayview" id="dayView" role="region" aria-labelledby="dvH" hidden></div>
     <p class="note" style="margin-top:18px;color:#e4cfdb" data-i18n="privacy">Everything you write here stays in this browser only. Nothing is sent anywhere.</p>
   </div>
 </section>
@@ -405,6 +415,7 @@ const EN={
  imEnd:'Thank you. If a chance comes to have a conversation like that for real, you might find it easier than you expect.',
  kvEnd:'Thank you. Those three sentences are yours to come back to whenever you need them.',
  guRight:'You got it.',guNot:'Not quite.',
+ dvDone:'done',dvNot:'not done',dvNb:'In your notebook',dvEmpty:'Nothing in your notebook from this day.',dvClose:'Close',
  apology:(w,o,f)=>`I'm sorry. ${w}\n\n${o}\n\n${f}`,
  apCopied:'Copied. Say it in your own voice, or send it.',apNoCopy:'Copying isn\'t allowed here. Select the apology text and copy it by hand.',
  letter:(to,what,how,from)=>`Dear ${to},\n\nI've been meaning to tell you this for a while. ${what}\n\n${how}\n\nI don't think I ever properly thanked you, so: thank you. It mattered more than you probably know.\n\nWith gratitude,\n${from}`,
@@ -437,6 +448,8 @@ const ES={
  imEnd:'Gracias. Si surge la ocasión de tener una conversación así de verdad, quizá te resulte más fácil de lo que esperas.',
  kvEnd:'Gracias. Esas tres frases son tuyas, para volver a ellas siempre que las necesites.',
  guRight:'Así es.',guNot:'No del todo.',
+ dvDone:'hecho',dvNot:'sin hacer',dvNb:'En tu cuaderno',dvEmpty:'No hay nada en tu cuaderno de este día.',dvClose:'Cerrar',
+ weekHint:'Toca un día para repasar sus propuestas y lo que escribiste.',
  guH:'Adivina y compara',guP:'Dos preguntas rápidas sobre cómo se ven las personas de lados opuestos. Elige una respuesta para ver lo que encontraron los estudios.',
  apology:(w,o,f)=>`Lo siento. ${w}\n\n${o}\n\n${f}`,
  apCopied:'Copiado. Dilo con tu propia voz, o envíalo.',apNoCopy:'Aquí no se permite copiar. Selecciona el texto de la disculpa y cópialo a mano.',
@@ -1278,10 +1291,13 @@ const TASKS=[
  {id:'good',list:GOOD,es:GOOD_ES,off:5,tail:'goodTail'},
  {id:'common',list:COMMON,es:COMMON_ES,off:11,tail:''}
 ];
-const altOf=id=>{const a=st.days[today]&&st.days[today].alt;const n=a&&a[id];return Number.isInteger(n)&&n>0?n:0};
+const altOf=(id,k=today)=>{const a=st.days[k]&&st.days[k].alt;const n=a&&a[id];return Number.isInteger(n)&&n>0?n:0};
 // the Spanish list is used only if it lines up with the English one, so both languages show the same prompt on a given day
 const listOf=t=>lang==='es'&&t.es.length===t.list.length?t.es:t.list;
-const textOf=t=>{const l=listOf(t);return l[(dayNo+t.off+altOf(t.id))%l.length]+(t.tail?T(t.tail):'')};
+const dayNoOf=k=>{const [y,m,d]=k.split('-').map(Number);return Math.floor(Date.UTC(y,m-1,d)/864e5)};
+// the prompt shown on day k (including any "Show me another" swaps made that day)
+const promptOf=(t,k)=>{const l=listOf(t);return l[(dayNoOf(k)+t.off+altOf(t.id,k))%l.length]};
+const textOf=t=>promptOf(t,today)+(t.tail?T(t.tail):'');
 
 /* ---------- village ---------- */
 const HOUSES=[
@@ -1330,7 +1346,8 @@ function renderTasks(){
  $('sGood').textContent=st.journal.reduce((a,e)=>a+(Array.isArray(e.items)?e.items.length:0),0);
  renderWeek();
 }
-// the last seven days as little houses: one window per practice
+// the last seven days as little houses: one window per practice. Each day is a button that opens a look back at it.
+let dvKey=null;
 function renderWeek(){
  const out=[];
  for(let i=6;i>=0;i--){
@@ -1338,10 +1355,33 @@ function renderWeek(){
   const on=TASKS.map(t=>d[t.id]===true),n=on.filter(Boolean).length;
   const long=nice(k);
   const w=(x,y,j)=>`<rect class="wl${on[j]?' on':''}" x="${x}" y="${y}" width="7" height="7" rx="1.5"/>`;
-  out.push(`<li${i===0?' class="now" aria-current="date"':''}><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M3 18 L20 4 L37 18Z" fill="#a9789f"/><rect x="7" y="18" width="26" height="24" fill="#f8ece9"/>${w(11,22,0)}${w(22,22,1)}${w(16.5,32,2)}</svg>${esc(cap(c.toLocaleDateString(LOC(),{weekday:'short'})))}<span class="sr">${esc(T('weekSr',long,n))}</span></li>`);
+  out.push(`<li${i===0?' class="now" aria-current="date"':''}><button type="button" data-day="${k}" aria-expanded="${dvKey===k}" aria-controls="dayView"><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M3 18 L20 4 L37 18Z" fill="#a9789f"/><rect x="7" y="18" width="26" height="24" fill="#f8ece9"/>${w(11,22,0)}${w(22,22,1)}${w(16.5,32,2)}</svg>${esc(cap(c.toLocaleDateString(LOC(),{weekday:'short'})))}<span class="sr">${esc(T('weekSr',long,n))}</span></button></li>`);
  }
  $('week').innerHTML=out.join('');
+ renderDay();
 }
+// a look back at one day: its three prompts, whether each was done, and what was written in the notebook
+function renderDay(){
+ const v=$('dayView');
+ if(!dvKey){v.hidden=true;v.innerHTML='';return}
+ const k=dvKey,d=st.days[k]||{};
+ const tasks=TASKS.map(t=>`<li><span class="dvk">${esc(T('task_'+t.id))}: <b>${esc(T(d[t.id]===true?'dvDone':'dvNot'))}</b></span><span class="dvp">${esc(promptOf(t,k))}</span></li>`).join('');
+ const goods=st.journal.filter(e=>e&&(e.d||today)===k&&Array.isArray(e.items));
+ const f=feelOf(k);
+ const nb=goods.map(e=>`<li><ol>${e.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${e.why?`<small>${esc(T('why'))} ${esc(e.why)}</small>`:''}</li>`).join('')+(f?`<li><small>${esc(T('afterCircle'))}</small> ${esc(f.text)}</li>`:'');
+ v.innerHTML=`<h3 id="dvH">${esc(nice(k))}</h3><ul class="dvt">${tasks}</ul><h4>${esc(T('dvNb'))}</h4>${nb?`<ul class="dvn">${nb}</ul>`:`<p>${esc(T('dvEmpty'))}</p>`}<button type="button" id="dvClose">${esc(T('dvClose'))}</button>`;
+ v.hidden=false;
+}
+$('week').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-day]');if(!b)return;
+ const k=b.dataset.day;dvKey=dvKey===k?null:k;renderWeek();
+ const nb=document.querySelector(`#week button[data-day="${k}"]`);if(nb)nb.focus();
+});
+$('dayView').addEventListener('click',e=>{
+ if(!e.target.closest('#dvClose'))return;
+ const k=dvKey;dvKey=null;renderWeek();
+ const nb=document.querySelector(`#week button[data-day="${k}"]`);if(nb)nb.focus();
+});
 $('tasks').addEventListener('click',e=>{
  const a=e.target.closest('button[data-alt]');
  if(a){const id=a.dataset.alt,d={...doneToday()};d.alt={...(d.alt&&typeof d.alt==='object'?d.alt:{}),[id]:altOf(id)+1};st.days[today]=d;save();renderTasks();

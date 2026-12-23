@@ -65,6 +65,26 @@ addEventListener('load',async()=>{
   document.querySelector('button[data-t="common"]').click();
   ok(litToday()===1&&/1 of 3 practices/.test(wk()[6].textContent),'week view lights a window per practice, with a text label');
 
+  // tap a day in the week view
+  const dayBtn=i=>wk()[i].querySelector('button[data-day]');
+  ok(wk().every(li=>{const b=li.querySelector('button');return b&&b.getAttribute('aria-expanded')==='false'&&b.getBoundingClientRect().height>=44})&&$('dayView').hidden,'each day in the week view is a 44px button, nothing open at first');
+  dayBtn(6).click();
+  ok(!$('dayView').hidden&&dayBtn(6).getAttribute('aria-expanded')==='true'&&document.activeElement===dayBtn(6),'tapping today opens its look-back, focus stays on the day');
+  const dv=()=>$('dayView').textContent;
+  ok(dv().includes($('tx-kind').textContent)&&dv().includes($('tx-common').textContent)&&/One step toward understanding: done/.test(dv())&&/One kind act: not done/.test(dv()),'the look-back shows that day\'s prompts and which were done');
+  ok(/Nothing in your notebook from this day/.test(dv()),'an empty day says so');
+  $('g1').value='Look-back <em>entry</em>';$('jform').requestSubmit();
+  ok(!$('dayView').hidden&&$('dayView').textContent.includes('Look-back <em>entry</em>')&&!$('dayView').querySelector('em'),'a new notebook entry appears in the open look-back, escaped');
+  dayBtn(5).click();
+  ok(dayBtn(5).getAttribute('aria-expanded')==='true'&&dayBtn(6).getAttribute('aria-expanded')==='false'&&!dv().includes('Look-back'),'tapping another day switches to it');
+  ok(/^[A-Z]/.test($('dvH').textContent)&&$('dayView').getAttribute('aria-labelledby')==='dvH','the look-back is a region named by its date');
+  dayBtn(5).click();
+  ok($('dayView').hidden&&dayBtn(5).getAttribute('aria-expanded')==='false','tapping the open day again closes it');
+  dayBtn(6).click();$('dvClose').click();
+  ok($('dayView').hidden&&document.activeElement===dayBtn(6),'Close hides it and returns focus to the day');
+  ok(/^\d{4}-\d{2}-\d{2}$/.test(dayBtn(5).dataset.day)&&dayBtn(5).dataset.day<dayBtn(6).dataset.day,'days are keyed by date, oldest first');
+  { const d=document.querySelector('#entries button[data-del]');if(d){d.click();d.click()} }
+
   // show me another
   const txt=()=>$('tx-kind').textContent;
   const before=txt();
@@ -234,6 +254,9 @@ addEventListener('load',async()=>{
   ok($('bpsGo').textContent==='Empezar los 10 minutos'&&$('bpsH').textContent==='Tu mejor yo posible','best possible self in Spanish');
   ok(/^Piensa en algo/.test($('kvT').textContent)&&$('kvN').textContent==='Paso 1 de 4'&&$('kvNext').textContent==='Siguiente','self-compassion break in Spanish');
   ok(/^Así es\. Demasiado altas/.test($('ga0').textContent)&&gb(0,0).textContent==='Demasiado altas'&&gb(0,0).getAttribute('aria-pressed')==='true'&&/Voelkel et al\., 2024, Science/.test($('guess').textContent),'guess cards switch to Spanish, keeping the answers and citations');
+  dayBtn(6).click();
+  ok(/Un acto amable: (hecho|sin hacer)/.test($('dayView').textContent)&&$('dvClose').textContent==='Cerrar'&&$('dayView').textContent.includes($('tx-kind').textContent),'day look-back in Spanish, with the Spanish prompts');
+  $('dvClose').click();
   const evEs=[...document.querySelectorAll('#ev cite')].map(c=>c.textContent);
   ok(document.querySelector('#ev h3.evg').textContent==='Amabilidad y generosidad'&&JSON.stringify(evEs)===JSON.stringify(cites),'evidence in Spanish, citations unchanged');
   $('bStart').click();
@@ -254,6 +277,7 @@ addEventListener('load',async()=>{
   ok(!unnamed.length,'every button, link, field and summary has an accessible name'+(unnamed.length?' (missing: '+unnamed.map(e=>e.id||e.tagName).join(', ')+')':''));
   ok(![...document.querySelectorAll('[tabindex]')].some(el=>Number(el.getAttribute('tabindex'))>0),'no positive tabindex');
   ok(!$('preview').closest('[aria-live]')&&!$('apPreview').closest('[aria-live]'),'letter and apology previews are not live regions (no re-reading on every keystroke)');
+  dayBtn(6).click(); // include the day look-back in the contrast audit
   const probe=document.createElement('div');document.body.append(probe);
   const rgb=s=>{const m=s.match(/[\d.]+/g)||[0,0,0,0];return [+m[0],+m[1],+m[2],m.length>3?+m[3]:1]};
   const lum=([r,g,b])=>{const f=c=>{c/=255;return c<=.03928?c/12.92:((c+.055)/1.055)**2.4};return .2126*f(r)+.7152*f(g)+.0722*f(b)};

@@ -9,7 +9,7 @@ It's free and private, and it works offline, in English and Spanish (chosen from
 ![A village of small houses on a hill at dusk, every window lit](site/og.png)
 
 ## What's inside
-- **Today's three**: a new kind act, good-things prompt and understanding prompt each day, with "Show me another" if one doesn't fit. A week view shows the last seven days as little houses.
+- **Today's three**: a new kind act, good-things prompt and understanding prompt each day, with "Show me another" if one doesn't fit. A week view shows the last seven days as little houses; tap one to look back at that day's prompts and notebook entries.
 - **Three good things notebook**: write down what went well and why.
 - **Widen the circle**: a 2.5-minute guided loving-kindness meditation, with an optional reflection afterwards.
 - **Talking across a divide**: five moves and phrase swaps for disagreements, a note on asking rather than guessing, and a two-minute "picture a good conversation" exercise.
