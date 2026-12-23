@@ -132,6 +132,18 @@ addEventListener('load',async()=>{
   ok(/Lewicki, Polin & Lount, 2016/.test(rp)&&/Wade, Hoyt, Kidwell & Worthington, 2014/.test(rp),'repair section cites its studies');
   ok(/isn't excusing/.test(rp)&&/don't owe anyone forgiveness/.test(rp),'repair section says forgiving is not excusing, and is never owed');
   ok(document.querySelector('.jump a[href="#repair"]'),'section links include Repair');
+
+  // picture a good conversation (self-paced imagined contact)
+  ok($('imN').textContent==='Step 1 of 4'&&/rarely spend time with/.test($('imT').textContent)&&$('imAgain').hidden,'imagined-contact exercise starts at step 1');
+  $('imNext').click();
+  ok($('imN').textContent==='Step 2 of 4'&&!$('imAgain').hidden,'Next advances and offers Start over');
+  $('imNext').click();$('imNext').click();
+  ok($('imNext').textContent==='Finish','last step offers Finish');
+  $('imNext').click();
+  ok($('imN').textContent==='Done'&&$('imNext').hidden&&document.activeElement===$('imAgain'),'finishing shows a closing line and moves focus to Start over');
+  $('imAgain').click();
+  ok($('imN').textContent==='Step 1 of 4'&&document.activeElement===$('imNext'),'Start over returns to step 1 with focus on Next');
+  ok(/Miles & Crisp, 2014/.test($('imagine').textContent),'imagined-contact exercise is cited');
   localStorage.removeItem('litwindows.v1');
  }catch(err){r.push('FAIL exception: '+err.message)}
  const o=document.createElement('pre');o.id='__t';o.textContent=r.join('\n');document.body.append(o);

@@ -15,7 +15,6 @@ The project is done when every box below is ticked. An autopilot session that ti
 - [ ] A "Citations to verify" list at the bottom of this file naming every study cited on the page, for the owner or a session with web access to check against the papers. (Autopilot sessions have no network, so they cannot verify citations themselves.)
 
 ## Next
-- [ ] **Picture a good conversation**: a 2-minute guided imagined-contact exercise (imagine a relaxed, positive conversation with a stranger from a group you rarely meet). Crisp & Turner, 2009, American Psychologist; Miles & Crisp, 2014, Group Processes & Intergroup Relations (meta-analysis, small reliable effects on attitudes).
 
 ## Later
 - [ ] **Best possible self**: an optional writing exercise (imagine life a few years ahead where things went as well as they realistically could), with a gentle 10-minute timer. King, 2001, Personality and Social Psychology Bulletin; Meevissen, Peters & Alberts, 2011, Journal of Behavior Therapy and Experimental Psychiatry.
@@ -46,3 +45,4 @@ The project is done when every box below is ticked. An autopilot session that ti
 - [x] Give to someone else: an evidence entry (Dunn, Aknin & Norton, 2008; Aknin et al., 2013) and two KIND prompts, each with a no-cost alternative. (2026-12-23)
 - [x] Awe walk: two GOOD prompts (one works from a window, for people who can't walk) and an evidence entry (Sturm et al., 2022, Emotion). (2026-12-23)
 - [x] Repair: a new section after "Talking across a divide" with an apology builder (taking responsibility marked as the most important part; Lewicki, Polin & Lount, 2016) and five forgiveness steps (Wade, Hoyt, Kidwell & Worthington, 2014), saying that forgiving isn't excusing or reconciling and is never owed. Step circles stand out more in the dark theme. (2026-12-23)
+- [x] Picture a good conversation: a self-paced, four-step imagined-contact exercise at the end of "Talking across a divide" (Crisp & Turner, 2009; Miles & Crisp, 2014), with Next / Finish / Start over and managed focus. (2026-12-23)

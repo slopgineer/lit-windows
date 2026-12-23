@@ -110,7 +110,9 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 
 /* repair */
 .paper{min-height:200px}
-#repair cite{display:block;font-style:normal;margin-top:4px}
+#repair cite,cite.blk{display:block;font-style:normal;margin-top:4px}
+.imag{margin-top:8px}.imag .note{margin:0 0 6px}
+.imag .imt{font:600 22px/1.35 Fraunces,Georgia,serif;margin:0 0 18px;min-height:4em}
 .sub{margin-top:clamp(40px,6vw,64px)}
 
 /* evidence */
@@ -232,6 +234,15 @@ footer p{margin:0}
       <cite>Eyal, Steffel &amp; Epley, 2018, Journal of Personality and Social Psychology</cite>
     </aside>
     <p class="fact">People on each side of a divide tend to overestimate how much the other side dislikes them. The real gap is usually smaller than it feels.</p>
+    <div class="sub" id="imagine">
+      <h3 id="imH">Picture a good conversation</h3>
+      <p>A two-minute exercise in imagination, for any group of people you rarely meet. Go at your own pace; about half a minute on each step is plenty.</p>
+      <div class="ask imag" role="group" aria-labelledby="imH">
+        <div aria-live="polite"><p class="note" id="imN"></p><p class="imt" id="imT"></p></div>
+        <div class="row"><button class="main" id="imNext" type="button">Next</button><button id="imAgain" type="button" hidden>Start over</button></div>
+      </div>
+      <p class="note" style="margin-top:14px">Imagining a positive meeting with someone from another group tended to make people's attitudes toward that group a little warmer. A meta-analysis found the effects were small but reliable. <cite class="blk">Crisp &amp; Turner, 2009, American Psychologist; Miles &amp; Crisp, 2014, Group Processes &amp; Intergroup Relations</cite></p>
+    </div>
   </div>
 </section>
 
@@ -619,6 +630,25 @@ const SWAP=[
  ['I know what you\'re going to say.','I don\'t want to guess. What do you actually think?']
 ];
 $('swap').innerHTML='<div class="h" role="row"><span role="columnheader">Instead of</span><span role="columnheader">Try</span></div>'+SWAP.map(([a,b])=>`<div role="row"><s role="cell">${esc(a)}</s><span role="cell">${esc(b)}</span></div>`).join('');
+
+/* ---------- picture a good conversation (imagined contact), self-paced ---------- */
+const IMAGINE=[
+ 'Think of a group of people you rarely spend time with: another faith or none, another generation, other politics, another country or background.',
+ 'Picture meeting one person from that group somewhere ordinary: a bus stop, a waiting room, a queue for coffee. Imagine the place in detail.',
+ 'Imagine the two of you talking, relaxed and friendly. What do you ask them? What do they tell you? Find one thing you have in common.',
+ 'Notice how the conversation feels as it ends. Hold on to one thing you learned about them.'
+];
+let im=0;
+function showImagine(){
+ const done=im>=IMAGINE.length;
+ $('imN').textContent=done?'Done':`Step ${im+1} of ${IMAGINE.length}`;
+ $('imT').textContent=done?'Thank you. If a chance comes to have a conversation like that for real, you might find it easier than you expect.':IMAGINE[im];
+ $('imNext').hidden=done;$('imNext').textContent=im===IMAGINE.length-1?'Finish':'Next';
+ $('imAgain').hidden=im===0;
+}
+$('imNext').addEventListener('click',()=>{im++;showImagine();if(im>=IMAGINE.length)$('imAgain').focus()});
+$('imAgain').addEventListener('click',()=>{im=0;showImagine();$('imNext').focus()});
+showImagine();
 
 /* ---------- repair: apology builder + forgiveness steps ---------- */
 function apology(){
