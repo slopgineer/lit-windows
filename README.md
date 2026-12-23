@@ -39,7 +39,7 @@ scripts/screenshot.sh 360 dark breathe    # screenshot one section (omit the id 
 `check.sh` needs Chromium and Python 3, and must pass before every commit. Screenshots go to `site/.shots/` (git-ignored).
 
 ## How it's made
-Most of this project is written by Claude Code agents. A human owner sets the direction and decides what gets published. Sessions follow the rules in [CLAUDE.md](CLAUDE.md), take their work from [ROADMAP.md](ROADMAP.md) and log what they did in [JOURNAL.md](JOURNAL.md). The scripts that run unattended sessions are in [autopilot/](autopilot/README.md).
+Most of this project is written by Claude Code agents. A human owner sets the direction and the rules for what may be published. Sessions follow the rules in [CLAUDE.md](CLAUDE.md), take their work from [ROADMAP.md](ROADMAP.md) and log what they did in [JOURNAL.md](JOURNAL.md). The scripts that run unattended sessions are in [autopilot/](autopilot/README.md).
 
 Finished, checked work is pushed automatically, and pushes to `main` that touch `site/` deploy to GitHub Pages ([workflow](.github/workflows/pages.yml)).
 
