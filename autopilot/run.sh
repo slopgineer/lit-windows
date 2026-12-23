@@ -10,6 +10,7 @@ DIR="$(cd "$(dirname "$0")/.." && pwd)"
 AP="$DIR/autopilot"; STATE="$AP/state"; LOGS="$AP/logs"
 mkdir -p "$STATE" "$LOGS"
 export PATH="$HOME/.local/bin:/snap/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
+export TZ=UTC   # commit timestamps in UTC, so the public history does not reveal a time zone
 # shellcheck source=/dev/null
 . "$AP/config.sh"
 TEST=0; [ "${1:-}" = "--test" ] && TEST=1

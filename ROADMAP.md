@@ -4,6 +4,16 @@ Ordered roughly by value. Each item should be finishable in one sitting, verifie
 
 Research items list the studies to cite. Describe effects modestly, cite authors, year and journal, and keep any claim you aren't sure of out of the page (see CLAUDE.md).
 
+## End state: a finished public, installable site
+The project is done when every box below is ticked. An autopilot session that ticks the last one creates `autopilot/STOP` containing "End state reached" and stops; after that only the owner restarts work.
+- [x] Public at https://slopgineer.github.io/lit-windows/, installable (manifest, icons) and fully usable offline (service worker), with self-hosted fonts and a link-preview image. (2026-12-23)
+- [ ] Every item in "Next" below is done.
+- [ ] At least 120 prompts for each daily practice, all universal, concrete and kind.
+- [ ] A Spanish version, chosen automatically from `navigator.language`, with a language switch.
+- [ ] Contributor docs: `CONTRIBUTING.md` (how to run checks, the honesty and inclusion rules, how to suggest a correction) and a GitHub issue template for "a claim looks wrong".
+- [ ] A final review pass: every section checked at 360px and 1280px in light and dark, keyboard-only use end to end, nothing below 4.5:1 text contrast, and `scripts/check.sh` green.
+- [ ] A "Citations to verify" list at the bottom of this file naming every study cited on the page, for the owner or a session with web access to check against the papers. (Autopilot sessions have no network, so they cannot verify citations themselves.)
+
 ## Next
 - [ ] **Go one question deeper**: add prompts that nudge past small talk ("Ask someone what they're looking forward to, and why") to KIND and COMMON, and an evidence entry: people underestimate how much others enjoy deeper conversations and how connected they'll feel. Kardas, Kumar & Epley, 2022, Journal of Personality and Social Psychology.
 - [ ] **Ask, don't guess**: a short callout in "Talking across a divide": imagining someone's perspective rarely made people more accurate about what the other person thought; asking them did. Eyal, Steffel & Epley, 2018, Journal of Personality and Social Psychology. Add one swap row in the same spirit.

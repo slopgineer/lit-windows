@@ -4,3 +4,7 @@ autopilot/STOP
 site/.check-tmp.html
 site/.shots/
 site/.shot-tmp.html
+site/.offline-test.html
+.check-profile/
+site/.og-tmp.html
+.check-profile.result

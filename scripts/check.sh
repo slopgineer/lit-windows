@@ -17,6 +17,10 @@ grep -qE 'src="https?://' "$PAGE" && grep -oE 'src="https?://[^"]+' "$PAGE" | gr
   && bad "script loaded from a host the artifact sandbox blocks" || ok "no blocked script hosts"
 grep -qiE '(google-analytics|gtag\(|fbq\(|fetch\(.https?:)' "$PAGE" && bad "tracking or remote fetch found (the page promises none)" || ok "no tracking / remote fetch"
 
+python3 -c 'import json,os,sys; m=json.load(open("site/manifest.webmanifest")); sys.exit(0 if all(os.path.exists("site/"+i["src"]) for i in m["icons"]) else 1)' 2>/dev/null \
+  && ok "manifest is valid JSON and its icons exist" || bad "manifest invalid or icon missing"
+grep -q 'fonts.googleapis\|fonts.gstatic' "$PAGE" && bad "page loads Google Fonts (fonts are self-hosted to avoid sending visitors' IPs to Google)" || ok "fonts self-hosted"
+
 echo "Browser checks (headless Chromium)"
 CHROME="$(command -v chromium || command -v chromium-browser || command -v google-chrome || true)"
 if [ -z "$CHROME" ]; then
@@ -39,6 +43,21 @@ else
   OUT="$(timeout 120 "$CHROME" --headless --disable-gpu --no-sandbox --virtual-time-budget=4000 \
           --dump-dom "file://$PWD/$TMP" 2>/dev/null | cat | python3 -c 'import re,sys,html; m=re.search(r"(?s)<pre id=\"__t\">(.*?)</pre>",sys.stdin.read()); print(html.unescape(m.group(1)) if m else "FAIL test harness did not run")')"
   rm -f "$TMP"
+  printf '%s\n' "$OUT" | sed 's/^/  /'
+  printf '%s' "$OUT" | grep -q FAIL && fail=1
+
+  echo "Offline and install checks (served from localhost)"
+  PORT=$(( 8700 + RANDOM % 200 ))
+  PROFILE="$PWD/.check-profile"; rm -rf "$PROFILE"
+  RES="$PWD/.check-profile.result"; rm -f "$RES"
+  python3 -c 'import sys; p,t=open(sys.argv[1]).read(),open(sys.argv[2]).read(); print(p.replace("</body>","<script>"+t+"</script></body>"))' "$PAGE" scripts/offline-test.js > site/.offline-test.html
+  python3 scripts/offline-server.py "$PORT" "$RES" & SRV=$!
+  sleep 1
+  timeout 60 "$CHROME" --headless --disable-gpu --no-sandbox --user-data-dir="$PROFILE" \
+    --dump-dom "http://localhost:$PORT/.offline-test.html" >/dev/null 2>&1
+  kill $SRV 2>/dev/null; wait $SRV 2>/dev/null
+  OUT="$(cat "$RES" 2>/dev/null || echo "FAIL offline test did not report back")"
+  rm -rf "$PROFILE" "$RES" site/.offline-test.html
   printf '%s\n' "$OUT" | sed 's/^/  /'
   printf '%s' "$OUT" | grep -q FAIL && fail=1
 fi

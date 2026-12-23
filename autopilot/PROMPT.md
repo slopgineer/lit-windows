@@ -16,8 +16,11 @@ You are running unattended as this project's autopilot. No human is watching thi
    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 8. Go back to step 3. Do not stop after one item: keep going.
 
+## The finish line
+ROADMAP.md starts with an "End state" checklist. Work toward it: build items that tick its boxes first, and don't add work beyond it. When every box in the End state is ticked and committed, create the file `autopilot/STOP` containing the line "End state reached", which pauses the autopilot (this is the one file in autopilot/ you may create), then write your summary and stop.
+
 ## Keeping the roadmap full
-When fewer than five unfinished items remain, add new ones before continuing. Good sources: well-replicated research on wellbeing, kindness, gratitude, social connection, intergroup contact, perspective-taking, forgiveness and reducing hostility, plus usability, accessibility and polish of what already exists. Only add a research-backed practice when you are confident of the study (authors, year, journal) and what it found; you have no network access, so you cannot look anything up. When in doubt, leave it out. Each item must be finishable and testable in one sitting.
+Until the End state is reached, when fewer than five unfinished items remain, add new ones before continuing. Good sources: well-replicated research on wellbeing, kindness, gratitude, social connection, intergroup contact, perspective-taking, forgiveness and reducing hostility, plus usability, accessibility and polish of what already exists. Only add a research-backed practice when you are confident of the study (authors, year, journal) and what it found; you have no network access, so you cannot look anything up. When in doubt, leave it out. Each item must be finishable and testable in one sitting.
 
 ## Limits
-Never edit anything in autopilot/ or CLAUDE.md, never push, never try to reach the network. Quality matters more than speed: one excellent, verified improvement beats several rough ones. Every change must leave the page working, honest and welcoming. When you finish (or sense the session ending), make sure everything finished is committed, then write a three-line summary.
+Apart from creating autopilot/STOP at the finish line, never edit anything in autopilot/ or CLAUDE.md, never push, never try to reach the network. Quality matters more than speed: one excellent, verified improvement beats several rough ones. Every change must leave the page working, honest and welcoming. When you finish (or sense the session ending), make sure everything finished is committed, then write a three-line summary.
