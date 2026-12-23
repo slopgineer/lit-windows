@@ -169,6 +169,18 @@ addEventListener('load',async()=>{
   ok(!/\d+ ?%/.test($('guess').textContent),'guess cards quote no percentages');
   ok([...document.querySelectorAll('#swap [role=row]')].some(r=>/What do you actually think/.test(r.textContent)),'swap table has the ask-don\'t-guess row');
 
+  // printable one-page guide
+  ok($('sheetWrap').hidden&&$('sheetToggle').getAttribute('aria-expanded')==='false'&&$('sheetToggle').textContent==='Show the one-page version'&&!document.body.classList.contains('print-sheet'),'one-page guide starts closed');
+  $('sheetToggle').click();
+  ok(!$('sheetWrap').hidden&&$('sheetToggle').getAttribute('aria-expanded')==='true'&&$('sheetToggle').textContent==='Hide the one-page version'&&document.body.classList.contains('print-sheet'),'showing it marks the page to print only the sheet');
+  ok(document.querySelectorAll('#sheet ol li').length===5&&document.querySelectorAll('#sheet tbody tr').length===6&&/Ask, don't guess/.test($('sheet').textContent)&&/Eyal, Steffel & Epley, 2018/.test($('sheet').textContent)&&/slopgineer\.github\.io\/lit-windows/.test($('sheet').textContent),'the sheet holds the five moves, six swaps, the ask tip and the address');
+  const printRules=[...document.styleSheets].flatMap(s=>{try{return [...s.cssRules]}catch(e){return []}}).filter(r=>r.media&&/print/.test(r.media.mediaText)).map(r=>r.cssText).join(' ');
+  ok(/print-sheet/.test(printRules)&&/display: none/.test(printRules),'a print stylesheet hides everything but the open sheet');
+  { const rp=window.print;let n=0;window.print=()=>{n++;throw new Error('refused')};$('sheetPrint').click();window.print=rp;
+    ok(n===1,'Print calls window.print and survives a refusal'); }
+  $('sheetToggle').click();
+  ok($('sheetWrap').hidden&&!document.body.classList.contains('print-sheet'),'hiding it restores normal printing');
+
   // repair: apology builder and forgiveness steps
   ok(/^I'm sorry\. I snapped at you/.test($('apPreview').textContent),'apology preview shows example text when empty');
   $('apWhat').value='I forgot <your> birthday.';$('aform').dispatchEvent(new Event('input'));
@@ -266,6 +278,7 @@ addEventListener('load',async()=>{
   ok(/Un acto amable: (hecho|sin hacer)/.test($('dayView').textContent)&&$('dvClose').textContent==='Cerrar'&&$('dayView').textContent.includes($('tx-kind').textContent),'day look-back in Spanish, with the Spanish prompts');
   $('dvClose').click();
   ok(/^Lit windows: un momento/.test($('remText').value)&&/\?lang=es$/.test($('remText').value),'reminder text in Spanish links to the Spanish page');
+  ok(/^Hablar cuando pensamos distinto/.test($('sheet').textContent)&&/Simplemente te equivocas/.test($('sheet').textContent)&&/lit-windows\/\?lang=es$/.test($('sheet').textContent)&&$('sheetToggle').textContent==='Mostrar la versión de una página','one-page guide in Spanish');
   const evEs=[...document.querySelectorAll('#ev cite')].map(c=>c.textContent);
   ok(document.querySelector('#ev h3.evg').textContent==='Amabilidad y generosidad'&&JSON.stringify(evEs)===JSON.stringify(cites),'evidence in Spanish, citations unchanged');
   $('bStart').click();
@@ -286,7 +299,7 @@ addEventListener('load',async()=>{
   ok(!unnamed.length,'every button, link, field and summary has an accessible name'+(unnamed.length?' (missing: '+unnamed.map(e=>e.id||e.tagName).join(', ')+')':''));
   ok(![...document.querySelectorAll('[tabindex]')].some(el=>Number(el.getAttribute('tabindex'))>0),'no positive tabindex');
   ok(!$('preview').closest('[aria-live]')&&!$('apPreview').closest('[aria-live]'),'letter and apology previews are not live regions (no re-reading on every keystroke)');
-  dayBtn(6).click();$('remind').open=true; // include the day look-back and the reminder in the contrast audit
+  dayBtn(6).click();$('remind').open=true;$('sheetToggle').click(); // include the day look-back, the reminder and the printable sheet in the contrast audit
   const probe=document.createElement('div');document.body.append(probe);
   const rgb=s=>{const m=s.match(/[\d.]+/g)||[0,0,0,0];return [+m[0],+m[1],+m[2],m.length>3?+m[3]:1]};
   const lum=([r,g,b])=>{const f=c=>{c/=255;return c<=.03928?c/12.92:((c+.055)/1.055)**2.4};return .2126*f(r)+.7152*f(g)+.0722*f(b)};

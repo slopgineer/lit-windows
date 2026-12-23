@@ -107,6 +107,21 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 .guess .ask{margin-top:0;max-width:none;display:flex;flex-direction:column;gap:14px}
 .guess .gq{font-weight:700}
 .guess button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:#2b1430}
+#sheetToggle{margin-top:4px}
+.sheet{margin-top:20px;max-width:760px;background:#fff8f2;color:#2b1430;border-radius:4px;padding:clamp(20px,4vw,40px);box-shadow:0 18px 0 -8px rgba(0,0,0,.18);font-size:15px;line-height:1.45}
+.sheet h4{font-size:26px;margin:0 0 4px}.sheet h5{font:600 18px/1.2 Fraunces,Georgia,serif;margin:20px 0 8px}
+.sheet p{margin:0 0 10px}.sheet .dim{color:#6b4a66}
+.sheet ol{margin:12px 0 0;padding-left:22px;display:grid;gap:6px}
+.sheet table{width:100%;border-collapse:collapse}
+.sheet th,.sheet td{text-align:left;vertical-align:top;padding:6px 8px 6px 0;border-bottom:1px solid #ead5cd;width:50%}
+.sheet th{font-weight:700;border-bottom-width:2px}
+.sheet .foot{margin:18px 0 0;font-size:13px;overflow-wrap:anywhere}
+@media print{
+ body.print-sheet>*:not(#talk),body.print-sheet #talk .wrap>*:not(#printGuide),body.print-sheet #printGuide>*:not(#sheetWrap),body.print-sheet #sheetWrap>*:not(#sheet){display:none!important}
+ body.print-sheet #talk{padding:0;background:#fff}
+ body.print-sheet #printGuide{margin:0}
+ body.print-sheet .sheet{margin:0;max-width:none;box-shadow:none;background:#fff;padding:0}
+}
 .fact{margin-top:40px;font:600 clamp(22px,3vw,28px)/1.3 Fraunces,Georgia,serif;max-width:40ch}
 
 /* letter */
@@ -287,6 +302,15 @@ footer p{margin:0}
       </div>
       <p class="note" style="margin-top:14px" data-i18n="imCite">Imagining a positive meeting with someone from another group tended to make people's attitudes toward that group a little warmer. A meta-analysis found the effects were small but reliable. <cite class="blk">Crisp &amp; Turner, 2009, American Psychologist; Miles &amp; Crisp, 2014, Group Processes &amp; Intergroup Relations</cite></p>
     </div>
+    <div class="sub" id="printGuide">
+      <h3 id="pgH" data-i18n="pgH">Keep it on paper</h3>
+      <p data-i18n="pgP">A one-page version of the five moves and the phrase swaps, laid out for printing, to keep somewhere handy.</p>
+      <button type="button" id="sheetToggle" aria-expanded="false" aria-controls="sheetWrap">Show the one-page version</button>
+      <div id="sheetWrap" hidden>
+        <div class="sheet" id="sheet"></div>
+        <div class="row" style="margin-top:18px"><button class="main" type="button" id="sheetPrint" data-i18n="sheetPrint">Print it</button><span class="note" data-i18n="sheetNote">If nothing happens, use your browser's own Print command, or take a screenshot.</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -426,6 +450,7 @@ const EN={
  guRight:'You got it.',guNot:'Not quite.',
  remText:'Lit windows: time for today\'s three, if you like. What went well today? https://slopgineer.github.io/lit-windows/',
  remCopied:'Copied. Paste it into a daily reminder or alarm on your phone.',remNoCopy:'Copying isn\'t allowed here. The text is selected: copy it by hand.',
+ sheetShow:'Show the one-page version',sheetHide:'Hide the one-page version',
  dvDone:'done',dvNot:'not done',dvNb:'In your notebook',dvEmpty:'Nothing in your notebook from this day.',dvClose:'Close',
  apology:(w,o,f)=>`I'm sorry. ${w}\n\n${o}\n\n${f}`,
  apCopied:'Copied. Say it in your own voice, or send it.',apNoCopy:'Copying isn\'t allowed here. Select the apology text and copy it by hand.',
@@ -463,6 +488,9 @@ const ES={
  remCopied:'Copiado. Pégalo en un recordatorio o una alarma diaria de tu teléfono.',remNoCopy:'Aquí no se permite copiar. El texto está seleccionado: cópialo a mano.',
  remS:'Un recordatorio amable para la noche',remL:'Texto del recordatorio',remCopy:'Copiar el recordatorio',
  remP:'Esta página no envía notificaciones: no tiene servidor ni forma de contactarte. Si te ayuda un empujoncito, copia la línea de abajo en los recordatorios o la alarma de tu teléfono, para que se repita cada noche a la hora que mejor te venga.',
+ sheetShow:'Mostrar la versión de una página',sheetHide:'Ocultar la versión de una página',
+ pgH:'Tenlo en papel',pgP:'Una versión de una página con los cinco pasos y las frases para cambiar, preparada para imprimir y tener a mano.',
+ sheetPrint:'Imprimir',sheetNote:'Si no pasa nada, usa la opción Imprimir de tu navegador o haz una captura de pantalla.',
  dvDone:'hecho',dvNot:'sin hacer',dvNb:'En tu cuaderno',dvEmpty:'No hay nada en tu cuaderno de este día.',dvClose:'Cerrar',
  weekHint:'Toca un día para repasar sus propuestas y lo que escribiste.',
  guH:'Adivina y compara',guP:'Dos preguntas rápidas sobre cómo se ven las personas de lados opuestos. Elige una respuesta para ver lo que encontraron los estudios.',
@@ -1617,6 +1645,26 @@ function renderGuess(){
 $('guessCards').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;const i=+b.dataset.g;guessed[i]=+b.dataset.o;fillGuess(i)});
 renderGuess();
 
+/* one-page printable guide: the five moves and the swaps on a sheet of paper. While it is open, printing prints only the sheet. */
+function renderSheet(){
+ const unq=s=>s.startsWith('"')?'“'+s.slice(1,-1)+'”':s;
+ $('sheet').innerHTML=`<h4>${esc(T('talkH'))}</h4><p class="dim">${esc(T('talkLede'))}</p>`
+  +`<ol>${pick(STEPS,STEPS_ES).map(([a,b])=>`<li><b>${esc(a)}.</b> ${esc(unq(b))}</li>`).join('')}</ol>`
+  +`<h5>${esc(T('swapAria'))}</h5><table><thead><tr><th scope="col">${esc(T('swapInstead'))}</th><th scope="col">${esc(T('swapTry'))}</th></tr></thead><tbody>${pick(SWAP,SWAP_ES).map(([a,b])=>`<tr><td class="dim">${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</tbody></table>`
+  +`<h5>${esc(T('askH'))}</h5><p>${esc(T('askP'))} <span class="dim">(Eyal, Steffel &amp; Epley, 2018)</span></p>`
+  +`<p class="foot dim">Lit windows · https://slopgineer.github.io/lit-windows/${lang==='es'?'?lang=es':''}</p>`;
+ const open=!$('sheetWrap').hidden;
+ $('sheetToggle').textContent=T(open?'sheetHide':'sheetShow');
+}
+$('sheetToggle').addEventListener('click',()=>{
+ const open=$('sheetWrap').hidden;
+ $('sheetWrap').hidden=!open;$('sheetToggle').setAttribute('aria-expanded',String(open));
+ document.body.classList.toggle('print-sheet',open);renderSheet();
+});
+// window.print is refused in some sandboxes; the note beside the button says what to do then
+$('sheetPrint').addEventListener('click',()=>{try{window.print()}catch(e){}});
+renderSheet();
+
 const renderSwap=()=>{$('swap').innerHTML=`<div class="h" role="row"><span role="columnheader">${esc(T('swapInstead'))}</span><span role="columnheader">${esc(T('swapTry'))}</span></div>`+pick(SWAP,SWAP_ES).map(([a,b])=>`<div role="row"><s role="cell">${esc(a)}</s><span role="cell">${esc(b)}</span></div>`).join('')};
 renderSwap();
 
@@ -1795,7 +1843,7 @@ showDate();renderTasks();renderJournal();
 function setLang(l){
  if(l!=='en'&&l!=='es')return;
  lang=l;st.lang=l;save();
- applyStatic();showDate();showRemind();renderTasks();renderJournal();renderCircles();renderSteps();renderSwap();renderGuess();showImagine();renderFsteps();renderEv();showApology();showLetter();bpsShow();showKv();
+ applyStatic();showDate();showRemind();renderTasks();renderJournal();renderCircles();renderSteps();renderSwap();renderGuess();renderSheet();showImagine();renderFsteps();renderEv();showApology();showLetter();bpsShow();showKv();
  if(!timer){$('orbTxt').textContent=T('ready');$('bStart').textContent=T('start');$('phrase').textContent=T($('fform').hidden?'pressStart':'sessionDone')}
  else $('bStart').textContent=T('pause');
  ['jmsg','xMsg','fmsg','apMsg','copied','bpsMsg','bpsCopied','remMsg'].forEach(i=>{$(i).textContent=''});
