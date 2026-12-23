@@ -100,6 +100,8 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 .swap div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
 .swap s{color:var(--soft);text-decoration-color:var(--h2)}
 .swap .h{font-weight:700;border-bottom-width:2px}
+.ask{margin-top:40px;background:var(--peach);border-radius:16px;padding:clamp(18px,3vw,28px);max-width:720px}
+.ask p{margin:0}.ask cite{display:block;font-style:normal;font-size:14px;color:var(--soft);margin-top:10px}
 .fact{margin-top:40px;font:600 clamp(22px,3vw,28px)/1.3 Fraunces,Georgia,serif;max-width:40ch}
 
 /* letter */
@@ -219,6 +221,11 @@ footer p{margin:0}
     <p class="lede">You don't have to win a disagreement to make it better. Five moves for when you and someone else see things very differently.</p>
     <ol class="steps" id="steps"></ol>
     <div class="swap" id="swap" role="table" aria-label="Phrases to swap"></div>
+    <aside class="ask" id="ask" aria-labelledby="askH">
+      <h3 id="askH">Ask, don't guess</h3>
+      <p>Trying hard to imagine what someone else thinks feels like understanding, but in a long series of experiments it rarely made people more accurate. What worked was asking the other person and listening to the answer.</p>
+      <cite>Eyal, Steffel &amp; Epley, 2018, Journal of Personality and Social Psychology</cite>
+    </aside>
     <p class="fact">People on each side of a divide tend to overestimate how much the other side dislikes them. The real gap is usually smaller than it feels.</p>
   </div>
 </section>
@@ -568,7 +575,8 @@ const SWAP=[
  ['People like you always…','What experiences brought you to that view?'],
  ['That\'s ridiculous.','What would need to be true for that to make sense? Help me understand.'],
  ['Whatever. Forget it.','I don\'t think we\'ll agree today, but I\'m glad we talked.'],
- ['Why would anyone believe that?','What worries you most about this?']
+ ['Why would anyone believe that?','What worries you most about this?'],
+ ['I know what you\'re going to say.','I don\'t want to guess. What do you actually think?']
 ];
 $('swap').innerHTML='<div class="h" role="row"><span role="columnheader">Instead of</span><span role="columnheader">Try</span></div>'+SWAP.map(([a,b])=>`<div role="row"><s role="cell">${esc(a)}</s><span role="cell">${esc(b)}</span></div>`).join('');
 

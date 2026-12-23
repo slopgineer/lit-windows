@@ -25,3 +25,6 @@ The owner asked for the autopilot to publish automatically. Added `autopilot/pub
 
 ## 2026-12-23: go one question deeper (autopilot)
 Added three KIND prompts and two COMMON prompts that nudge past small talk (what someone is looking forward to and why, who shaped them, how they first came to care about an issue), and an evidence entry: people expected deeper conversations with strangers to be more awkward and less enjoyable than they were (Kardas, Kumar & Epley, 2022, JPSP). New tests: each prompt list cycles fully with no duplicates, and every citation names a year. Next: "Ask, don't guess".
+
+## 2026-12-23: ask, don't guess (autopilot)
+"Talking across a divide" now has a peach callout after the swap table: imagining someone's view rarely made people more accurate; asking them did (Eyal, Steffel & Epley, 2018, JPSP). Added a swap row: "I know what you're going to say." becomes "I don't want to guess. What do you actually think?" Tests check the callout, its citation and the row. `scripts/screenshot.sh` section shots were cut off at 1600px, hiding the bottom of long sections at 360px; raised to 4000px (blank space is trimmed). Noticed for the final review: in the dark theme the plum step circles barely stand out from the background (the yellow numbers still read). Next: compliments and reaching out.

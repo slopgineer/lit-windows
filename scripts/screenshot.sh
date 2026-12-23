@@ -32,7 +32,7 @@ p = p.replace('<html lang="en">', '<html lang="en" data-theme="%s">' % theme, 1)
 p = p.replace('</body>', inject + '</body>', 1)
 print(p)
 EOF
-H=$([ -n "$SEC" ] && echo 1600 || echo 7600)
+H=$([ -n "$SEC" ] && echo 4000 || echo 9000)
 timeout 120 "$CHROME" --headless --disable-gpu --no-sandbox --hide-scrollbars --virtual-time-budget=4000 \
   --window-size="$W,$H" --screenshot="$PWD/$OUT" "file://$PWD/$TMP" >/dev/null 2>&1 || true
 rm -f "$TMP"
