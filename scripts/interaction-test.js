@@ -176,6 +176,23 @@ addEventListener('load',async()=>{
   ok(/King, 2001/.test($('bps').textContent)&&/Meevissen, Peters & Alberts, 2011/.test($('bps').textContent),'best possible self is cited');
   ok(!/bps/i.test(localStorage.getItem('litwindows.v1')||''),'nothing from best possible self is stored');
 
+  // for you: a kinder voice (self-compassion break)
+  ok($('kvN').textContent==='Step 1 of 4'&&/hard for you right now/.test($('kvT').textContent)&&$('kvAgain').hidden,'self-compassion break starts at step 1');
+  $('kvNext').click();
+  ok(/This is a hard moment/.test($('kvT').textContent)&&!$('kvAgain').hidden,'Next names the hard moment');
+  $('kvNext').click();
+  ok(/Other people feel this too/.test($('kvT').textContent),'then common humanity');
+  $('kvNext').click();
+  ok(/If you like/.test($('kvT').textContent)&&$('kvNext').textContent==='Finish','then a kind sentence, with touch optional, and Finish');
+  $('kvNext').click();
+  ok($('kvN').textContent==='Done'&&$('kvNext').hidden&&document.activeElement===$('kvAgain'),'finishing moves focus to Start over');
+  $('kvAgain').click();
+  ok($('kvN').textContent==='Step 1 of 4'&&document.activeElement===$('kvNext'),'Start over returns to step 1');
+  ok($('imN').textContent==='Step 1 of 4','the two step-through exercises keep separate places');
+  ok(/Neff & Germer, 2013, Journal of Clinical Psychology/.test($('kv').textContent),'self-compassion break is cited');
+  const careLink=$('kv').querySelector('a[href="#care"]');
+  ok(careLink&&$('care')&&/988/.test($('care').textContent),'self-compassion break links to the crisis note');
+
   // language: English by default; Spanish switch re-renders in place and keeps what was typed
   ok(document.documentElement.lang==='en'&&!$('langs').hidden&&document.querySelector('#langs button[data-lang="en"]').getAttribute('aria-pressed')==='true','English for an English browser, with a visible language switch');
   ok([...document.querySelectorAll('#langs button')].every(b=>b.getBoundingClientRect().height>=44)&&$('langs').getAttribute('aria-label')==='Language','language buttons are 44px tall and labelled as a group');
@@ -201,7 +218,8 @@ addEventListener('load',async()=>{
   ok(document.querySelector('#steps h3').textContent==='Pregunta primero'&&document.querySelector('#fsteps h4').textContent==='Nombra la herida','conversation and forgiveness steps in Spanish');
   ok(/Simplemente te equivocas/.test($('swap').textContent)&&document.querySelectorAll('#swap [role=row]').length===7&&/En vez de/.test($('swap').textContent),'phrase swaps in Spanish');
   ok(/^Piensa en un grupo/.test($('imT').textContent)&&$('imN').textContent==='Paso 1 de 4','imagined-contact steps in Spanish');
-  ok($('bpsGo').textContent==='Empezar el temporizador de 10 minutos'&&$('bpsH').textContent==='Tu mejor yo posible','best possible self in Spanish');
+  ok($('bpsGo').textContent==='Empezar los 10 minutos'&&$('bpsH').textContent==='Tu mejor yo posible','best possible self in Spanish');
+  ok(/^Piensa en algo/.test($('kvT').textContent)&&$('kvN').textContent==='Paso 1 de 4'&&$('kvNext').textContent==='Siguiente','self-compassion break in Spanish');
   const evEs=[...document.querySelectorAll('#ev cite')].map(c=>c.textContent);
   ok(document.querySelector('#ev h3.evg').textContent==='Amabilidad y generosidad'&&JSON.stringify(evEs)===JSON.stringify(cites),'evidence in Spanish, citations unchanged');
   $('bStart').click();

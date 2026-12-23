@@ -287,7 +287,7 @@ footer p{margin:0}
 <section class="band" id="self" aria-labelledby="selfH">
   <div class="wrap">
     <h2 id="selfH" data-i18n="selfH">For you</h2>
-    <p class="lede" data-i18n="selfLede">Quiet exercises just for you, for whenever you have a few minutes.</p>
+    <p class="lede" data-i18n="selfLede">Two quiet exercises just for you: picture a future worth working toward, and speak to yourself the way you would to a friend.</p>
     <div class="two">
       <div id="bps">
         <h3 id="bpsH" data-i18n="bpsH">Your best possible self</h3>
@@ -299,6 +299,16 @@ footer p{margin:0}
         <p id="bpsMsg" class="note" aria-live="polite"></p>
         <div class="row"><button id="bpsCopy" type="button" data-i18n="bpsCopy">Copy what I wrote</button><span id="bpsCopied" class="note" aria-live="polite"></span></div>
         <p class="note" style="margin-top:18px" data-i18n="bpsCite">In one study, people who wrote about their best possible future self for 20 minutes on four days in a row were in a better mood afterwards than people who wrote about a neutral topic. In another, imagining a best possible self for a few minutes a day over two weeks made people a little more optimistic. <cite class="blk">King, 2001, Personality and Social Psychology Bulletin; Meevissen, Peters &amp; Alberts, 2011, Journal of Behavior Therapy and Experimental Psychiatry</cite></p>
+      </div>
+      <div id="kv">
+        <h3 id="kvH" data-i18n="kvH">A kinder voice</h3>
+        <p data-i18n="kvP">Most of us speak to ourselves more harshly than we would ever speak to a friend. This short self-compassion break is for a hard moment, and takes about a minute.</p>
+        <div class="ask imag" role="group" aria-labelledby="kvH">
+          <div aria-live="polite"><p class="note" id="kvN"></p><p class="imt" id="kvT"></p></div>
+          <div class="row"><button class="main" id="kvNext" type="button">Next</button><button id="kvAgain" type="button" hidden data-i18n="imAgain">Start over</button></div>
+        </div>
+        <p class="note" style="margin-top:14px" data-i18n="kvCite">This break is one of the practices taught in the Mindful Self-Compassion programme. In a small randomised trial, people who took the eight-week programme reported more self-compassion and wellbeing, and less depression, anxiety and stress, than people on a waiting list. <cite class="blk">Neff &amp; Germer, 2013, Journal of Clinical Psychology</cite></p>
+        <p data-i18n="kvCare">If you're struggling a lot right now, you don't have to carry it alone. <a href="#care">Where to find support</a>.</p>
       </div>
     </div>
   </div>
@@ -327,7 +337,7 @@ footer p{margin:0}
     <h2 id="whyH" data-i18n="whyH">Why these practices</h2>
     <p class="lede" data-i18n="whyLede">Each one has been studied. The effects are modest, not magic, but they are real, and they add up when many people do them.</p>
     <div id="ev"></div>
-    <div class="care">
+    <div class="care" id="care" tabindex="-1">
       <p data-i18n="care"><b>If things feel heavy right now,</b> these exercises are not a substitute for support. Please reach out to someone you trust or a professional. If you are in crisis, contact your local emergency number; in the US you can call or text 988 to reach the Suicide &amp; Crisis Lifeline.</p>
     </div>
   </div>
@@ -379,6 +389,7 @@ const EN={
  swapInstead:'Instead of',swapTry:'Try',
  imStep:(i,n)=>`Step ${i} of ${n}`,imDone:'Done',imNext:'Next',imFinish:'Finish',
  imEnd:'Thank you. If a chance comes to have a conversation like that for real, you might find it easier than you expect.',
+ kvEnd:'Thank you. Those three sentences are yours to come back to whenever you need them.',
  apology:(w,o,f)=>`I'm sorry. ${w}\n\n${o}\n\n${f}`,
  apCopied:'Copied. Say it in your own voice, or send it.',apNoCopy:'Copying isn\'t allowed here. Select the apology text and copy it by hand.',
  letter:(to,what,how,from)=>`Dear ${to},\n\nI've been meaning to tell you this for a while. ${what}\n\n${how}\n\nI don't think I ever properly thanked you, so: thank you. It mattered more than you probably know.\n\nWith gratitude,\n${from}`,
@@ -409,11 +420,12 @@ const ES={
  swapInstead:'En vez de',swapTry:'Prueba',
  imStep:(i,n)=>`Paso ${i} de ${n}`,imDone:'Terminado',imNext:'Siguiente',imFinish:'Terminar',
  imEnd:'Gracias. Si surge la ocasión de tener una conversación así de verdad, quizá te resulte más fácil de lo que esperas.',
+ kvEnd:'Gracias. Esas tres frases son tuyas, para volver a ellas siempre que las necesites.',
  apology:(w,o,f)=>`Lo siento. ${w}\n\n${o}\n\n${f}`,
  apCopied:'Copiado. Dilo con tu propia voz, o envíalo.',apNoCopy:'Aquí no se permite copiar. Selecciona el texto de la disculpa y cópialo a mano.',
  letter:(to,what,how,from)=>`Hola, ${to}:\n\nHace tiempo que quería decirte esto. ${what}\n\n${how}\n\nCreo que nunca te di las gracias como es debido, así que: gracias. Significó más de lo que seguramente imaginas.\n\nCon gratitud,\n${from}`,
  lCopied:'Copiado. Ahora envíala.',lNoCopy:'Aquí no se permite copiar. Selecciona el texto de la carta y cópialo a mano.',
- bpsStart:'Empezar el temporizador de 10 minutos',bpsPause:'Pausa',bpsResume:'Seguir',
+ bpsStart:'Empezar los 10 minutos',bpsPause:'Pausa',bpsResume:'Seguir',
  bpsStarted:'Temporizador en marcha: diez minutos. Escribe lo que te venga; la ortografía no importa.',bpsPaused:'En pausa.',
  bpsUp:'Ya pasaron los diez minutos. Termina tu idea, sin prisa.',
  bpsCopied:'Copiado. Guárdalo donde puedas volver a encontrarlo.',bpsNoCopy:'Aquí no se permite copiar. Selecciona tu texto y cópialo a mano.',bpsEmpty:'Escribe algo primero.',
@@ -451,7 +463,10 @@ const ES={
  forP:'Perdonar significa soltar el resentimiento y el deseo de que la otra persona sufra, por tu propio bien. No es excusar lo que pasó, ni olvidarlo, ni volver con alguien que te hizo daño. Puedes perdonar y mantener la distancia.',
  forCite:'Estos pasos están adaptados de programas estructurados de perdón. Un metaanálisis encontró que estos programas ayudaban a perdonar más que no recibir ningún tratamiento. <cite>Wade, Hoyt, Kidwell &amp; Worthington, 2014, Journal of Consulting and Clinical Psychology</cite>',
  forCare:'Si lo que te pasó fue grave, como maltrato o violencia, no le debes el perdón a nadie. Puede ayudarte hablarlo con un profesional o con alguien de confianza.',
- navSelf:'Para ti',selfH:'Para ti',selfLede:'Ejercicios tranquilos solo para ti, para cuando tengas unos minutos.',
+ navSelf:'Para ti',selfH:'Para ti',selfLede:'Dos ejercicios tranquilos solo para ti: imagina un futuro por el que valga la pena esforzarse, y háblate como le hablarías a alguien a quien quieres.',
+ kvH:'Una voz más amable',kvP:'Casi todos nos hablamos con más dureza de la que usaríamos jamás con alguien a quien queremos. Esta breve pausa de autocompasión es para un momento difícil, y dura más o menos un minuto.',
+ kvCite:'Esta pausa es una de las prácticas que se enseñan en el programa Mindful Self-Compassion. En un pequeño ensayo aleatorizado, quienes hicieron el programa de ocho semanas contaron más autocompasión y bienestar, y menos depresión, ansiedad y estrés, que quienes estaban en lista de espera. <cite class="blk">Neff &amp; Germer, 2013, Journal of Clinical Psychology</cite>',
+ kvCare:'Si ahora mismo lo estás pasando muy mal, no tienes por qué cargar con ello a solas. <a href="#care">Dónde encontrar apoyo</a>.',
  bpsH:'Tu mejor yo posible',
  bpsP:'Imagina tu vida dentro de unos años, cuando las cosas hayan salido tan bien como podían salir de forma realista. Te esforzaste y todo salió bien. Escribe cómo es esa vida: no una fantasía, sino un buen futuro en el que puedas creer.',
  bpsIdeas:'Si no sabes por dónde empezar: ¿Quién está a tu alrededor? ¿Cómo es un día normal? ¿De qué sientes orgullo? ¿Qué te ayudó a llegar ahí?',
@@ -1503,17 +1518,21 @@ const IMAGINE_ES=[
  'Imagina una charla entre esa persona y tú, relajada y amable. ¿Qué le preguntas? ¿Qué te cuenta? Encuentra una cosa en común.',
  'Fíjate en cómo se siente la conversación al terminar. Quédate con una cosa que aprendiste de esa persona.'
 ];
-let im=0;
-function showImagine(){
- const done=im>=IMAGINE.length;
- $('imN').textContent=done?T('imDone'):T('imStep',im+1,IMAGINE.length);
- $('imT').textContent=done?T('imEnd'):pick(IMAGINE,IMAGINE_ES)[im];
- $('imNext').hidden=done;$('imNext').textContent=T(im===IMAGINE.length-1?'imFinish':'imNext');
- $('imAgain').hidden=im===0;
+// a self-paced list of steps in elements <p>N (step count), <p>T (text), <p>Next and <p>Again; returns its render function
+function stepper(p,list,listEs,endKey){
+ let i=0;
+ const show=()=>{
+  const n=list.length,done=i>=n;
+  $(p+'N').textContent=done?T('imDone'):T('imStep',i+1,n);
+  $(p+'T').textContent=done?T(endKey):pick(list,listEs)[i];
+  $(p+'Next').hidden=done;$(p+'Next').textContent=T(i===n-1?'imFinish':'imNext');
+  $(p+'Again').hidden=i===0;
+ };
+ $(p+'Next').addEventListener('click',()=>{i++;show();if(i>=list.length)$(p+'Again').focus()});
+ $(p+'Again').addEventListener('click',()=>{i=0;show();$(p+'Next').focus()});
+ show();return show;
 }
-$('imNext').addEventListener('click',()=>{im++;showImagine();if(im>=IMAGINE.length)$('imAgain').focus()});
-$('imAgain').addEventListener('click',()=>{im=0;showImagine();$('imNext').focus()});
-showImagine();
+const showImagine=stepper('im',IMAGINE,IMAGINE_ES,'imEnd');
 
 /* ---------- repair: apology builder + forgiveness steps ---------- */
 function apology(){
@@ -1574,6 +1593,21 @@ $('bpsCopy').addEventListener('click',async()=>{
  catch(e){$('bpsText').focus();$('bpsText').select();$('bpsCopied').textContent=T('bpsNoCopy')}
 });
 bpsShow();
+
+/* ---------- for you: a kinder voice (a self-compassion break), self-paced ---------- */
+const KV=[
+ 'Think of something that is hard for you right now. Choose something middle-sized, not the heaviest thing in your life. Notice where you feel it.',
+ 'Name it, gently, to yourself: "This is a hard moment." Or simply: "This hurts."',
+ 'Remind yourself that you are not the only one: "Hard moments are part of being human. Other people feel this too."',
+ 'If you like, rest a hand on your chest or anywhere that feels comforting. Then say one kind sentence to yourself, the kind of thing you would say to a good friend: "May I be kind to myself."'
+];
+const KV_ES=[
+ 'Piensa en algo que te resulte difícil ahora mismo. Elige algo mediano, no lo más pesado de tu vida. Fíjate en qué parte del cuerpo lo notas.',
+ 'Ponle nombre, con suavidad, para ti: "Este es un momento difícil". O simplemente: "Esto duele".',
+ 'Recuerda que no eres la única persona que pasa por esto: "Los momentos difíciles son parte de la vida humana. Otras personas también lo sienten".',
+ 'Si quieres, apoya una mano en el pecho o donde te resulte reconfortante. Luego dite una frase amable, como le dirías a alguien a quien quieres: "Que pueda tratarme con amabilidad".'
+];
+const showKv=stepper('kv',KV,KV_ES,'kvEnd');
 
 /* ---------- letter ---------- */
 function letter(){
@@ -1644,7 +1678,7 @@ showDate();renderTasks();renderJournal();
 function setLang(l){
  if(l!=='en'&&l!=='es')return;
  lang=l;st.lang=l;save();
- applyStatic();showDate();renderTasks();renderJournal();renderCircles();renderSteps();renderSwap();showImagine();renderFsteps();renderEv();showApology();showLetter();bpsShow();
+ applyStatic();showDate();renderTasks();renderJournal();renderCircles();renderSteps();renderSwap();showImagine();renderFsteps();renderEv();showApology();showLetter();bpsShow();showKv();
  if(!timer){$('orbTxt').textContent=T('ready');$('bStart').textContent=T('start');$('phrase').textContent=T($('fform').hidden?'pressStart':'sessionDone')}
  else $('bStart').textContent=T('pause');
  ['jmsg','xMsg','fmsg','apMsg','copied','bpsMsg','bpsCopied'].forEach(i=>{$(i).textContent=''});
