@@ -307,7 +307,10 @@ const KIND=[
  'Hold the door, carry the heavy end, offer your seat.',
  'Check on a friend who has been quiet lately.',
  'Assume the best about one person who annoys you today.',
- 'Do one household task that someone else usually does, without being asked.'
+ 'Do one household task that someone else usually does, without being asked.',
+ 'Ask someone what they\'re looking forward to this month, and why it matters to them.',
+ 'Go one question past small talk: ask a friend what has been on their mind lately, and really listen.',
+ 'Ask someone about a person who shaped who they are, and let them tell the whole story.'
 ];
 const GOOD=[
  'Notice one moment today when someone was kind to you.',
@@ -343,7 +346,9 @@ const COMMON=[
  'Notice when "they" comes to mind about a group, and try picturing one person instead.',
  'Talk to someone about a value you share before talking about where you differ.',
  'Let someone finish their whole thought today without interrupting, especially if you disagree.',
- 'Think about a conflict in the news. What fear might each side be carrying?'
+ 'Think about a conflict in the news. What fear might each side be carrying?',
+ 'Ask someone from a different background what a good day looks like for them, and why.',
+ 'Ask someone you disagree with how they first came to care about the issue.'
 ];
 // days[date].alt = {kind:n, ...} counts how many times "Show me another" was pressed for a task today
 const TASKS=[
@@ -591,6 +596,7 @@ const EV=[
  ['Listening changes minds','In field experiments, short conversations built on non-judgmental listening and swapping personal stories reduced prejudice, with effects still measurable months later. Arguments alone did not.','Broockman &amp; Kalla, 2016, Science; Kalla &amp; Broockman, 2020, American Political Science Review'],
  ['We misjudge the other side','Partisans overestimate how much the other side dislikes them. Correcting that mistaken belief reduced negative assumptions about the other side\'s motives.','Lees &amp; Cikara, 2020, Nature Human Behaviour'],
  ['Contact reduces prejudice','A meta-analysis of more than 500 studies found that contact between members of different groups typically reduces prejudice.','Pettigrew &amp; Tropp, 2006, Journal of Personality and Social Psychology'],
+ ['Deeper talk goes better than we expect','People expected conversations about meaningful topics with strangers to be more awkward and less enjoyable than they turned out to be, and underestimated how interested the other person would be in what they had to say.','Kardas, Kumar &amp; Epley, 2022, Journal of Personality and Social Psychology'],
  ['Strangers are good company','Commuters asked to talk with a stranger had more pleasant journeys than those who sat alone, the opposite of what they predicted.','Epley &amp; Schroeder, 2014, Journal of Experimental Psychology: General']
 ];
 $('ev').innerHTML=EV.map(([h,p,c])=>`<li><h3>${h}</h3><p>${p}</p><cite>${c}</cite></li>`).join('');

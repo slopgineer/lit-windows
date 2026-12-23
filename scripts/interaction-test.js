@@ -104,6 +104,16 @@ addEventListener('load',async()=>{
   $('cueSr').checked=true;$('bStart').click();
   ok($('cue').textContent==='Breathe in','breath cue announced when chosen');
   $('bStop').click();$('cueSr').checked=false;
+
+  // content: each prompt list cycles fully with no duplicates; every citation names a year
+  for(const id of ['kind','good','common']){
+   const first=$('tx-'+id).textContent,seen=new Set([first]);let steps=1;
+   for(;steps<1000;steps++){document.querySelector(`button[data-alt="${id}"]`).click();const t=$('tx-'+id).textContent;if(t===first)break;seen.add(t)}
+   ok(seen.size===steps&&steps>=10,`${id} prompts cycle with no duplicates (${steps})`);
+  }
+  const cites=[...document.querySelectorAll('#ev cite')].map(c=>c.textContent);
+  ok(cites.every(c=>/\b(19|20)\d\d\b/.test(c)),'every evidence entry cites a year');
+  ok(cites.some(c=>/Kardas, Kumar & Epley, 2022/.test(c)),'deeper-conversation evidence is cited');
   localStorage.removeItem('litwindows.v1');
  }catch(err){r.push('FAIL exception: '+err.message)}
  const o=document.createElement('pre');o.id='__t';o.textContent=r.join('\n');document.body.append(o);

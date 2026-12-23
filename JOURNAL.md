@@ -22,3 +22,6 @@ The owner chose a public, installable site as the end state. Made `site/` a web 
 
 ## 2026-12-23: automatic publishing (interactive session)
 The owner asked for the autopilot to publish automatically. Added `autopilot/publish.sh`, run on every tick and at the end of every session. It pushes `main` only when five gates pass: fast-forward only; no commit touches `autopilot/`, `CLAUDE.md` or `.github/`; every commit uses the anonymous identity; no home paths and no matches in a local, git-ignored list of private identifiers; and `scripts/check.sh` passes on a clean checkout of exactly the commits being pushed. Session agents still cannot push. CLAUDE.md and PROMPT.md now say plainly that every commit goes live.
+
+## 2026-12-23: go one question deeper (autopilot)
+Added three KIND prompts and two COMMON prompts that nudge past small talk (what someone is looking forward to and why, who shaped them, how they first came to care about an issue), and an evidence entry: people expected deeper conversations with strangers to be more awkward and less enjoyable than they were (Kardas, Kumar & Epley, 2022, JPSP). New tests: each prompt list cycles fully with no duplicates, and every citation names a year. Next: "Ask, don't guess".
