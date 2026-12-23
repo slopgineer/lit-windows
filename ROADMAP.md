@@ -13,20 +13,22 @@ The project is done when every box below is ticked. An autopilot session that ti
 - [x] Contributor docs: `CONTRIBUTING.md` (how to run checks, the honesty and inclusion rules, how to suggest a correction) and a GitHub issue template for "a claim looks wrong". (Note: the publish gate refuses autopilot commits that touch `.github/`, so the autopilot drafts the template in `docs/` and the owner moves it to `.github/ISSUE_TEMPLATE/`.) (2026-12-23: both written. **Owner action:** `git mv docs/ISSUE_TEMPLATE .github/ISSUE_TEMPLATE` and push it by hand, then update the link in CONTRIBUTING.md.)
 - [x] A final review pass: every section checked at 360px and 1280px in light and dark, keyboard-only use end to end, nothing below 4.5:1 text contrast, and `scripts/check.sh` green. (2026-12-23: contrast, control names, tab order, focus ring and field borders are now asserted by the tests in both themes. Keyboard use was checked through the markup and tests, not by pressing keys in a real browser: worth one manual Tab-through by the owner.)
 - [x] A "Citations to verify" list at the bottom of this file naming every study cited on the page, for the owner or a session with web access to check against the papers. (Autopilot sessions have no network, so they cannot verify citations themselves.)
+- [ ] Every item below that was under "Later" on 2026-12-23 is done, in English and Spanish, with tests, and `scripts/check.sh` green. (Owner request, 2026-12-23.)
 
 ## Next (toward the End state)
-Nothing left: the End state is reached. Ideas for whenever the owner restarts work are under "Later".
-
-## Later
+The owner restarted work on 2026-12-23 and asked for everything that was under "Later". Every new piece of text needs its Spanish translation (through `ES` / `pick()`), and every feature needs interaction tests.
 - [ ] **Best possible self**: an optional writing exercise (imagine life a few years ahead where things went as well as they realistically could), with a gentle 10-minute timer. King, 2001, Personality and Social Psychology Bulletin; Meevissen, Peters & Alberts, 2011, Journal of Behavior Therapy and Experimental Psychiatry.
 - [ ] **A kinder voice for yourself**: a short self-compassion break (notice it's hard, remember others feel this too, offer yourself a kind sentence). Neff & Germer, 2013, Journal of Clinical Psychology. Keep the crisis note nearby.
-- [ ] **Savour it**: a GOOD prompt family about lingering on a good moment (share it, slow down, notice the details). Cite Bryant & Veroff, 2007 (Savoring: A New Model of Positive Experience) only as a general source.
-- [ ] **We're more alike than we think**: expand the misperception fact with a "guess, then see" card, but only with figures you are certain of. Otherwise describe findings qualitatively: Voelkel et al., 2024, Science (a megastudy that tested 25 short interventions; many reduced partisan animosity), Mernyk et al., 2022, PNAS (correcting exaggerated beliefs about the other side's support for political violence reduced people's own support).
-- [ ] **Shared identity**: COMMON prompts that recall identities people share across divides (neighbours, parents, fans of the same team, people from the same town). Gaertner & Dovidio, 2000, Reducing Intergroup Bias: The Common Ingroup Identity Model.
+- [ ] **Savour it**: a GOOD prompt family about lingering on a good moment (share it, slow down, notice the details). Cite Bryant & Veroff, 2007 (Savoring: A New Model of Positive Experience) only as a general source. (Partly done: the 120-prompt GOOD batch already includes savouring prompts. Check what's missing, e.g. the general-source note, rather than adding near-duplicates.)
+- [ ] **We're more alike than we think**: expand the misperception fact with a "guess, then see" card, but only with figures you are certain of. Otherwise describe findings qualitatively: Voelkel et al., 2024, Science (a megastudy that tested 25 short interventions; many reduced partisan animosity), Mernyk et al., 2022, PNAS (correcting exaggerated beliefs about the other side's support for political violence reduced people's own support). Don't build on the Lees & Cikara 2020 line until the owner has checked it (see "Citations to verify"); keep the new card's claims to Voelkel and Mernyk.
+- [ ] **Shared identity**: COMMON prompts that recall identities people share across divides (neighbours, parents, fans of the same team, people from the same town). Gaertner & Dovidio, 2000, Reducing Intergroup Bias: The Common Ingroup Identity Model. (Partly done: the 122-prompt COMMON batch already includes shared-identity prompts. Check what's missing, e.g. the citation, rather than adding near-duplicates.)
 - [ ] Tap a day in the week view to see that day's prompts and notebook entries.
 - [ ] Gentle evening reminder text the person can copy into their own phone's reminders.
 - [ ] Printable one-page version of "Talking across a divide" (as a section styled for print, since window.print is blocked in the sandbox).
 - [ ] Maybe offer the reflection prompt after a session stopped near the end, too (today it appears only when a full session finishes).
+
+## Later
+Nothing yet.
 
 ## Done
 - [x] First version: daily three with village, three good things notebook, loving-kindness breathing guide, talking-across-a-divide guide, thank-you letter builder, evidence section, crisis note. (2026-12-22)
