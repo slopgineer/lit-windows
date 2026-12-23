@@ -32,8 +32,8 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0 0 .4em}
-h1{font-size:clamp(40px,7vw,52px)}h2{font-size:clamp(30px,4.6vw,42px)}h3{font-size:22px;line-height:1.2}
+h1,h2,h3,h4{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(40px,7vw,52px)}h2{font-size:clamp(30px,4.6vw,42px)}h3{font-size:22px;line-height:1.2}h4{font-size:20px;line-height:1.2}
 p{margin:0 0 1em;max-width:68ch}a{color:inherit}
 .band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
@@ -94,7 +94,7 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 /* talk */
 .steps{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:24px}
 .steps li{display:flex;flex-direction:column;gap:6px}
-.steps .n{width:44px;height:44px;border-radius:50%;background:var(--plum);color:var(--on);display:grid;place-items:center;font:600 20px/1 Fraunces,Georgia,serif}
+.steps .n{width:44px;height:44px;border-radius:50%;background:light-dark(var(--plum),#5a3160);color:var(--on);display:grid;place-items:center;font:600 20px/1 Fraunces,Georgia,serif}
 .steps q{font-style:italic;color:var(--soft)}
 .swap{margin-top:40px;display:grid;gap:0}
 .swap div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -105,8 +105,13 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 .fact{margin-top:40px;font:600 clamp(22px,3vw,28px)/1.3 Fraunces,Georgia,serif;max-width:40ch}
 
 /* letter */
-#preview{background:#fff8f2;color:#2b1430;border-radius:4px;padding:clamp(20px,3vw,36px);font:18px/1.6 Fraunces,Georgia,serif;white-space:pre-wrap;box-shadow:0 18px 0 -8px rgba(0,0,0,.18);min-height:260px}
+#preview,.paper{background:#fff8f2;color:#2b1430;border-radius:4px;padding:clamp(20px,3vw,36px);font:18px/1.6 Fraunces,Georgia,serif;white-space:pre-wrap;box-shadow:0 18px 0 -8px rgba(0,0,0,.18);min-height:260px}
 #copied{min-height:1.5em}
+
+/* repair */
+.paper{min-height:200px}
+#repair cite{display:block;font-style:normal;margin-top:4px}
+.sub{margin-top:clamp(40px,6vw,64px)}
 
 /* evidence */
 .ev{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
@@ -141,7 +146,7 @@ footer p{margin:0}
     <h1>Lit windows</h1>
     <p>Three small things a day: one kind act, three good things, and one step toward understanding someone different. Each one you finish lights a window.</p>
     <p class="status" id="status" aria-live="polite">Today: 0 of 3 done</p>
-    <nav class="jump" aria-label="Sections"><a href="#today">Today</a><a href="#good">Notebook</a><a href="#breathe">Meditation</a><a href="#talk">Conversations</a><a href="#letter">Thank you</a><a href="#why">Research</a></nav>
+    <nav class="jump" aria-label="Sections"><a href="#today">Today</a><a href="#good">Notebook</a><a href="#breathe">Meditation</a><a href="#talk">Conversations</a><a href="#repair">Repair</a><a href="#letter">Thank you</a><a href="#why">Research</a></nav>
   </div>
   <svg id="scene" viewBox="0 130 1200 310" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A village of different houses on a hill at dusk. Windows light up as you finish today's practices.">
     <circle cx="930" cy="240" r="62" fill="var(--sun)" opacity=".9"/>
@@ -227,6 +232,33 @@ footer p{margin:0}
       <cite>Eyal, Steffel &amp; Epley, 2018, Journal of Personality and Social Psychology</cite>
     </aside>
     <p class="fact">People on each side of a divide tend to overestimate how much the other side dislikes them. The real gap is usually smaller than it feels.</p>
+  </div>
+</section>
+
+<section class="band peach" id="repair" aria-labelledby="repH">
+  <div class="wrap">
+    <h2 id="repH">Repair</h2>
+    <p class="lede">Everyone hurts someone sometimes, and everyone gets hurt. Two ways to mend things: saying sorry well and, when you're ready, forgiving.</p>
+    <div class="two">
+      <form id="aform">
+        <h3 id="apH">Saying sorry</h3>
+        <label for="apWhat">What are you sorry for?</label><textarea id="apWhat" placeholder="I snapped at you this morning when you asked about the weekend."></textarea>
+        <label for="apOwn">Own it: why it wasn't okay <small>(the most important part)</small></label><textarea id="apOwn" placeholder="That wasn't fair. You were trying to help, and I took my stress out on you. That's on me."></textarea>
+        <label for="apFix">How will you put it right?</label><textarea id="apFix" placeholder="Next time I'm stressed I'll say so instead of snapping. And dinner's on me tonight."></textarea>
+      </form>
+      <div>
+        <div id="apPreview" class="paper"></div>
+        <p class="note" style="margin-top:12px">Empty fields show example text.</p>
+        <div class="row" style="margin-top:18px"><button class="main" id="apCopy" type="button">Copy the apology</button><span id="apMsg" class="note" aria-live="polite"></span></div>
+        <p style="margin-top:22px">Leave out "if" and "but" ("I'm sorry if you were upset", "I'm sorry, but…"): they shift the weight back onto the other person. And you don't need to ask for forgiveness straight away. Give them time.</p>
+        <p class="note">In a study of what makes apologies work, acknowledging responsibility mattered most and offering to repair the damage came second. Asking for forgiveness mattered least. <cite>Lewicki, Polin &amp; Lount, 2016, Negotiation and Conflict Management Research</cite></p>
+      </div>
+    </div>
+    <h3 id="forH" class="sub">Forgiving, when you're ready</h3>
+    <p>Forgiving means letting go of resentment and the wish for the other person to suffer, for your own sake. It isn't excusing what happened, forgetting it, or going back to someone who hurt you. You can forgive and still keep your distance.</p>
+    <ol class="steps" id="fsteps" aria-labelledby="forH"></ol>
+    <p class="note" style="margin-top:24px">These steps are adapted from structured forgiveness programmes. A meta-analysis found that such programmes helped people forgive more than no treatment did. <cite>Wade, Hoyt, Kidwell &amp; Worthington, 2014, Journal of Consulting and Clinical Psychology</cite></p>
+    <p>If what happened to you was serious, such as abuse or violence, you don't owe anyone forgiveness. It can help to talk it through with a counsellor or someone you trust.</p>
   </div>
 </section>
 
@@ -587,6 +619,28 @@ const SWAP=[
  ['I know what you\'re going to say.','I don\'t want to guess. What do you actually think?']
 ];
 $('swap').innerHTML='<div class="h" role="row"><span role="columnheader">Instead of</span><span role="columnheader">Try</span></div>'+SWAP.map(([a,b])=>`<div role="row"><s role="cell">${esc(a)}</s><span role="cell">${esc(b)}</span></div>`).join('');
+
+/* ---------- repair: apology builder + forgiveness steps ---------- */
+function apology(){
+ const v=i=>$(i).value.trim()||$(i).placeholder;
+ return `I'm sorry. ${v('apWhat')}\n\n${v('apOwn')}\n\n${v('apFix')}`;
+}
+const showApology=()=>{$('apPreview').textContent=apology()};
+$('aform').addEventListener('input',showApology);
+$('aform').addEventListener('submit',e=>e.preventDefault());
+$('apCopy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(apology());$('apMsg').textContent='Copied. Say it in your own voice, or send it.'}
+ catch(e){$('apMsg').textContent='Copying isn\'t allowed here. Select the apology text and copy it by hand.'}
+});
+showApology();
+const FSTEPS=[
+ ['Name the hurt','Say plainly, to yourself, what happened and how it affected you. Don\'t shrink it.'],
+ ['Try to understand','Without excusing it, wonder what pressures, fears or history might have been behind it.'],
+ ['Remember being forgiven','Recall a time you hurt someone and they let it go. Forgiveness is something you give, not something they have to earn.'],
+ ['Choose it','Write one line, just for you, about what you are setting down.'],
+ ['Hold on gently','Old feelings may come back. That isn\'t failure. Remind yourself of the choice you made.']
+];
+$('fsteps').innerHTML=FSTEPS.map(([a,b],i)=>`<li><span class="n" aria-hidden="true">${i+1}</span><h4>${esc(a)}</h4><span class="note">${esc(b)}</span></li>`).join('');
 
 /* ---------- letter ---------- */
 function letter(){

@@ -119,6 +119,19 @@ addEventListener('load',async()=>{
   ok(cites.some(c=>/Sturm et al., 2022, Emotion/.test(c)),'awe walk evidence is cited');
   ok(/Eyal, Steffel & Epley, 2018/.test(($('ask')||{}).textContent||'')&&$('talk').contains($('ask')),'"Ask, don\'t guess" callout sits in the conversation guide, cited');
   ok([...document.querySelectorAll('#swap [role=row]')].some(r=>/What do you actually think/.test(r.textContent)),'swap table has the ask-don\'t-guess row');
+
+  // repair: apology builder and forgiveness steps
+  ok(/^I'm sorry\. I snapped at you/.test($('apPreview').textContent),'apology preview shows example text when empty');
+  $('apWhat').value='I forgot <your> birthday.';$('aform').dispatchEvent(new Event('input'));
+  ok($('apPreview').textContent.startsWith("I'm sorry. I forgot <your> birthday.")&&!$('apPreview').querySelector('*'),'apology preview updates as you type, as plain text');
+  ok(/That wasn't fair/.test($('apPreview').textContent),'empty apology fields still show their example');
+  $('apCopy').click();await wait(30);
+  ok($('apMsg').textContent.length>0,'copying the apology reports what happened');
+  ok(document.querySelectorAll('#fsteps li').length===5&&document.querySelectorAll('#fsteps h4').length===5,'five forgiveness steps rendered');
+  const rp=$('repair').textContent;
+  ok(/Lewicki, Polin & Lount, 2016/.test(rp)&&/Wade, Hoyt, Kidwell & Worthington, 2014/.test(rp),'repair section cites its studies');
+  ok(/isn't excusing/.test(rp)&&/don't owe anyone forgiveness/.test(rp),'repair section says forgiving is not excusing, and is never owed');
+  ok(document.querySelector('.jump a[href="#repair"]'),'section links include Repair');
   localStorage.removeItem('litwindows.v1');
  }catch(err){r.push('FAIL exception: '+err.message)}
  const o=document.createElement('pre');o.id='__t';o.textContent=r.join('\n');document.body.append(o);

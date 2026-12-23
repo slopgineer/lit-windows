@@ -15,7 +15,6 @@ The project is done when every box below is ticked. An autopilot session that ti
 - [ ] A "Citations to verify" list at the bottom of this file naming every study cited on the page, for the owner or a session with web access to check against the papers. (Autopilot sessions have no network, so they cannot verify citations themselves.)
 
 ## Next
-- [ ] **Repair: apologising and forgiving**: a new section after "Talking across a divide". Apology: a short builder whose most important part is taking responsibility (Lewicki, Polin & Lount, 2016, Negotiation and Conflict Management Research). Forgiveness: a few steps adapted from structured forgiveness programmes, with the note that forgiving doesn't mean excusing or reconciling. Wade, Hoyt, Kidwell & Worthington, 2014, Journal of Consulting and Clinical Psychology (meta-analysis: these programmes help people forgive more than no treatment does). Add interaction tests.
 - [ ] **Picture a good conversation**: a 2-minute guided imagined-contact exercise (imagine a relaxed, positive conversation with a stranger from a group you rarely meet). Crisp & Turner, 2009, American Psychologist; Miles & Crisp, 2014, Group Processes & Intergroup Relations (meta-analysis, small reliable effects on attitudes).
 
 ## Later
@@ -46,3 +45,4 @@ The project is done when every box below is ticked. An autopilot session that ti
 - [x] Compliments and reaching out: two evidence entries (Boothby & Bohns, 2021; Liu, Rim, Min & Min, 2023) and four KIND prompts. (2026-12-23)
 - [x] Give to someone else: an evidence entry (Dunn, Aknin & Norton, 2008; Aknin et al., 2013) and two KIND prompts, each with a no-cost alternative. (2026-12-23)
 - [x] Awe walk: two GOOD prompts (one works from a window, for people who can't walk) and an evidence entry (Sturm et al., 2022, Emotion). (2026-12-23)
+- [x] Repair: a new section after "Talking across a divide" with an apology builder (taking responsibility marked as the most important part; Lewicki, Polin & Lount, 2016) and five forgiveness steps (Wade, Hoyt, Kidwell & Worthington, 2014), saying that forgiving isn't excusing or reconciling and is never owed. Step circles stand out more in the dark theme. (2026-12-23)
