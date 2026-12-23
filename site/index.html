@@ -156,6 +156,8 @@ footer p{margin:0}
 .move{margin-top:28px;border-top:1px solid var(--line);padding-top:8px}
 .move summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .move textarea{min-height:90px;font-size:14px}
+.remind{max-width:720px;border-top-color:rgba(255,255,255,.25)}.remind p{color:#e4cfdb;font-size:15px}
+.remind textarea{min-height:0;font-size:16px}#remMsg{font-size:14px;color:#e4cfdb}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .check{display:flex;gap:10px;align-items:center;font-weight:400;margin:16px 0 0;min-height:44px}
 .check input{width:22px;height:22px;flex:none;accent-color:var(--plum)}
@@ -196,6 +198,13 @@ footer p{margin:0}
     <p class="weekHint" data-i18n="weekHint">Tap a day to look back at its prompts and what you wrote.</p>
     <div class="dayview" id="dayView" role="region" aria-labelledby="dvH" hidden></div>
     <p class="note" style="margin-top:18px;color:#e4cfdb" data-i18n="privacy">Everything you write here stays in this browser only. Nothing is sent anywhere.</p>
+    <details class="move remind" id="remind">
+      <summary data-i18n="remS">Set a gentle evening reminder</summary>
+      <p data-i18n="remP">This page doesn't send notifications: it has no server and no way to reach you. If a nudge would help, copy the line below into your phone's reminders or alarm, repeating each evening at a time that suits you.</p>
+      <label for="remText" data-i18n="remL">Reminder text</label>
+      <textarea id="remText" readonly rows="3"></textarea>
+      <div class="row" style="margin-top:12px"><button class="main" type="button" id="remCopy" data-i18n="remCopy">Copy the reminder</button><span id="remMsg" aria-live="polite"></span></div>
+    </details>
   </div>
 </section>
 
@@ -415,6 +424,8 @@ const EN={
  imEnd:'Thank you. If a chance comes to have a conversation like that for real, you might find it easier than you expect.',
  kvEnd:'Thank you. Those three sentences are yours to come back to whenever you need them.',
  guRight:'You got it.',guNot:'Not quite.',
+ remText:'Lit windows: time for today\'s three, if you like. What went well today? https://slopgineer.github.io/lit-windows/',
+ remCopied:'Copied. Paste it into a daily reminder or alarm on your phone.',remNoCopy:'Copying isn\'t allowed here. The text is selected: copy it by hand.',
  dvDone:'done',dvNot:'not done',dvNb:'In your notebook',dvEmpty:'Nothing in your notebook from this day.',dvClose:'Close',
  apology:(w,o,f)=>`I'm sorry. ${w}\n\n${o}\n\n${f}`,
  apCopied:'Copied. Say it in your own voice, or send it.',apNoCopy:'Copying isn\'t allowed here. Select the apology text and copy it by hand.',
@@ -448,6 +459,10 @@ const ES={
  imEnd:'Gracias. Si surge la ocasión de tener una conversación así de verdad, quizá te resulte más fácil de lo que esperas.',
  kvEnd:'Gracias. Esas tres frases son tuyas, para volver a ellas siempre que las necesites.',
  guRight:'Así es.',guNot:'No del todo.',
+ remText:'Lit windows: un momento para las tres de hoy, si quieres. ¿Qué salió bien hoy? https://slopgineer.github.io/lit-windows/?lang=es',
+ remCopied:'Copiado. Pégalo en un recordatorio o una alarma diaria de tu teléfono.',remNoCopy:'Aquí no se permite copiar. El texto está seleccionado: cópialo a mano.',
+ remS:'Un recordatorio amable para la noche',remL:'Texto del recordatorio',remCopy:'Copiar el recordatorio',
+ remP:'Esta página no envía notificaciones: no tiene servidor ni forma de contactarte. Si te ayuda un empujoncito, copia la línea de abajo en los recordatorios o la alarma de tu teléfono, para que se repita cada noche a la hora que mejor te venga.',
  dvDone:'hecho',dvNot:'sin hacer',dvNb:'En tu cuaderno',dvEmpty:'No hay nada en tu cuaderno de este día.',dvClose:'Cerrar',
  weekHint:'Toca un día para repasar sus propuestas y lo que escribiste.',
  guH:'Adivina y compara',guP:'Dos preguntas rápidas sobre cómo se ven las personas de lados opuestos. Elige una respuesta para ver lo que encontraron los estudios.',
@@ -1392,6 +1407,14 @@ $('tasks').addEventListener('click',e=>{
 });
 const showDate=()=>{$('dateLine').textContent=T('dateLine',nice(today))};
 
+// evening reminder: text to copy into the person's own phone (the page itself never sends notifications)
+const showRemind=()=>{$('remText').value=T('remText')};
+$('remCopy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText($('remText').value);$('remMsg').textContent=T('remCopied')}
+ catch(e){$('remText').focus();$('remText').select();$('remMsg').textContent=T('remNoCopy')}
+});
+showRemind();
+
 /* ---------- journal ---------- */
 // reflections after the meditation live with their day: days[date].feel = {text, t}
 const feelOf=k=>{const f=st.days[k]&&st.days[k].feel;return f&&typeof f==='object'&&typeof f.text==='string'&&f.text?f:null};
@@ -1772,10 +1795,10 @@ showDate();renderTasks();renderJournal();
 function setLang(l){
  if(l!=='en'&&l!=='es')return;
  lang=l;st.lang=l;save();
- applyStatic();showDate();renderTasks();renderJournal();renderCircles();renderSteps();renderSwap();renderGuess();showImagine();renderFsteps();renderEv();showApology();showLetter();bpsShow();showKv();
+ applyStatic();showDate();showRemind();renderTasks();renderJournal();renderCircles();renderSteps();renderSwap();renderGuess();showImagine();renderFsteps();renderEv();showApology();showLetter();bpsShow();showKv();
  if(!timer){$('orbTxt').textContent=T('ready');$('bStart').textContent=T('start');$('phrase').textContent=T($('fform').hidden?'pressStart':'sessionDone')}
  else $('bStart').textContent=T('pause');
- ['jmsg','xMsg','fmsg','apMsg','copied','bpsMsg','bpsCopied'].forEach(i=>{$(i).textContent=''});
+ ['jmsg','xMsg','fmsg','apMsg','copied','bpsMsg','bpsCopied','remMsg'].forEach(i=>{$(i).textContent=''});
 }
 $('langs').addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(b)setLang(b.dataset.lang)});
 $('langs').hidden=!(ES_READY||qLang);

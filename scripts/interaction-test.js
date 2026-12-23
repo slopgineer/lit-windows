@@ -85,6 +85,14 @@ addEventListener('load',async()=>{
   ok(/^\d{4}-\d{2}-\d{2}$/.test(dayBtn(5).dataset.day)&&dayBtn(5).dataset.day<dayBtn(6).dataset.day,'days are keyed by date, oldest first');
   { const d=document.querySelector('#entries button[data-del]');if(d){d.click();d.click()} }
 
+  // evening reminder text to copy
+  ok($('today').contains($('remind'))&&$('remind').tagName==='DETAILS'&&!$('remind').open,'evening reminder is a closed disclosure in Today');
+  ok($('remText').readOnly&&/What went well today\?/.test($('remText').value)&&/https:\/\/slopgineer\.github\.io\/lit-windows\/$/.test($('remText').value),'reminder text is read-only and links back to the page');
+  ok(/doesn't send notifications/.test($('remind').textContent),'the reminder says plainly that the page sends no notifications');
+  $('remind').open=true;$('remCopy').click();await wait(30);
+  ok($('remMsg').textContent.length>0,'copying the reminder reports what happened');
+  $('remind').open=false;
+
   // show me another
   const txt=()=>$('tx-kind').textContent;
   const before=txt();
@@ -257,6 +265,7 @@ addEventListener('load',async()=>{
   dayBtn(6).click();
   ok(/Un acto amable: (hecho|sin hacer)/.test($('dayView').textContent)&&$('dvClose').textContent==='Cerrar'&&$('dayView').textContent.includes($('tx-kind').textContent),'day look-back in Spanish, with the Spanish prompts');
   $('dvClose').click();
+  ok(/^Lit windows: un momento/.test($('remText').value)&&/\?lang=es$/.test($('remText').value),'reminder text in Spanish links to the Spanish page');
   const evEs=[...document.querySelectorAll('#ev cite')].map(c=>c.textContent);
   ok(document.querySelector('#ev h3.evg').textContent==='Amabilidad y generosidad'&&JSON.stringify(evEs)===JSON.stringify(cites),'evidence in Spanish, citations unchanged');
   $('bStart').click();
@@ -277,7 +286,7 @@ addEventListener('load',async()=>{
   ok(!unnamed.length,'every button, link, field and summary has an accessible name'+(unnamed.length?' (missing: '+unnamed.map(e=>e.id||e.tagName).join(', ')+')':''));
   ok(![...document.querySelectorAll('[tabindex]')].some(el=>Number(el.getAttribute('tabindex'))>0),'no positive tabindex');
   ok(!$('preview').closest('[aria-live]')&&!$('apPreview').closest('[aria-live]'),'letter and apology previews are not live regions (no re-reading on every keystroke)');
-  dayBtn(6).click(); // include the day look-back in the contrast audit
+  dayBtn(6).click();$('remind').open=true; // include the day look-back and the reminder in the contrast audit
   const probe=document.createElement('div');document.body.append(probe);
   const rgb=s=>{const m=s.match(/[\d.]+/g)||[0,0,0,0];return [+m[0],+m[1],+m[2],m.length>3?+m[3]:1]};
   const lum=([r,g,b])=>{const f=c=>{c/=255;return c<=.03928?c/12.92:((c+.055)/1.055)**2.4};return .2126*f(r)+.7152*f(g)+.0722*f(b)};
