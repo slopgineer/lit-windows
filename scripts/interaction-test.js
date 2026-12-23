@@ -114,6 +114,7 @@ addEventListener('load',async()=>{
   const cites=[...document.querySelectorAll('#ev cite')].map(c=>c.textContent);
   ok(cites.every(c=>/\b(19|20)\d\d\b/.test(c)),'every evidence entry cites a year');
   ok(cites.some(c=>/Kardas, Kumar & Epley, 2022/.test(c)),'deeper-conversation evidence is cited');
+  ok(cites.some(c=>/Boothby & Bohns, 2021/.test(c))&&cites.some(c=>/Liu, Rim, Min & Min, 2023/.test(c)),'compliment and reaching-out evidence is cited');
   ok(/Eyal, Steffel & Epley, 2018/.test(($('ask')||{}).textContent||'')&&$('talk').contains($('ask')),'"Ask, don\'t guess" callout sits in the conversation guide, cited');
   ok([...document.querySelectorAll('#swap [role=row]')].some(r=>/What do you actually think/.test(r.textContent)),'swap table has the ask-don\'t-guess row');
   localStorage.removeItem('litwindows.v1');

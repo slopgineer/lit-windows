@@ -28,3 +28,6 @@ Added three KIND prompts and two COMMON prompts that nudge past small talk (what
 
 ## 2026-12-23: ask, don't guess (autopilot)
 "Talking across a divide" now has a peach callout after the swap table: imagining someone's view rarely made people more accurate; asking them did (Eyal, Steffel & Epley, 2018, JPSP). Added a swap row: "I know what you're going to say." becomes "I don't want to guess. What do you actually think?" Tests check the callout, its citation and the row. `scripts/screenshot.sh` section shots were cut off at 1600px, hiding the bottom of long sections at 360px; raised to 4000px (blank space is trimmed). Noticed for the final review: in the dark theme the plum step circles barely stand out from the background (the yellow numbers still read). Next: compliments and reaching out.
+
+## 2026-12-23: compliments and reaching out (autopilot)
+Two evidence entries: people underestimate how good a sincere compliment makes the other person feel and overestimate the awkwardness (Boothby & Bohns, 2021, PSPB), and underestimate how much a short message or small gift is appreciated, especially as a surprise (Liu, Rim, Min & Min, 2023, JPSP). Four KIND prompts in the same spirit (35 kind prompts now). The evidence list has 12 entries, so grouping it by section (in "Later") is due soon. Next: giving to someone else.
