@@ -8,3 +8,4 @@ site/.offline-test.html
 .check-profile/
 site/.og-tmp.html
 .check-profile.result
+.publish/

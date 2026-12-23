@@ -5,6 +5,8 @@
 #   Pause:      touch autopilot/STOP        Resume:  rm autopilot/STOP
 #   Uninstall:  autopilot/uninstall.sh
 #   Test now:   autopilot/run.sh --test     (tiny prompt, checks auth and limits, changes nothing)
+#   Publishing: each tick (and each session's end) runs autopilot/publish.sh, which pushes finished,
+#               checked commits to GitHub when AUTO_PUBLISH=1 in config.sh.
 set -u
 DIR="$(cd "$(dirname "$0")/.." && pwd)"
 AP="$DIR/autopilot"; STATE="$AP/state"; LOGS="$AP/logs"
@@ -16,6 +18,9 @@ export TZ=UTC   # commit timestamps in UTC, so the public history does not revea
 TEST=0; [ "${1:-}" = "--test" ] && TEST=1
 
 note(){ echo "$(date '+%F %T') $*" >> "$LOGS/autopilot.log"; }
+
+# Publish finished work first (it has its own lock, so it also runs while a session is working).
+[ $TEST -eq 0 ] && [ "${AUTO_PUBLISH:-0}" = 1 ] && "$AP/publish.sh"
 
 [ -e "$AP/STOP" ] && [ $TEST -eq 0 ] && exit 0
 
@@ -91,5 +96,6 @@ else
     echo $((now + wait_min * 60)) > "$STATE/next_try"
   fi
 fi
+[ $TEST -eq 0 ] && [ "${AUTO_PUBLISH:-0}" = 1 ] && "$AP/publish.sh"
 [ $TEST -eq 1 ] && cat "$out"
 exit 0

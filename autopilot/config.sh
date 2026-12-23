@@ -17,3 +17,7 @@ SESSION_TIMEOUT=5h
 
 # Delete autopilot logs older than this many days.
 LOG_RETENTION_DAYS=30
+
+# Push finished, checked commits to GitHub automatically (which redeploys the public site).
+# See autopilot/publish.sh for the gates every push must pass. Set to 0 to publish by hand.
+AUTO_PUBLISH=1

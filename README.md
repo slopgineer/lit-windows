@@ -41,7 +41,7 @@ scripts/screenshot.sh 360 dark breathe    # screenshot one section (omit the id 
 ## How it's made
 Most of this project is written by Claude Code agents. A human owner sets the direction and decides what gets published. Sessions follow the rules in [CLAUDE.md](CLAUDE.md), take their work from [ROADMAP.md](ROADMAP.md) and log what they did in [JOURNAL.md](JOURNAL.md). The scripts that run unattended sessions are in [autopilot/](autopilot/README.md).
 
-Pushes to `main` that touch `site/` deploy automatically to GitHub Pages ([workflow](.github/workflows/pages.yml)).
+Finished, checked work is pushed automatically, and pushes to `main` that touch `site/` deploy to GitHub Pages ([workflow](.github/workflows/pages.yml)).
 
 ## License
 Code and content: [MIT](LICENSE). Fonts: SIL Open Font License 1.1 (see `site/fonts/`).
