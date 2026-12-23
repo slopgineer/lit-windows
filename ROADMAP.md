@@ -15,7 +15,6 @@ The project is done when every box below is ticked. An autopilot session that ti
 - [ ] A "Citations to verify" list at the bottom of this file naming every study cited on the page, for the owner or a session with web access to check against the papers. (Autopilot sessions have no network, so they cannot verify citations themselves.)
 
 ## Next (toward the End state)
-- [ ] **GOOD prompts to 120**: same rules (include savouring prompts: linger on a good moment, share it, notice details). Tests assert the count.
 - [ ] **COMMON prompts to 120**: same rules, no partisan positions; include shared-identity prompts (neighbours, parents, fans of the same team, people from the same town). Tests assert the count.
 - [ ] **Spanish, part 1: language machinery and interface text.** A string table for every fixed interface string, language chosen from `navigator.language` (Spanish for `es*`), a labelled switch in the header, the choice saved as an optional new field `lang` in `litwindows.v1` (keep `days` and `journal` untouched), and `<html lang>` updated. Tests for the switch and the default.
 - [ ] **Spanish, part 2: the daily prompts** (all three lists, same order and length as English so a day's prompt matches across languages).
@@ -53,3 +52,4 @@ The project is done when every box below is ticked. An autopilot session that ti
 - [x] Evidence grouped under four theme headings (Kindness and giving; Gratitude and noticing; Connection; Understanding across divides), with journal names for the three citations that lacked one. A test checks that every cited study names its journal. (2026-12-23)
 - [x] Contributor docs: `CONTRIBUTING.md` (how to report a wrong claim, the rules, running checks, pull requests) and a "claim looks wrong" issue template in `docs/ISSUE_TEMPLATE/` for the owner to move. README lists Repair and the new conversation tools. (2026-12-23)
 - [x] KIND prompts to 122, checked by hand against the existing ones for near-duplicates. Tests assert a minimum count per list (kind 120; raise good and common as they grow), no duplicates, and complete sentences under 200 characters. (2026-12-23)
+- [x] GOOD prompts to 120, including savouring prompts (slow down, linger on details, share it, take a mental photograph). (2026-12-23)

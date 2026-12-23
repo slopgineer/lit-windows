@@ -106,7 +106,7 @@ addEventListener('load',async()=>{
   $('bStop').click();$('cueSr').checked=false;
 
   // content: each prompt list cycles fully with no duplicates; every citation names a year
-  const MIN={kind:120,good:10,common:10}; // raise to 120 as each list grows (End state in ROADMAP.md)
+  const MIN={kind:120,good:120,common:10}; // raise to 120 as each list grows (End state in ROADMAP.md)
   for(const id of ['kind','good','common']){
    const first=$('tx-'+id).textContent,seen=new Set([first]);let steps=1;
    for(;steps<1000;steps++){document.querySelector(`button[data-alt="${id}"]`).click();const t=$('tx-'+id).textContent;if(t===first)break;seen.add(t)}
