@@ -442,6 +442,7 @@ const EN={
  ready:'Ready',breatheIn:'Breathe in',breatheOut:'Breathe out',start:'Start',pause:'Pause',
  pressStart:'Press start when you\'re ready.',paused:'Paused. Press start to begin again.',
  sessionDone:'Done. Notice how you feel. Thank you for widening the circle.',
+ nearlyDone:'You reached the last circle. Notice how you feel. Thank you for widening the circle.',
  feelNeed:'Write a word or two first, or choose Not now.',feelSaved:'Saved in your notebook.',
  swapInstead:'Instead of',swapTry:'Try',
  imStep:(i,n)=>`Step ${i} of ${n}`,imDone:'Done',imNext:'Next',imFinish:'Finish',
@@ -478,6 +479,7 @@ const ES={
  ready:'Cuando quieras',breatheIn:'Inhala',breatheOut:'Exhala',start:'Empezar',pause:'Pausa',
  pressStart:'Pulsa Empezar cuando quieras.',paused:'En pausa. Pulsa Empezar para comenzar de nuevo.',
  sessionDone:'Terminado. Fíjate en cómo te sientes. Gracias por ampliar el círculo.',
+ nearlyDone:'Llegaste al último círculo. Fíjate en cómo te sientes. Gracias por ampliar el círculo.',
  feelNeed:'Escribe primero una o dos palabras, o elige Ahora no.',feelSaved:'Guardado en tu cuaderno.',
  swapInstead:'En vez de',swapTry:'Prueba',
  imStep:(i,n)=>`Paso ${i} de ${n}`,imDone:'Terminado',imNext:'Siguiente',imFinish:'Terminar',
@@ -1553,7 +1555,7 @@ $('orbTxt').textContent=T('ready');$('bStart').textContent=T('start');$('phrase'
 function stopB(msg){clearTimeout(timer);timer=null;orb.classList.remove('in','out');$('orbTxt').textContent=T('ready');document.querySelectorAll('.circles li').forEach(l=>l.classList.remove('now'));$('bStart').textContent=T('start');if(msg)$('phrase').textContent=msg}
 function tick(){
  const total=CIRCLES.length*BREATHS*2;
- if(step>=total){stopB(T('sessionDone'));showReflect();return}
+ if(step>=total){endMsg='sessionDone';stopB(T(endMsg));showReflect();return}
  const ci=Math.floor(step/(BREATHS*2)),inhale=step%2===0;
  document.querySelectorAll('.circles li').forEach((l,i)=>l.classList.toggle('now',i===ci));
  if(step%(BREATHS*2)===0)$('phrase').textContent=pick(CIRCLES,CIRCLES_ES)[ci][2];
@@ -1562,8 +1564,12 @@ function tick(){
  if($('cueSr').checked)$('cue').textContent=$('orbTxt').textContent;
  step++;timer=setTimeout(tick,inhale?IN:OUT);
 }
-$('bStart').addEventListener('click',()=>{if(timer){stopB(T('paused'));return}$('fform').hidden=true;step=0;$('bStart').textContent=T('pause');tick()});
-// optional one-line reflection, offered only when a full session ends
+// stopped once the last circle has begun: close enough to the end to offer the reflection too
+const nearEnd=()=>timer&&step>(CIRCLES.length-1)*BREATHS*2;
+let endMsg='sessionDone';
+function stopNearEnd(){endMsg='nearlyDone';stopB(T(endMsg));showReflect()}
+$('bStart').addEventListener('click',()=>{if(timer){if(nearEnd())stopNearEnd();else stopB(T('paused'));return}$('fform').hidden=true;step=0;$('bStart').textContent=T('pause');tick()});
+// optional one-line reflection, offered when a session ends or is stopped in its last circle
 function showReflect(){
  const f=feelOf(today);
  $('feel').value=f?f.text:'';$('fmsg').textContent='';$('fform').hidden=false;
@@ -1576,7 +1582,7 @@ $('fform').addEventListener('submit',e=>{
  $('fmsg').textContent=T('feelSaved');
 });
 $('fskip').addEventListener('click',()=>{$('fform').hidden=true;$('phrase').textContent=T('pressStart');$('bStart').focus()});
-$('bStop').addEventListener('click',()=>{$('fform').hidden=true;stopB(T('pressStart'))});
+$('bStop').addEventListener('click',()=>{if(nearEnd()){stopNearEnd();return}$('fform').hidden=true;stopB(T('pressStart'))});
 
 /* ---------- talk ---------- */
 const STEPS=[
@@ -1844,7 +1850,7 @@ function setLang(l){
  if(l!=='en'&&l!=='es')return;
  lang=l;st.lang=l;save();
  applyStatic();showDate();showRemind();renderTasks();renderJournal();renderCircles();renderSteps();renderSwap();renderGuess();renderSheet();showImagine();renderFsteps();renderEv();showApology();showLetter();bpsShow();showKv();
- if(!timer){$('orbTxt').textContent=T('ready');$('bStart').textContent=T('start');$('phrase').textContent=T($('fform').hidden?'pressStart':'sessionDone')}
+ if(!timer){$('orbTxt').textContent=T('ready');$('bStart').textContent=T('start');$('phrase').textContent=T($('fform').hidden?'pressStart':endMsg)}
  else $('bStart').textContent=T('pause');
  ['jmsg','xMsg','fmsg','apMsg','copied','bpsMsg','bpsCopied','remMsg'].forEach(i=>{$(i).textContent=''});
 }

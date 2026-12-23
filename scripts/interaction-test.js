@@ -132,6 +132,17 @@ addEventListener('load',async()=>{
   $('cueSr').checked=true;$('bStart').click();
   ok($('cue').textContent==='Breathe in','breath cue announced when chosen');
   $('bStop').click();$('cueSr').checked=false;
+  ok($('fform').hidden,'stopping early does not offer the reflection');
+
+  // stopping once the last circle has begun offers the reflection too (the first 25 breaths run instantly)
+  { let n=0;window.setTimeout=(f,ms,...a)=>realTimeout(f,n++<25?0:ms,...a);
+    $('bStart').click();
+    for(let i=0;i<200&&!document.querySelector('#circles li:last-child.now');i++)await wait(5);
+    window.setTimeout=realTimeout;
+    ok(document.querySelector('#circles li:last-child.now')&&$('fform').hidden,'the session reaches the last circle with no reflection yet');
+    $('bStop').click();
+    ok(!$('fform').hidden&&/reached the last circle/.test($('phrase').textContent)&&$('orbTxt').textContent==='Ready','stopping in the last circle offers the reflection');
+    $('fskip').click(); }
 
   // content: each prompt list cycles fully with no duplicates; every citation names a year
   const MIN={kind:120,good:120,common:120}; // End state in ROADMAP.md: at least 120 per practice
